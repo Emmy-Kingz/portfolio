@@ -31,6 +31,9 @@ service cloud.firestore {
         && request.resource.data.email.size() > 3
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 5000
+        && request.resource.data.email.matches('^[^@]+@[^@]+\\.[^@]+$')
+        && request.resource.data.timestamp == request.time
+        && (!('source' in request.resource.data) || request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite'])
         && (!('status' in request.resource.data) || request.resource.data.status == 'new')
         && (!('paymentStatus' in request.resource.data) || request.resource.data.paymentStatus == 'awaiting_quote');
       allow read, update: if canManage();
@@ -46,13 +49,24 @@ service cloud.firestore {
         && request.resource.data.email.size() > 3
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 5000
+        && request.resource.data.email.matches('^[^@]+@[^@]+\\.[^@]+$')
+        && request.resource.data.timestamp == request.time
+        && (!('source' in request.resource.data) || request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite'])
         && (!('status' in request.resource.data) || request.resource.data.status == 'new');
       allow read, update: if canManage();
       allow delete: if isOwner();
     }
 
     match /audit_logs/{document=**} {
-      allow create: if canManage();
+      allow create: if canManage()
+        && request.resource.data.actor == request.auth.token.email
+        && request.resource.data.timestamp == request.time
+        && request.resource.data.action is string
+        && request.resource.data.action in [
+          'updated_booking', 'deleted_record', 'updated_lead_status',
+          'authorized_manager', 'removed_manager', 'added_partner',
+          'updated_partner_visibility', 'deleted_partner'
+        ];
       allow read: if isOwner();
       allow update, delete: if false;
     }

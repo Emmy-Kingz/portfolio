@@ -252,7 +252,7 @@
     <!-- MODAL: Edit Service Inquiry -->
     <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-6">
-            <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-dark">Edit Service Inquiry</h3><button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button></div>
+            <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-dark">Edit Service Inquiry</h3><button id="close-edit-modal" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button></div>
             <div class="space-y-4">
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Name</label><input type="text" id="editName" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-primary"></div>
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Email</label><input type="email" id="editEmail" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-primary"></div>
@@ -271,7 +271,7 @@
     <!-- MODAL: Confirm Delete -->
     <div id="deleteModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-6">
-            <div class="text-center"><div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-trash-can text-red-500 text-xl"></i></div><h3 class="text-lg font-bold text-dark mb-2">Delete Item</h3><p class="text-gray-600 text-sm mb-6">Are you sure you want to delete this entry? This action cannot be undone.</p><div class="flex gap-3"><button id="confirmDeleteBtn" class="flex-1 bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">Delete</button><button onclick="closeDeleteModal()" class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300 transition">Cancel</button></div></div>
+            <div class="text-center"><div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-trash-can text-red-500 text-xl"></i></div><h3 class="text-lg font-bold text-dark mb-2">Delete Item</h3><p class="text-gray-600 text-sm mb-6">Are you sure you want to delete this entry? This action cannot be undone.</p><div class="flex gap-3"><button id="confirmDeleteBtn" class="flex-1 bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">Delete</button><button id="close-delete-modal" class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300 transition">Cancel</button></div></div>
         </div>
     </div>
 
@@ -328,7 +328,12 @@
         let currentRole = null;
 
         // Helper functions
-        function escapeHtml(str) { if (str == null) return ''; return String(str).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])); }
+        function escapeHtml(str) {
+            if (str == null) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+            }[m]));
+        }
         function formatDate(timestamp) { if (!timestamp) return 'N/A'; try { const d = timestamp.toDate ? timestamp.toDate() : new Date(timestamp); return d.toLocaleString(); } catch { return 'Invalid Date'; } }
         function getServiceBadge(s) { return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">${escapeHtml(s || 'N/A')}</span>`; }
 
@@ -369,8 +374,8 @@
                     <td class="px-6 py-4 text-xs"><span class="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-700">${escapeHtml(item.paymentStatus || 'awaiting_quote')}</span></td>
                     <td class="px-6 py-4 text-xs text-gray-400">${formatDate(item.timestamp)}</td>
                     <td class="px-6 py-4 text-sm">
-                        <button class="text-blue-500 hover:text-blue-700 mr-3" onclick="editInquiry('${item.id}')"><i class="fas fa-edit"></i></button>
-                        ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" onclick="deleteInquiry('service_inquiries', '${item.id}')"><i class="fas fa-trash-alt"></i></button>` : ''}
+                        <button class="text-blue-500 hover:text-blue-700 mr-3" data-action="edit-inquiry" data-id="${escapeHtml(item.id)}"><i class="fas fa-edit"></i></button>
+                        ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" data-action="delete-inquiry" data-collection="service_inquiries" data-id="${escapeHtml(item.id)}"><i class="fas fa-trash-alt"></i></button>` : ''}
                     </td>
                 </tr>
             `).join('');
@@ -400,10 +405,10 @@
                     <td class="px-6 py-4 text-xs text-gray-600">${escapeHtml(item.email)}</td>
                     <td class="px-6 py-4 text-sm">${escapeHtml(item.subject)}</td>
                     <td class="px-6 py-4 text-sm text-gray-600 max-w-[300px] truncate" title="${escapeHtml(item.message)}">${escapeHtml(item.message)}</td>
-                    <td class="px-6 py-4 text-xs"><select class="rounded-lg border border-gray-200 px-2 py-1 text-xs" onchange="updateLeadStatus('${item.id}', this.value)"><option value="new"${item.status === 'new' ? ' selected' : ''}>New</option><option value="contacted"${item.status === 'contacted' ? ' selected' : ''}>Contacted</option><option value="qualified"${item.status === 'qualified' ? ' selected' : ''}>Qualified</option><option value="closed"${item.status === 'closed' ? ' selected' : ''}>Closed</option></select></td>
+                    <td class="px-6 py-4 text-xs"><select class="rounded-lg border border-gray-200 px-2 py-1 text-xs" data-action="lead-status" data-id="${escapeHtml(item.id)}"><option value="new"${item.status === 'new' ? ' selected' : ''}>New</option><option value="contacted"${item.status === 'contacted' ? ' selected' : ''}>Contacted</option><option value="qualified"${item.status === 'qualified' ? ' selected' : ''}>Qualified</option><option value="closed"${item.status === 'closed' ? ' selected' : ''}>Closed</option></select></td>
                     <td class="px-6 py-4 text-xs text-gray-400">${formatDate(item.timestamp)}</td>
                     <td class="px-6 py-4">
-                        ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" onclick="deleteInquiry('lead_messages', '${item.id}')"><i class="fas fa-trash-alt"></i></button>` : ''}
+                        ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" data-action="delete-inquiry" data-collection="lead_messages" data-id="${escapeHtml(item.id)}"><i class="fas fa-trash-alt"></i></button>` : ''}
                     </td>
                 </tr>
             `).join('');
@@ -563,6 +568,30 @@
         inquiriesSearch.addEventListener('input', renderServiceTable);
         leadsSearch.addEventListener('input', renderLeadsTable);
 
+        document.addEventListener('click', event => {
+            const editButton = event.target.closest('[data-action="edit-inquiry"]');
+            const deleteButton = event.target.closest('[data-action="delete-inquiry"]');
+            if (editButton) window.editInquiry(editButton.dataset.id);
+            if (deleteButton) window.deleteInquiry(deleteButton.dataset.collection, deleteButton.dataset.id);
+        });
+
+        document.addEventListener('change', event => {
+            const statusSelect = event.target.closest('[data-action="lead-status"]');
+            if (statusSelect) window.updateLeadStatus(statusSelect.dataset.id, statusSelect.value);
+            const partnerStatusSelect = event.target.closest('[data-action="partner-status"]');
+            if (partnerStatusSelect) window.togglePartner(partnerStatusSelect.dataset.id, partnerStatusSelect.value);
+        });
+
+        document.addEventListener('click', event => {
+            const partnerButton = event.target.closest('[data-action="remove-partner"]');
+            const teamButton = event.target.closest('[data-action="remove-team-member"]');
+            if (partnerButton) window.removePartner(partnerButton.dataset.id);
+            if (teamButton) window.removeTeamMember(teamButton.dataset.email);
+        });
+
+        document.getElementById('close-edit-modal').addEventListener('click', closeEditModal);
+        document.getElementById('close-delete-modal').addEventListener('click', closeDeleteModal);
+
         window.updateLeadStatus = async (id, status) => {
             try {
                 await updateDoc(doc(db, 'lead_messages', id), {
@@ -604,13 +633,13 @@
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">${escapeHtml(partner.name)}</td>
                         <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(partner.category || 'Partner')}</td>
                         <td class="px-6 py-4 text-sm">
-                            <select class="rounded-lg border border-gray-200 px-2 py-1 text-xs" onchange="togglePartner('${partner.id}', this.value)">
+                            <select class="rounded-lg border border-gray-200 px-2 py-1 text-xs" data-action="partner-status" data-id="${escapeHtml(partner.id)}">
                                 <option value="true"${partner.active ? ' selected' : ''}>Active</option>
                                 <option value="false"${!partner.active ? ' selected' : ''}>Hidden</option>
                             </select>
                         </td>
                         <td class="px-6 py-4 text-sm">
-                            ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" onclick="removePartner('${partner.id}')"><i class="fas fa-trash-alt mr-1"></i> Delete</button>` : '<span class="text-xs text-gray-400">Delete: super admin</span>'}
+                            ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" data-action="remove-partner" data-id="${escapeHtml(partner.id)}"><i class="fas fa-trash-alt mr-1"></i> Delete</button>` : '<span class="text-xs text-gray-400">Delete: super admin</span>'}
                         </td>
                     </tr>`).join('') || '<tr><td colspan="4" class="px-6 py-8 text-center text-sm text-gray-500">No partners added yet.</td></tr>';
             } catch (err) {
@@ -698,7 +727,7 @@
             const snap = await getDocs(collection(db, 'crm_users'));
             document.getElementById('team-table-body').innerHTML = snap.docs.map(teamDoc => {
                 const member = teamDoc.data();
-                return `<tr><td class="px-6 py-4 text-sm">${escapeHtml(teamDoc.id)}</td><td class="px-6 py-4 text-sm">${escapeHtml(member.role || 'manager')}</td><td class="px-6 py-4 text-sm">${member.active ? 'Active' : 'Disabled'}</td><td class="px-6 py-4 text-sm"><button class="text-red-500 hover:text-red-700" onclick="removeTeamMember('${escapeHtml(teamDoc.id)}')"><i class="fas fa-trash-alt mr-1"></i> Remove</button></td></tr>`;
+                return `<tr><td class="px-6 py-4 text-sm">${escapeHtml(teamDoc.id)}</td><td class="px-6 py-4 text-sm">${escapeHtml(member.role || 'manager')}</td><td class="px-6 py-4 text-sm">${member.active ? 'Active' : 'Disabled'}</td><td class="px-6 py-4 text-sm"><button class="text-red-500 hover:text-red-700" data-action="remove-team-member" data-email="${escapeHtml(teamDoc.id)}"><i class="fas fa-trash-alt mr-1"></i> Remove</button></td></tr>`;
             }).join('') || '<tr><td colspan="4" class="px-6 py-8 text-center text-sm text-gray-500">No additional managers authorized.</td></tr>';
         }
 
