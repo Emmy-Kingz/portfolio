@@ -143,6 +143,7 @@
             <div class="flex flex-wrap gap-2 mb-6">
                 <button id="inquiries-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 bg-primary/10 text-primary">Service Inquiries</button>
                 <button id="leads-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">General Leads</button>
+                <button id="partners-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">Partners</button>
                 <button id="team-tab" class="hidden px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">Team Access</button>
             </div>
 
@@ -203,6 +204,29 @@
                     </table>
                 </div>
                 <div id="leads-loading" class="py-12 text-center hidden"><div class="spinner mx-auto"></div></div>
+            </div>
+
+            <!-- Partner Management -->
+            <div id="partners-content" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="mb-6 grid gap-4 md:grid-cols-2">
+                    <div><label for="partner-name" class="block text-sm font-medium text-gray-700 mb-1">Partner name *</label><input type="text" id="partner-name" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="partner-category" class="block text-sm font-medium text-gray-700 mb-1">Category</label><input type="text" id="partner-category" placeholder="Engineering, Technology, Affiliate" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="partner-url" class="block text-sm font-medium text-gray-700 mb-1">Website or partner page</label><input type="url" id="partner-url" placeholder="https://" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="partner-image" class="block text-sm font-medium text-gray-700 mb-1">Image URL</label><input type="url" id="partner-image" placeholder="https:// or assets/partners/name.png" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div class="md:col-span-2"><label for="partner-description" class="block text-sm font-medium text-gray-700 mb-1">Description</label><textarea id="partner-description" rows="3" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></textarea></div>
+                </div>
+                <div class="mb-6 flex flex-wrap items-center gap-5">
+                    <label class="flex items-center gap-2 text-sm font-medium text-gray-700"><input type="checkbox" id="partner-active" checked class="h-4 w-4"> Active on homepage</label>
+                    <label class="flex items-center gap-2 text-sm font-medium text-gray-700"><input type="checkbox" id="partner-featured" class="h-4 w-4"> Featured</label>
+                    <button id="partner-save-btn" class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-secondary">Add partner</button>
+                </div>
+                <p id="partner-status" class="mb-4 text-sm"></p>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50"><tr><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Partner</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Category</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">State</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Actions</th></tr></thead>
+                        <tbody id="partners-table-body" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Team Access (Super Admin only) -->
@@ -295,9 +319,11 @@
         const loginStatus = document.getElementById('login-status');
         const inquiriesTab = document.getElementById('inquiries-tab');
         const leadsTab = document.getElementById('leads-tab');
+        const partnersTab = document.getElementById('partners-tab');
         const teamTab = document.getElementById('team-tab');
         const inquiriesContent = document.getElementById('inquiries-content');
         const leadsContent = document.getElementById('leads-content');
+        const partnersContent = document.getElementById('partners-content');
         const teamContent = document.getElementById('team-content');
         let currentRole = null;
 
@@ -560,11 +586,112 @@
 
         // Tabs
         const resetTabStyles = () => {
-            [inquiriesTab, leadsTab, teamTab].forEach(tab => tab.className = tab.className.replace(' bg-primary/10 text-primary', ' text-gray-500 hover:text-gray-800'));
+            [inquiriesTab, leadsTab, partnersTab, teamTab].forEach(tab => tab.className = tab.className.replace(' bg-primary/10 text-primary', ' text-gray-500 hover:text-gray-800'));
         };
-        inquiriesTab.addEventListener('click', () => { resetTabStyles(); inquiriesTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; inquiriesContent.classList.remove('hidden'); leadsContent.classList.add('hidden'); teamContent.classList.add('hidden'); });
-        leadsTab.addEventListener('click', () => { resetTabStyles(); leadsTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; leadsContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); teamContent.classList.add('hidden'); });
-        teamTab.addEventListener('click', () => { resetTabStyles(); teamTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; teamContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); leadsContent.classList.add('hidden'); });
+        inquiriesTab.addEventListener('click', () => { resetTabStyles(); inquiriesTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; inquiriesContent.classList.remove('hidden'); leadsContent.classList.add('hidden'); partnersContent.classList.add('hidden'); teamContent.classList.add('hidden'); });
+        leadsTab.addEventListener('click', () => { resetTabStyles(); leadsTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; leadsContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); partnersContent.classList.add('hidden'); teamContent.classList.add('hidden'); });
+        partnersTab.addEventListener('click', () => { resetTabStyles(); partnersTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; partnersContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); leadsContent.classList.add('hidden'); teamContent.classList.add('hidden'); loadPartners(); });
+        teamTab.addEventListener('click', () => { resetTabStyles(); teamTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; teamContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); leadsContent.classList.add('hidden'); partnersContent.classList.add('hidden'); });
+
+        async function loadPartners() {
+            if (!currentRole) return;
+            try {
+                const snap = await getDocs(collection(db, 'partners'));
+                const partners = snap.docs.map(partnerDoc => ({ id: partnerDoc.id, ...partnerDoc.data() }))
+                    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+                document.getElementById('partners-table-body').innerHTML = partners.map(partner => `
+                    <tr>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">${escapeHtml(partner.name)}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(partner.category || 'Partner')}</td>
+                        <td class="px-6 py-4 text-sm">
+                            <select class="rounded-lg border border-gray-200 px-2 py-1 text-xs" onchange="togglePartner('${partner.id}', this.value)">
+                                <option value="true"${partner.active ? ' selected' : ''}>Active</option>
+                                <option value="false"${!partner.active ? ' selected' : ''}>Hidden</option>
+                            </select>
+                        </td>
+                        <td class="px-6 py-4 text-sm">
+                            ${currentRole === 'owner' ? `<button class="text-red-500 hover:text-red-700" onclick="removePartner('${partner.id}')"><i class="fas fa-trash-alt mr-1"></i> Delete</button>` : '<span class="text-xs text-gray-400">Delete: super admin</span>'}
+                        </td>
+                    </tr>`).join('') || '<tr><td colspan="4" class="px-6 py-8 text-center text-sm text-gray-500">No partners added yet.</td></tr>';
+            } catch (err) {
+                console.error(err);
+                document.getElementById('partners-table-body').innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-sm text-red-500">Unable to load partners.</td></tr>';
+            }
+        }
+
+        document.getElementById('partner-save-btn').addEventListener('click', async () => {
+            if (!currentRole) return;
+            const status = document.getElementById('partner-status');
+            const name = document.getElementById('partner-name').value.trim();
+            const url = document.getElementById('partner-url').value.trim();
+            const imageUrl = document.getElementById('partner-image').value.trim();
+            if (!name) {
+                status.textContent = 'Partner name is required.';
+                status.className = 'mb-4 text-sm text-red-500';
+                return;
+            }
+            if (url && !/^https?:\/\//i.test(url)) {
+                status.textContent = 'Partner URL must begin with https:// or http://.';
+                status.className = 'mb-4 text-sm text-red-500';
+                return;
+            }
+            if (imageUrl && !/^https?:\/\//i.test(imageUrl) && !/^assets\/partners\//i.test(imageUrl)) {
+                status.textContent = 'Partner image must be an https:// URL or an assets/partners/ path.';
+                status.className = 'mb-4 text-sm text-red-500';
+                return;
+            }
+            try {
+                await addDoc(collection(db, 'partners'), {
+                    name,
+                    category: document.getElementById('partner-category').value.trim(),
+                    url,
+                    imageUrl,
+                    description: document.getElementById('partner-description').value.trim(),
+                    active: document.getElementById('partner-active').checked,
+                    featured: document.getElementById('partner-featured').checked,
+                    icon: 'fa-solid fa-building',
+                    createdBy: auth.currentUser?.email || '',
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+                await addDoc(collection(db, 'audit_logs'), { action: 'added_partner', name, actor: auth.currentUser?.email || '', timestamp: serverTimestamp() });
+                status.textContent = 'Partner saved.';
+                status.className = 'mb-4 text-sm text-green-600';
+                ['partner-name', 'partner-category', 'partner-url', 'partner-image', 'partner-description'].forEach(id => document.getElementById(id).value = '');
+                document.getElementById('partner-active').checked = true;
+                document.getElementById('partner-featured').checked = false;
+                loadPartners();
+            } catch (err) {
+                console.error(err);
+                status.textContent = 'Unable to save partner.';
+                status.className = 'mb-4 text-sm text-red-500';
+            }
+        });
+
+        window.togglePartner = async (id, value) => {
+            if (!currentRole) return;
+            try {
+                await updateDoc(doc(db, 'partners', id), { active: value === 'true', updatedAt: serverTimestamp(), updatedBy: auth.currentUser?.email || '' });
+                await addDoc(collection(db, 'audit_logs'), { action: 'updated_partner_visibility', recordId: id, active: value === 'true', actor: auth.currentUser?.email || '', timestamp: serverTimestamp() });
+            } catch (err) {
+                console.error(err);
+                alert('Unable to update partner visibility.');
+                loadPartners();
+            }
+        };
+
+        window.removePartner = async id => {
+            if (currentRole !== 'owner') { alert('Only the super admin can delete partners.'); return; }
+            if (!confirm('Delete this partner?')) return;
+            try {
+                await deleteDoc(doc(db, 'partners', id));
+                await addDoc(collection(db, 'audit_logs'), { action: 'deleted_partner', recordId: id, actor: auth.currentUser?.email || '', timestamp: serverTimestamp() });
+                loadPartners();
+            } catch (err) {
+                console.error(err);
+                alert('Unable to delete partner.');
+            }
+        };
 
         async function loadTeam() {
             if (currentRole !== 'owner') return;

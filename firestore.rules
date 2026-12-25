@@ -56,5 +56,26 @@ service cloud.firestore {
       allow read: if isOwner();
       allow update, delete: if false;
     }
+
+    match /partners/{document=**} {
+      allow read: if true;
+      allow create: if canManage()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 1
+        && request.resource.data.name.size() <= 120
+        && (!('description' in request.resource.data) || request.resource.data.description is string)
+        && (!('url' in request.resource.data) || request.resource.data.url is string)
+        && (!('imageUrl' in request.resource.data) || request.resource.data.imageUrl is string)
+        && (!('active' in request.resource.data) || request.resource.data.active is bool)
+        && (!('featured' in request.resource.data) || request.resource.data.featured is bool);
+      allow update: if canManage()
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() > 1 && request.resource.data.name.size() <= 120))
+        && (!('description' in request.resource.data) || request.resource.data.description is string)
+        && (!('url' in request.resource.data) || request.resource.data.url is string)
+        && (!('imageUrl' in request.resource.data) || request.resource.data.imageUrl is string)
+        && (!('active' in request.resource.data) || request.resource.data.active is bool)
+        && (!('featured' in request.resource.data) || request.resource.data.featured is bool);
+      allow delete: if isOwner();
+    }
   }
 }
