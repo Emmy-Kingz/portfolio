@@ -16,3 +16,7 @@ The site is a single-page static web app with hash sections for Home, About, Exp
 ## Booking and payments
 
 Bookings and contact requests are stored in Firestore collections `service_inquiries` and `lead_messages`. Public submissions are tracked with source, currency, engagement, estimate and checkout method. The WhatsApp checkout opens a pre-filled conversation with `08109006065`; no card payment is collected until a payment gateway is configured. Payment status can be updated in the CRM.
+
+## CRM access
+
+`emmanuel.amobi03@gmail.com` is the super admin. The owner can authorize existing Firebase Auth users as managers from the Team Access tab. Managers can synchronize, search, update and export records. Only the super admin can delete records or change team authorization.
