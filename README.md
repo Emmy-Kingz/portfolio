@@ -9,7 +9,6 @@ The site is a single-page static web app with hash sections for Home, About, Exp
 - `assets/docs/` - downloadable CV and documents
 - `assets/media/` - gallery, project and slide assets
 - `niche/` - focused freelance portfolio pages
-- `affiliate/` - affiliate and client showcase pages
 - `crm.html` - Firebase-backed booking management
 - `firebase.json`, `firestore.rules`, `firestore.indexes.json` - Firebase configuration
 

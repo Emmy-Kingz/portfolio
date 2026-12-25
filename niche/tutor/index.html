@@ -34,6 +34,7 @@
             }
         }
     </script>
+    <script src="../../assets/js/microsite-booking.js"></script>
 
     <style>
         .glass-nav {
@@ -133,7 +134,7 @@
                     <a href="#services" class="text-sm font-medium text-slate-600 hover:text-primary transition">Services</a>
                     <a href="#experience" class="text-sm font-medium text-slate-600 hover:text-primary transition">Experience</a>
                     <a href="#gallery" class="text-sm font-medium text-slate-600 hover:text-primary transition">Gallery</a>
-                    <a href="https://wa.me/2347084672771" target="_blank" class="px-5 py-2.5 rounded-full bg-green-600 text-white hover:bg-green-700 transition shadow-lg text-sm font-medium flex items-center gap-2"><i class="fab fa-whatsapp"></i> Chat</a>
+                    <a href="https://wa.me/2348109006065" target="_blank" class="px-5 py-2.5 rounded-full bg-green-600 text-white hover:bg-green-700 transition shadow-lg text-sm font-medium flex items-center gap-2"><i class="fab fa-whatsapp"></i> Chat</a>
                 </div>
                 <div class="md:hidden">
                     <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none p-2"><i class="fas fa-bars text-2xl"></i></button>
@@ -146,7 +147,7 @@
                 <a href="#services" class="block py-3 text-base font-medium text-slate-700 hover:text-primary border-b border-gray-50">Services</a>
                 <a href="#experience" class="block py-3 text-base font-medium text-slate-700 hover:text-primary border-b border-gray-50">Experience</a>
                 <a href="#gallery" class="block py-3 text-base font-medium text-slate-700 hover:text-primary border-b border-gray-50">Gallery</a>
-                <a href="https://wa.me/2347084672771" class="block mt-4 text-center py-3 rounded-lg text-base font-bold bg-green-600 text-white"><i class="fab fa-whatsapp mr-2"></i> WhatsApp Me</a>
+                <a href="https://wa.me/2348109006065" class="block mt-4 text-center py-3 rounded-lg text-base font-bold bg-green-600 text-white"><i class="fab fa-whatsapp mr-2"></i> WhatsApp Me</a>
             </div>
         </div>
     </nav>
@@ -336,7 +337,7 @@
                             <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-primary transition"><i class="fas fa-envelope"></i></div>
                             <span class="text-lg group-hover:text-primary">emmanuel.amobi03@gmail.com</span>
                         </a>
-                        <a href="https://wa.me/2347084672771" class="flex items-center gap-4 group">
+                        <a href="https://wa.me/2348109006065" class="flex items-center gap-4 group">
                             <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-green-500 transition"><i class="fab fa-whatsapp"></i></div>
                             <span class="text-lg group-hover:text-green-500">+234 708 467 2771</span>
                         </a>
@@ -374,12 +375,12 @@
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
         
         const firebaseConfig = {
-            apiKey: "AIzaSyAl5cDLWFhyooWdsaEoEjhvuxiwpxnT9Wo",
+            apiKey: "AIzaSyCh81saUCNHNn7Lz1Me4lrX85lnV3M4E0I",
             authDomain: "emmy-kingz.firebaseapp.com",
             projectId: "emmy-kingz",
             storageBucket: "emmy-kingz.firebasestorage.app",
-            messagingSenderId: "915502186621",
-            appId: "1:915502186621:web:501cd6bae4974dd90f3114",
+            messagingSenderId: "399184196130",
+            appId: "1:399184196130:web:d19955ac59ecdfbedf12fb",
             measurementId: "G-SLS8MFWCP6"
         };
         
@@ -448,12 +449,22 @@
                         estimatedTotal: currentTotal,
                         message: message || '',
                         currency: currentCurrency,
+                        checkoutMethod: 'whatsapp',
+                        paymentStatus: 'awaiting_quote',
+                        status: 'new',
+                        source: 'tutoring_microsite',
                         timestamp: serverTimestamp(),
                         type: 'coaching_booking'
                     });
-                    bookingStatus.textContent = '✓ Inquiry sent! I will contact you shortly.';
-                    bookingStatus.classList.remove('text-red-400');
-                    bookingStatus.classList.add('text-green-400');
+                    window.MicrositeBooking?.renderCheckout(bookingStatus, {
+                        niche: 'Coaching & Tutoring',
+                        name,
+                        email,
+                        service: currentServiceName,
+                        currency: currentCurrency,
+                        estimatedAmount: currentTotal,
+                        message
+                    });
                     document.getElementById('bookingName').value = '';
                     document.getElementById('bookingEmail').value = '';
                     document.getElementById('bookingMessage').value = '';
@@ -493,12 +504,19 @@
                         name, email,
                         subject: subject || 'Coaching Inquiry',
                         message,
+                        source: 'tutoring_microsite',
+                        status: 'new',
+                        checkoutMethod: 'whatsapp',
                         timestamp: serverTimestamp(),
                         type: 'coaching_contact'
                     });
-                    leadFormStatus.textContent = '✓ Message sent successfully! I will reply soon.';
-                    leadFormStatus.classList.remove('text-red-400');
-                    leadFormStatus.classList.add('text-green-400');
+                    window.MicrositeBooking?.renderCheckout(leadFormStatus, {
+                        niche: 'Coaching & Tutoring',
+                        name,
+                        email,
+                        service: subject || 'Coaching Inquiry',
+                        message
+                    });
                     leadForm.reset();
                 } catch (error) {
                     console.error(error);
@@ -567,7 +585,7 @@
                 const div = document.createElement('div');
                 div.className = 'aspect-square rounded-xl overflow-hidden cursor-pointer group relative bg-slate-100';
                 const img = document.createElement('img');
-                img.src = `./img/${filename}`;
+                img.src = `../../assets/niche/tutoring/${filename}`;
                 img.alt = `Gallery ${i}`;
                 img.className = 'w-full h-full object-cover gallery-img';
                 img.loading = 'lazy';

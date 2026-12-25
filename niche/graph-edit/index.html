@@ -34,6 +34,7 @@
             }
         }
     </script>
+    <script src="../../assets/js/microsite-booking.js"></script>
 
     <style>
         * { scroll-behavior: smooth; }
@@ -312,7 +313,7 @@
                     <p class="text-slate-400 mt-5 text-lg max-w-md">Available for freelance design projects, brand collaborations, and creative direction.</p>
                     <div class="mt-8 space-y-4">
                         <a href="mailto:emmanuel.amobi03@gmail.com" class="flex items-center gap-4 group"><div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-primary transition"><i class="fas fa-envelope"></i></div><span class="text-lg group-hover:text-primary">emmanuel.amobi03@gmail.com</span></a>
-                        <a href="https://wa.me/2347084672771" target="_blank" class="flex items-center gap-4 group"><div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-green-600 transition"><i class="fab fa-whatsapp"></i></div><span class="text-lg group-hover:text-green-400">+234 708 467 2771</span></a>
+                        <a href="https://wa.me/2348109006065" target="_blank" class="flex items-center gap-4 group"><div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-green-600 transition"><i class="fab fa-whatsapp"></i></div><span class="text-lg group-hover:text-green-400">+234 810 900 6065</span></a>
                     </div>
                 </div>
                 <div class="bg-white/5 p-8 rounded-2xl border border-white/10">
@@ -354,12 +355,12 @@
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
         
         const firebaseConfig = {
-            apiKey: "AIzaSyAl5cDLWFhyooWdsaEoEjhvuxiwpxnT9Wo",
+            apiKey: "AIzaSyCh81saUCNHNn7Lz1Me4lrX85lnV3M4E0I",
             authDomain: "emmy-kingz.firebaseapp.com",
             projectId: "emmy-kingz",
             storageBucket: "emmy-kingz.firebasestorage.app",
-            messagingSenderId: "915502186621",
-            appId: "1:915502186621:web:501cd6bae4974dd90f3114"
+            messagingSenderId: "399184196130",
+            appId: "1:399184196130:web:d19955ac59ecdfbedf12fb"
         };
         
         const app = initializeApp(firebaseConfig);
@@ -415,7 +416,7 @@
                 card.className = 'group rounded-2xl overflow-hidden shadow-md hover-lift bg-white border border-gray-100';
                 const imgDiv = document.createElement('div');
                 imgDiv.className = 'h-64 overflow-hidden relative cursor-pointer';
-                const img = createImage(`./img/${item.file}`, item.title, 'w-full h-full object-cover gallery-img', () => openLightbox(`./img/${item.file}`));
+                const img = createImage(`../../assets/niche/graphic-design/${item.file}`, item.title, 'w-full h-full object-cover gallery-img', () => openLightbox(`../../assets/niche/graphic-design/${item.file}`));
                 imgDiv.appendChild(img);
                 const infoDiv = document.createElement('div');
                 infoDiv.className = 'p-6';
@@ -437,7 +438,7 @@
                 const filename = `gallery${i}.png`;
                 const div = document.createElement('div');
                 div.className = 'aspect-square rounded-xl overflow-hidden shadow-md cursor-pointer group relative';
-                const img = createImage(`./img/${filename}`, `Gallery ${i}`, 'w-full h-full object-cover gallery-img', () => openLightbox(`./img/${filename}`));
+                const img = createImage(`../../assets/niche/graphic-design/${filename}`, `Gallery ${i}`, 'w-full h-full object-cover gallery-img', () => openLightbox(`../../assets/niche/graphic-design/${filename}`));
                 // add zoom overlay on hover
                 const overlay = document.createElement('div');
                 overlay.className = 'absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none';
@@ -484,11 +485,20 @@
                         email, 
                         subject: `Design Inquiry: ${service}`,
                         message,
+                        source: 'graphic_design_microsite',
+                        status: 'new',
+                        checkoutMethod: 'whatsapp',
                         timestamp: serverTimestamp(),
                         type: 'design_contact'
                     });
                     
-                    statusMsg.innerHTML = '✓ Message sent! I’ll reply within 24h.';
+                    window.MicrositeBooking?.renderCheckout(statusMsg, {
+                        niche: 'Graphic & Visual Design',
+                        name,
+                        email,
+                        service,
+                        message
+                    });
                     statusMsg.classList.add('text-green-400');
                     contactForm.reset();
                 } catch(error) {
