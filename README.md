@@ -1,2 +1,18 @@
 # portfolio
-Digital Creator | Engineer | Multimedia Lead &amp; Strategist | IT Consultant | Empowering Business Growth through Engineering, Tech &amp; Creative Solutions
+Engineering-led portfolio for Emmanuel Mmesoma Amobi.
+
+The site is a single-page static web app with hash sections for Home, About, Experience, Services and Contact. Booking and contact submissions are stored in Firebase Firestore. The authenticated CRM is available at `crm.html`.
+
+## Directory structure
+
+- `assets/images/` - logos and portraits
+- `assets/docs/` - downloadable CV and documents
+- `assets/media/` - gallery, project and slide assets
+- `niche/` - focused freelance portfolio pages
+- `affiliate/` - affiliate and client showcase pages
+- `crm.html` - Firebase-backed booking management
+- `firebase.json`, `firestore.rules`, `firestore.indexes.json` - Firebase configuration
+
+## Booking and payments
+
+Bookings and contact requests are stored in Firestore collections `service_inquiries` and `lead_messages`. Public submissions are tracked with source, currency, engagement, estimate and checkout method. The WhatsApp checkout opens a pre-filled conversation with `08109006065`; no card payment is collected until a payment gateway is configured. Payment status can be updated in the CRM.

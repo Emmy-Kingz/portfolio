@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emmy-kingz.github.io/portfolio/sitemap.xml
