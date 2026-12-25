@@ -232,23 +232,38 @@
 
             <!-- Job Listing Management -->
             <div id="jobs-content" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-dark">Curated Job Listings</h3>
+                        <p class="text-sm text-gray-500">Add roles to display on the public Jobs page with automatic CV matching.</p>
+                    </div>
+                    <a href="jobs/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:border-primary hover:text-primary transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Open Jobs page
+                    </a>
+                </div>
                 <div class="mb-6 grid gap-4 md:grid-cols-2">
-                    <div><label for="job-title" class="block text-sm font-medium text-gray-700 mb-1">Job title *</label><input type="text" id="job-title" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
-                    <div><label for="job-company" class="block text-sm font-medium text-gray-700 mb-1">Company</label><input type="text" id="job-company" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
-                    <div><label for="job-location" class="block text-sm font-medium text-gray-700 mb-1">Location</label><input type="text" id="job-location" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="job-title" class="block text-sm font-medium text-gray-700 mb-1">Job title *</label><input type="text" id="job-title" maxlength="180" placeholder="e.g. Solar PV Field Engineer" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="job-company" class="block text-sm font-medium text-gray-700 mb-1">Company</label><input type="text" id="job-company" maxlength="160" placeholder="e.g. Havilah Solar Systems" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="job-location" class="block text-sm font-medium text-gray-700 mb-1">Location</label><input type="text" id="job-location" maxlength="160" placeholder="e.g. Lagos, Nigeria" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
                     <div><label for="job-type" class="block text-sm font-medium text-gray-700 mb-1">Job type</label><select id="job-type" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Remote</option></select></div>
-                    <div><label for="job-source" class="block text-sm font-medium text-gray-700 mb-1">Source</label><input type="text" id="job-source" placeholder="Indeed, LinkedIn or company" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div><label for="job-source" class="block text-sm font-medium text-gray-700 mb-1">Source</label><input type="text" id="job-source" maxlength="80" placeholder="Indeed, LinkedIn or company" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
                     <div><label for="job-url" class="block text-sm font-medium text-gray-700 mb-1">Application URL *</label><input type="url" id="job-url" placeholder="https://" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
-                    <div class="md:col-span-2"><label for="job-description" class="block text-sm font-medium text-gray-700 mb-1">Description</label><textarea id="job-description" rows="4" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></textarea></div>
+                    <div class="md:col-span-2"><label for="job-skills" class="block text-sm font-medium text-gray-700 mb-1">Skills / keywords (comma-separated)</label><input type="text" id="job-skills" placeholder="e.g. Solar PV, Transformer testing, Safety compliance, Troubleshooting" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
+                    <div class="md:col-span-2"><label for="job-description" class="block text-sm font-medium text-gray-700 mb-1">Description</label><textarea id="job-description" rows="4" maxlength="10000" placeholder="Paste key responsibilities, requirements, and qualifications for CV matching..." class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></textarea></div>
                 </div>
-                <div class="mb-6 flex flex-wrap items-center gap-5">
+                <div class="mb-6 flex flex-wrap items-center gap-4">
                     <label class="flex items-center gap-2 text-sm font-medium text-gray-700"><input type="checkbox" id="job-active" checked class="h-4 w-4"> Active on Jobs page</label>
-                    <button id="job-save-btn" class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-secondary">Add job</button>
+                    <button id="job-save-btn" type="button" class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-secondary disabled:opacity-60">Add job</button>
+                    <button id="job-cancel-btn" type="button" class="hidden rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">Cancel edit</button>
                 </div>
-                <p id="job-status" class="mb-4 text-sm"></p>
+                <p id="job-status" class="mb-4 text-sm" role="status"></p>
+                <div class="mb-4 relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="jobs-search" placeholder="Search jobs by title, company, location, or skill..." class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-primary">
+                </div>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50"><tr><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Role</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Company</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Location</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">State</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Actions</th></tr></thead>
+                        <thead class="bg-gray-50"><tr><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Role</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Company</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Location</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Type</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">State</th><th class="px-6 py-4 text-left text-xs font-semibold uppercase text-gray-500">Actions</th></tr></thead>
                         <tbody id="jobs-table-body" class="divide-y divide-gray-100"></tbody>
                     </table>
                 </div>
@@ -345,10 +360,12 @@
         const inquiriesTab = document.getElementById('inquiries-tab');
         const leadsTab = document.getElementById('leads-tab');
         const partnersTab = document.getElementById('partners-tab');
+        const jobsTab = document.getElementById('jobs-tab');
         const teamTab = document.getElementById('team-tab');
         const inquiriesContent = document.getElementById('inquiries-content');
         const leadsContent = document.getElementById('leads-content');
         const partnersContent = document.getElementById('partners-content');
+        const jobsContent = document.getElementById('jobs-content');
         const teamContent = document.getElementById('team-content');
         let currentRole = null;
 
@@ -605,12 +622,18 @@
             if (statusSelect) window.updateLeadStatus(statusSelect.dataset.id, statusSelect.value);
             const partnerStatusSelect = event.target.closest('[data-action="partner-status"]');
             if (partnerStatusSelect) window.togglePartner(partnerStatusSelect.dataset.id, partnerStatusSelect.value);
+            const jobStatusSelect = event.target.closest('[data-action="job-status"]');
+            if (jobStatusSelect) window.toggleJob(jobStatusSelect.dataset.id, jobStatusSelect.value);
         });
 
         document.addEventListener('click', event => {
             const partnerButton = event.target.closest('[data-action="remove-partner"]');
+            const editJobButton = event.target.closest('[data-action="edit-job"]');
+            const removeJobButton = event.target.closest('[data-action="remove-job"]');
             const teamButton = event.target.closest('[data-action="remove-team-member"]');
             if (partnerButton) window.removePartner(partnerButton.dataset.id);
+            if (editJobButton) window.editJob(editJobButton.dataset.id);
+            if (removeJobButton) window.removeJob(removeJobButton.dataset.id);
             if (teamButton) window.removeTeamMember(teamButton.dataset.email);
         });
 
@@ -639,13 +662,28 @@
         };
 
         // Tabs
-        const resetTabStyles = () => {
-            [inquiriesTab, leadsTab, partnersTab, teamTab].forEach(tab => tab.className = tab.className.replace(' bg-primary/10 text-primary', ' text-gray-500 hover:text-gray-800'));
+        const tabPairs = [
+            [inquiriesTab, inquiriesContent],
+            [leadsTab, leadsContent],
+            [partnersTab, partnersContent],
+            [jobsTab, jobsContent],
+            [teamTab, teamContent]
+        ];
+        const activateTab = (targetTab, targetContent) => {
+            tabPairs.forEach(([tab, content]) => {
+                const isActive = tab === targetTab;
+                tab.classList.toggle('bg-primary/10', isActive);
+                tab.classList.toggle('text-primary', isActive);
+                tab.classList.toggle('text-gray-500', !isActive);
+                tab.classList.toggle('hover:text-gray-800', !isActive);
+                content.classList.toggle('hidden', content !== targetContent);
+            });
         };
-        inquiriesTab.addEventListener('click', () => { resetTabStyles(); inquiriesTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; inquiriesContent.classList.remove('hidden'); leadsContent.classList.add('hidden'); partnersContent.classList.add('hidden'); teamContent.classList.add('hidden'); });
-        leadsTab.addEventListener('click', () => { resetTabStyles(); leadsTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; leadsContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); partnersContent.classList.add('hidden'); teamContent.classList.add('hidden'); });
-        partnersTab.addEventListener('click', () => { resetTabStyles(); partnersTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; partnersContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); leadsContent.classList.add('hidden'); teamContent.classList.add('hidden'); loadPartners(); });
-        teamTab.addEventListener('click', () => { resetTabStyles(); teamTab.className = 'px-6 py-2.5 rounded-lg text-sm font-medium bg-primary/10 text-primary'; teamContent.classList.remove('hidden'); inquiriesContent.classList.add('hidden'); leadsContent.classList.add('hidden'); partnersContent.classList.add('hidden'); });
+        inquiriesTab.addEventListener('click', () => activateTab(inquiriesTab, inquiriesContent));
+        leadsTab.addEventListener('click', () => activateTab(leadsTab, leadsContent));
+        partnersTab.addEventListener('click', () => { activateTab(partnersTab, partnersContent); loadPartners(); });
+        jobsTab.addEventListener('click', () => { activateTab(jobsTab, jobsContent); loadJobs(); });
+        teamTab.addEventListener('click', () => activateTab(teamTab, teamContent));
 
         async function loadPartners() {
             if (!currentRole) return;
@@ -747,6 +785,260 @@
             }
         };
 
+        // Jobs Management
+        let jobsData = [];
+        let editingJobId = null;
+        const jobSaveBtn = document.getElementById('job-save-btn');
+        const jobCancelBtn = document.getElementById('job-cancel-btn');
+        const jobStatusEl = document.getElementById('job-status');
+        const jobsSearchInput = document.getElementById('jobs-search');
+
+        const toSortableTime = value => {
+            if (!value) return 0;
+            if (typeof value.toMillis === 'function') return value.toMillis();
+            if (typeof value.seconds === 'number') return value.seconds * 1000;
+            const parsed = Date.parse(value);
+            return Number.isNaN(parsed) ? 0 : parsed;
+        };
+
+        const setJobStatus = (message, isError = false) => {
+            jobStatusEl.textContent = message;
+            jobStatusEl.className = message
+                ? `mb-4 text-sm ${isError ? 'text-red-500' : 'text-green-600'}`
+                : 'mb-4 text-sm';
+        };
+
+        const resetJobForm = () => {
+            editingJobId = null;
+            ['job-title', 'job-company', 'job-location', 'job-source', 'job-url', 'job-skills', 'job-description']
+                .forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('job-type').value = 'Full-time';
+            document.getElementById('job-active').checked = true;
+            jobSaveBtn.textContent = 'Add job';
+            jobCancelBtn.classList.add('hidden');
+        };
+
+        const renderJobsTable = () => {
+            const tbody = document.getElementById('jobs-table-body');
+            const term = jobsSearchInput.value.toLowerCase().trim();
+            const filtered = !term ? jobsData : jobsData.filter(job => {
+                const skillsText = Array.isArray(job.skills) ? job.skills.join(' ') : '';
+                return [job.title, job.company, job.location, job.source, job.type, skillsText]
+                    .some(field => String(field || '').toLowerCase().includes(term));
+            });
+            tbody.innerHTML = filtered.map(job => {
+                const safeUrl = /^https?:\/\//i.test(job.url || '') ? job.url : '';
+                const sourceLabel = job.source ? `<div class="text-xs text-gray-400 mt-0.5">${escapeHtml(job.source)}</div>` : '';
+                const titleHtml = safeUrl
+                    ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary hover:underline">${escapeHtml(job.title)} <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px] text-gray-400"></i></a>`
+                    : escapeHtml(job.title);
+                return `
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">${titleHtml}${sourceLabel}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(job.company || '—')}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600">${escapeHtml(job.location || '—')}</td>
+                        <td class="px-6 py-4 text-xs"><span class="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">${escapeHtml(job.type || 'Full-time')}</span></td>
+                        <td class="px-6 py-4 text-sm">
+                            <select class="rounded-lg border border-gray-200 px-2 py-1 text-xs" data-action="job-status" data-id="${escapeHtml(job.id)}">
+                                <option value="true"${job.active ? ' selected' : ''}>Active</option>
+                                <option value="false"${!job.active ? ' selected' : ''}>Hidden</option>
+                            </select>
+                        </td>
+                        <td class="px-6 py-4 text-sm whitespace-nowrap">
+                            <button class="text-blue-500 hover:text-blue-700 mr-3" data-action="edit-job" data-id="${escapeHtml(job.id)}" title="Edit job"><i class="fas fa-edit"></i></button>
+                            ${currentRole === 'owner'
+                                ? `<button class="text-red-500 hover:text-red-700" data-action="remove-job" data-id="${escapeHtml(job.id)}" title="Delete job"><i class="fas fa-trash-alt mr-1"></i> Delete</button>`
+                                : '<span class="text-xs text-gray-400">Delete: super admin</span>'}
+                        </td>
+                    </tr>`;
+            }).join('') || '<tr><td colspan="6" class="px-6 py-8 text-center text-sm text-gray-500">No matching job listings.</td></tr>';
+        };
+
+        async function loadJobs() {
+            if (!currentRole) return;
+            try {
+                const snap = await getDocs(collection(db, 'jobs'));
+                jobsData = snap.docs.map(jobDoc => ({ id: jobDoc.id, ...jobDoc.data() }))
+                    .sort((a, b) => toSortableTime(b.postedAt || b.createdAt) - toSortableTime(a.postedAt || a.createdAt));
+                renderJobsTable();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('jobs-table-body').innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-sm text-red-500">Unable to load job listings. Ensure Firestore rules are deployed.</td></tr>';
+            }
+        }
+
+        jobsSearchInput.addEventListener('input', renderJobsTable);
+        jobCancelBtn.addEventListener('click', () => {
+            resetJobForm();
+            setJobStatus('');
+        });
+
+        window.editJob = id => {
+            const job = jobsData.find(item => item.id === id);
+            if (!job) return;
+            editingJobId = id;
+            document.getElementById('job-title').value = job.title || '';
+            document.getElementById('job-company').value = job.company || '';
+            document.getElementById('job-location').value = job.location || '';
+            document.getElementById('job-type').value = job.type || 'Full-time';
+            document.getElementById('job-source').value = job.source || '';
+            document.getElementById('job-url').value = job.url || '';
+            document.getElementById('job-skills').value = Array.isArray(job.skills) ? job.skills.join(', ') : '';
+            document.getElementById('job-description').value = job.description || '';
+            document.getElementById('job-active').checked = Boolean(job.active);
+            jobSaveBtn.textContent = 'Save changes';
+            jobCancelBtn.classList.remove('hidden');
+            setJobStatus(`Editing "${job.title}". Make changes and click Save changes.`);
+            document.getElementById('job-title').focus();
+        };
+
+        jobSaveBtn.addEventListener('click', async () => {
+            if (!currentRole) return;
+            const title = document.getElementById('job-title').value.trim();
+            const company = document.getElementById('job-company').value.trim();
+            const location = document.getElementById('job-location').value.trim();
+            const type = document.getElementById('job-type').value;
+            const source = document.getElementById('job-source').value.trim();
+            const url = document.getElementById('job-url').value.trim();
+            const description = document.getElementById('job-description').value.trim();
+            const active = document.getElementById('job-active').checked;
+            const skills = [...new Set(
+                document.getElementById('job-skills').value
+                    .split(',')
+                    .map(skill => skill.trim())
+                    .filter(Boolean)
+            )].slice(0, 25);
+
+            if (title.length < 2 || title.length > 180) {
+                setJobStatus('Job title must be between 2 and 180 characters.', true);
+                return;
+            }
+            let validUrl = '';
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') validUrl = parsed.href;
+            } catch { validUrl = ''; }
+            if (!validUrl || validUrl.length > 2000) {
+                setJobStatus('Application URL is required and must be a valid https:// or http:// URL (max 2,000 characters).', true);
+                return;
+            }
+            if (company.length > 160 || location.length > 160 || source.length > 80) {
+                setJobStatus('Company, location, or source exceeds maximum allowed length.', true);
+                return;
+            }
+            if (description.length > 10000) {
+                setJobStatus('Description must be 10,000 characters or fewer.', true);
+                return;
+            }
+
+            jobSaveBtn.disabled = true;
+            setJobStatus(editingJobId ? 'Saving changes...' : 'Adding job...');
+            try {
+                if (editingJobId) {
+                    const updatedId = editingJobId;
+                    await updateDoc(doc(db, 'jobs', updatedId), {
+                        title,
+                        company,
+                        location,
+                        type,
+                        source,
+                        url: validUrl,
+                        description,
+                        skills,
+                        active,
+                        updatedAt: serverTimestamp(),
+                        updatedBy: auth.currentUser?.email || ''
+                    });
+                    await addDoc(collection(db, 'audit_logs'), {
+                        action: 'updated_job',
+                        recordId: updatedId,
+                        title,
+                        actor: auth.currentUser?.email || '',
+                        timestamp: serverTimestamp()
+                    });
+                    resetJobForm();
+                    setJobStatus('Job listing updated.');
+                } else {
+                    const docRef = await addDoc(collection(db, 'jobs'), {
+                        title,
+                        company,
+                        location,
+                        type,
+                        source,
+                        url: validUrl,
+                        description,
+                        skills,
+                        active,
+                        postedAt: new Date().toISOString(),
+                        createdBy: auth.currentUser?.email || '',
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+                    await addDoc(collection(db, 'audit_logs'), {
+                        action: 'added_job',
+                        recordId: docRef.id,
+                        title,
+                        actor: auth.currentUser?.email || '',
+                        timestamp: serverTimestamp()
+                    });
+                    resetJobForm();
+                    setJobStatus('Job listing added.');
+                }
+                loadJobs();
+            } catch (err) {
+                console.error(err);
+                setJobStatus('Unable to save job listing: ' + (err.message || 'Unknown error'), true);
+            } finally {
+                jobSaveBtn.disabled = false;
+            }
+        });
+
+        window.toggleJob = async (id, value) => {
+            if (!currentRole) return;
+            const active = value === 'true';
+            try {
+                await updateDoc(doc(db, 'jobs', id), {
+                    active,
+                    updatedAt: serverTimestamp(),
+                    updatedBy: auth.currentUser?.email || ''
+                });
+                await addDoc(collection(db, 'audit_logs'), {
+                    action: 'updated_job_visibility',
+                    recordId: id,
+                    active,
+                    actor: auth.currentUser?.email || '',
+                    timestamp: serverTimestamp()
+                });
+                const existing = jobsData.find(item => item.id === id);
+                if (existing) existing.active = active;
+                setJobStatus(active ? 'Job is now active on the Jobs page.' : 'Job is now hidden from the Jobs page.');
+            } catch (err) {
+                console.error(err);
+                alert('Unable to update job visibility.');
+                loadJobs();
+            }
+        };
+
+        window.removeJob = async id => {
+            if (currentRole !== 'owner') { alert('Only the super admin can delete job listings.'); return; }
+            if (!confirm('Delete this job listing?')) return;
+            try {
+                await deleteDoc(doc(db, 'jobs', id));
+                await addDoc(collection(db, 'audit_logs'), {
+                    action: 'deleted_job',
+                    recordId: id,
+                    actor: auth.currentUser?.email || '',
+                    timestamp: serverTimestamp()
+                });
+                if (editingJobId === id) resetJobForm();
+                setJobStatus('Job listing deleted.');
+                loadJobs();
+            } catch (err) {
+                console.error(err);
+                alert('Unable to delete job listing.');
+            }
+        };
+
         async function loadTeam() {
             if (currentRole !== 'owner') return;
             const snap = await getDocs(collection(db, 'crm_users'));
@@ -795,6 +1087,8 @@
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 currentRole = null;
+                jobsData = [];
+                resetJobForm();
                 loginContainer.classList.remove('hidden');
                 dashboardContainer.classList.add('hidden');
                 loginBtn.disabled = false;

@@ -66,7 +66,7 @@ service cloud.firestore {
           'updated_booking', 'deleted_record', 'updated_lead_status',
           'authorized_manager', 'removed_manager', 'added_partner',
           'updated_partner_visibility', 'deleted_partner',
-          'added_job', 'updated_job_visibility', 'deleted_job'
+          'added_job', 'updated_job', 'updated_job_visibility', 'deleted_job'
         ];
       allow read: if isOwner();
       allow update, delete: if false;
@@ -93,26 +93,32 @@ service cloud.firestore {
       allow delete: if isOwner();
     }
 
-    match /jobs/{document=**} {
-      allow read: if true;
+    match /jobs/{jobId} {
+      allow read: if resource.data.active == true || canManage();
       allow create: if canManage()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 1
         && request.resource.data.title.size() <= 180
-        && (!('company' in request.resource.data) || request.resource.data.company is string)
-        && (!('location' in request.resource.data) || request.resource.data.location is string)
-        && (!('description' in request.resource.data) || request.resource.data.description is string)
-        && (!('url' in request.resource.data) || request.resource.data.url is string)
+        && (!('company' in request.resource.data) || (request.resource.data.company is string && request.resource.data.company.size() <= 160))
+        && (!('location' in request.resource.data) || (request.resource.data.location is string && request.resource.data.location.size() <= 160))
+        && (!('type' in request.resource.data) || (request.resource.data.type is string && request.resource.data.type.size() <= 60))
+        && (!('source' in request.resource.data) || (request.resource.data.source is string && request.resource.data.source.size() <= 80))
+        && (!('description' in request.resource.data) || (request.resource.data.description is string && request.resource.data.description.size() <= 10000))
+        && (!('url' in request.resource.data) || (request.resource.data.url is string && request.resource.data.url.size() <= 2000 && (request.resource.data.url == '' || request.resource.data.url.matches('^https?://.*'))))
         && (!('active' in request.resource.data) || request.resource.data.active is bool)
-        && (!('skills' in request.resource.data) || request.resource.data.skills is list);
+        && (!('skills' in request.resource.data) || (request.resource.data.skills is list && request.resource.data.skills.size() <= 25))
+        && (!('postedAt' in request.resource.data) || request.resource.data.postedAt is string || request.resource.data.postedAt is timestamp);
       allow update: if canManage()
         && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() > 1 && request.resource.data.title.size() <= 180))
-        && (!('company' in request.resource.data) || request.resource.data.company is string)
-        && (!('location' in request.resource.data) || request.resource.data.location is string)
-        && (!('description' in request.resource.data) || request.resource.data.description is string)
-        && (!('url' in request.resource.data) || request.resource.data.url is string)
+        && (!('company' in request.resource.data) || (request.resource.data.company is string && request.resource.data.company.size() <= 160))
+        && (!('location' in request.resource.data) || (request.resource.data.location is string && request.resource.data.location.size() <= 160))
+        && (!('type' in request.resource.data) || (request.resource.data.type is string && request.resource.data.type.size() <= 60))
+        && (!('source' in request.resource.data) || (request.resource.data.source is string && request.resource.data.source.size() <= 80))
+        && (!('description' in request.resource.data) || (request.resource.data.description is string && request.resource.data.description.size() <= 10000))
+        && (!('url' in request.resource.data) || (request.resource.data.url is string && request.resource.data.url.size() <= 2000 && (request.resource.data.url == '' || request.resource.data.url.matches('^https?://.*'))))
         && (!('active' in request.resource.data) || request.resource.data.active is bool)
-        && (!('skills' in request.resource.data) || request.resource.data.skills is list);
+        && (!('skills' in request.resource.data) || (request.resource.data.skills is list && request.resource.data.skills.size() <= 25))
+        && (!('postedAt' in request.resource.data) || request.resource.data.postedAt is string || request.resource.data.postedAt is timestamp);
       allow delete: if isOwner();
     }
   }

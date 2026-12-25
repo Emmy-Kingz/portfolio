@@ -7,9 +7,11 @@ The site is a single-page static web app with hash sections for Home, About, Exp
 
 - `assets/images/` - logos and portraits
 - `assets/docs/` - downloadable CV and documents
+- `assets/js/` - shared frontend modules (`microsite-booking.js`, `cv-matcher.js`)
 - `assets/media/` - gallery, project and slide assets
+- `jobs/` - dedicated engineering Jobs page with live Indeed/LinkedIn search links and local CV matcher
 - `niche/` - focused freelance portfolio pages
-- `crm.html` - Firebase-backed booking management
+- `crm.html` - Firebase-backed booking, partner and job listing management
 - `firebase.json`, `firestore.rules`, `firestore.indexes.json` - Firebase configuration
 
 ## Booking and payments
@@ -30,3 +32,11 @@ Bookings and contact requests are stored in Firestore collections `service_inqui
 ## Partner and portfolio sections
 
 The homepage freelance section links to the consulting, graphic design, video editing and tutoring microsites. Specialized niche imagery is organized under `assets/niche/`. Partners are public homepage cards stored in the `partners` Firestore collection and managed from the CRM Partners tab. Managers can add or hide partners; only the super admin can delete partners.
+
+## Jobs page and CRM listings
+
+The dedicated `/jobs` page (`jobs/index.html`) provides:
+
+- Direct, live search links for Indeed (`ng`, global `.com`, UK `.co.uk`, Canada `.ca`) and LinkedIn with role presets (no scraping).
+- A local browser-side CV suitability matcher (`assets/js/cv-matcher.js`) grounded in `assets/docs/EMMANUEL AMOBI - 2026 New CV.pdf`, scoring matched CV themes and flagging requirements not explicitly listed on the CV (such as AutoCAD, PLC/SCADA, COREN, PMP, NEBOSH, postgraduate degrees, or 5+ years experience).
+- CRM-managed curated job listings loaded from the Firestore `jobs` collection (`active == true`). Managers can add, edit, search, and hide/show jobs from the CRM Jobs tab; only the super admin can delete listings. Deploy updated `firestore.rules` after changing rules.
