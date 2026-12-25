@@ -65,7 +65,8 @@ service cloud.firestore {
         && request.resource.data.action in [
           'updated_booking', 'deleted_record', 'updated_lead_status',
           'authorized_manager', 'removed_manager', 'added_partner',
-          'updated_partner_visibility', 'deleted_partner'
+          'updated_partner_visibility', 'deleted_partner',
+          'added_job', 'updated_job_visibility', 'deleted_job'
         ];
       allow read: if isOwner();
       allow update, delete: if false;
@@ -89,6 +90,29 @@ service cloud.firestore {
         && (!('imageUrl' in request.resource.data) || request.resource.data.imageUrl is string)
         && (!('active' in request.resource.data) || request.resource.data.active is bool)
         && (!('featured' in request.resource.data) || request.resource.data.featured is bool);
+      allow delete: if isOwner();
+    }
+
+    match /jobs/{document=**} {
+      allow read: if true;
+      allow create: if canManage()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 1
+        && request.resource.data.title.size() <= 180
+        && (!('company' in request.resource.data) || request.resource.data.company is string)
+        && (!('location' in request.resource.data) || request.resource.data.location is string)
+        && (!('description' in request.resource.data) || request.resource.data.description is string)
+        && (!('url' in request.resource.data) || request.resource.data.url is string)
+        && (!('active' in request.resource.data) || request.resource.data.active is bool)
+        && (!('skills' in request.resource.data) || request.resource.data.skills is list);
+      allow update: if canManage()
+        && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() > 1 && request.resource.data.title.size() <= 180))
+        && (!('company' in request.resource.data) || request.resource.data.company is string)
+        && (!('location' in request.resource.data) || request.resource.data.location is string)
+        && (!('description' in request.resource.data) || request.resource.data.description is string)
+        && (!('url' in request.resource.data) || request.resource.data.url is string)
+        && (!('active' in request.resource.data) || request.resource.data.active is bool)
+        && (!('skills' in request.resource.data) || request.resource.data.skills is list);
       allow delete: if isOwner();
     }
   }
