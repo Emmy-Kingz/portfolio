@@ -6,9 +6,9 @@ Production site: https://emmy-kingz.github.io/portfolio/
 
 ## Public profile and discoverability
 
-- Homepage: `index.html` — overview, selected experience, services and projects.
-- Full professional biography: `about/index.html` — crawlable biography, CV-verified chronology, capabilities, education and project list.
-- Public Jobs workspace: `jobs/index.html` — job-search links, a general CV keyword analyser, and a local role-fit utility.
+- Homepage: `index.html` â€” overview, selected experience, services and projects.
+- Full professional biography: `about/index.html` â€” crawlable biography, CV-verified chronology, capabilities, education and project list.
+- Public Jobs workspace: `jobs/index.html` â€” job-search links, a general CV keyword analyser, and a local role-fit utility.
 - `robots.txt` is included in the project output as a crawler reference; `sitemap.xml` lists the homepage, About page and Jobs page.
 - `llms.txt` provides a concise machine-readable guide to the public professional facts and canonical sources.
 - The homepage and About page include Person/ProfilePage/ItemList structured data, canonical URLs and social preview metadata.
@@ -31,7 +31,7 @@ Candidate flow:
 
 This is an activity tracker and consultation lead workflow; it does not submit job applications to employers, scrape job-board content, or upload CV files.
 
-## CRM — administrator only
+## CRM â€” administrator only
 
 The CRM is `/crm.html` and is marked `noindex,nofollow,noarchive`. The client-side auth gate only admits `emmanuel.amobi03@gmail.com`. Manager access has been removed. The Firestore rules in this repository also make the owner the only administrator for bookings, leads, partners, curated jobs, candidate records and consultation notes.
 
@@ -47,9 +47,9 @@ The website uses Firebase project `emmy-kingz`. The client config contains only 
 
 **Important: publishing the GitHub Pages website does not publish Firestore rules or Authentication provider settings.** Before candidate syncing can work:
 
-1. In Firebase Console → Authentication → Sign-in method, enable **Email/Password** and **Google**.
-2. In Firebase Console → Authentication → Settings → Authorized domains, ensure `emmy-kingz.github.io` and any custom domain are listed.
-3. Publish the updated `firestore.rules` from this repository in Firebase Console → Firestore Database → Rules, or deploy it locally with `firebase deploy --only firestore:rules` after selecting the correct Firebase project.
+1. In Firebase Console â†’ Authentication â†’ Sign-in method, enable **Email/Password** and **Google**.
+2. In Firebase Console â†’ Authentication â†’ Settings â†’ Authorized domains, ensure `emmy-kingz.github.io` and any custom domain are listed.
+3. Publish the updated `firestore.rules` from this repository in Firebase Console â†’ Firestore Database â†’ Rules, or deploy it locally with `firebase deploy --only firestore:rules` after selecting the correct Firebase project.
 4. Test with a candidate account: the candidate should read/write only their own profile and activity. The owner account should see all candidate records and notes in CRM. A non-owner must be denied CRM access.
 
 Do not announce candidate syncing as live until the new Firestore rules have been published to the Firebase project. The GitHub Pages workflow cannot publish Firebase security rules without a separate Firebase deployment credential, which is intentionally not stored in this repository.
@@ -60,8 +60,9 @@ Do not announce candidate syncing as live until the new Firestore rules have bee
 - Candidate activity creation requires an existing profile with consent set to true.
 - A candidate may read only their own profile and activity. Candidate notes are owner-only.
 - Admin access to candidate records and CRM collections is enforced in Firestore rules, not only by hiding UI elements.
-- Public contact and booking forms retain anonymous create access with validation rules. Enable Firebase App Check for the public site and consider moving unauthenticated writes through a validated Cloud Function before enforcing App Check.
+- Public contact and booking forms retain anonymous create access with strict field allow-lists, length/type validation, server timestamps, and browser-side honeypot/minimum-time/cooldown checks. For stronger bot protection, enable Firebase App Check for the deployed domains and move public writes behind a validated Cloud Function if abuse continues.
 - Candidate data is personal information. Keep consultation notes relevant, minimise what is stored, and honour deletion requests.
+- Firebase browser API keys are public client identifiers, not service-account credentials. If GitHub Secret Scanning flags one, rotate it in Google Cloud Console, restrict the replacement to the deployed site referrers and required APIs, update every client config, then disable the old key. Never commit service-account JSON, private keys or Admin SDK credentials.
 
 ## Booking and contact workflows
 
@@ -69,15 +70,15 @@ Bookings and contact requests are stored in Firestore collections `service_inqui
 
 ## Directory structure
 
-- `about/` — structured public professional profile.
-- `assets/images/` — logos and portraits.
-- `assets/docs/` — public CV and documents.
-- `assets/js/` — browser-side CV analysis and matching modules.
-- `assets/media/` — gallery, project and slide assets.
-- `jobs/` — public Jobs workspace and private candidate profile page.
-- `niche/` — focused freelance portfolio pages.
-- `crm.html` — owner-only CRM interface.
-- `firestore.rules`, `firebase.json`, `firestore.indexes.json` — Firebase configuration.
+- `about/` â€” structured public professional profile.
+- `assets/images/` â€” logos and portraits.
+- `assets/docs/` â€” public CV and documents.
+- `assets/js/` â€” browser-side CV analysis and matching modules.
+- `assets/media/` â€” gallery, project and slide assets.
+- `jobs/` â€” public Jobs workspace and private candidate profile page.
+- `niche/` â€” focused freelance portfolio pages.
+- `crm.html` â€” owner-only CRM interface.
+- `firestore.rules`, `firebase.json`, `firestore.indexes.json` â€” Firebase configuration.
 
 ## Automated checks
 
