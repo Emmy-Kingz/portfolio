@@ -143,7 +143,65 @@
             <p class="mt-4 text-xs leading-5 text-slate-500">Direct links open in a new tab. This page does not scrape or bypass Indeed or LinkedIn terms of service.</p>
           </div>
 
-          <!-- Local CV Suitability Matcher -->
+          <!-- General-purpose CV analyser: runs entirely in the visitor's browser -->
+          <section id="cv-analyzer" class="rounded-3xl border border-ink/10 bg-white p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-widest text-forest">Free CV keyword analyser</p>
+                <h2 class="mt-2 font-display text-2xl font-bold">Turn your CV into job-search keywords.</h2>
+                <p class="mt-3 text-sm leading-6 text-slate-600">Upload a text-based PDF, DOCX or TXT file, or paste your CV. The analyser identifies skill clusters, tools and likely role titles, then builds search phrases for LinkedIn and Indeed.</p>
+              </div>
+              <span class="rounded-full bg-mist px-3 py-2 text-xs font-bold text-forest"><i class="fa-solid fa-lock mr-1"></i>Private by design</span>
+            </div>
+            <div class="mt-6 grid gap-5 lg:grid-cols-[.72fr_1.28fr]">
+              <div class="rounded-2xl bg-mist p-5">
+                <label for="cv-file" class="block text-sm font-bold">Upload your CV</label>
+                <input id="cv-file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" class="mt-3 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-forest">
+                <p class="mt-3 text-xs leading-5 text-slate-500">Maximum 8 MB. Scanned PDFs without selectable text may need you to paste the text manually.</p>
+                <div id="cv-file-status" class="mt-3 min-h-10 text-xs leading-5 text-slate-600" aria-live="polite">Your CV is processed locally in this browser. It is not uploaded or saved.</div>
+              </div>
+              <div>
+                <label for="cv-text" class="block text-sm font-bold">Or paste your CV text</label>
+                <textarea id="cv-text" rows="8" maxlength="160000" class="mt-3 w-full rounded-xl border border-ink/15 px-4 py-3 text-sm leading-6 outline-none focus:border-forest" placeholder="Paste the text from your CV here. Include your summary, skills, experience and tools for more useful suggestions..."></textarea>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button id="analyze-cv" type="button" class="rounded-xl bg-ink px-6 py-3.5 text-sm font-bold text-white hover:bg-forest"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Analyse my CV</button>
+              <button id="clear-cv" type="button" class="rounded-xl border border-ink/15 px-5 py-3.5 text-sm font-bold text-slate-600 hover:border-forest hover:text-forest">Clear</button>
+            </div>
+            <div id="cv-analysis-status" class="mt-3 text-sm text-slate-500" role="status" aria-live="polite"></div>
+            <div id="cv-analysis-result" class="mt-6 hidden rounded-2xl border border-ink/10 bg-mist p-5 sm:p-6" aria-live="polite">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-widest text-forest">Your search profile</p>
+                  <h3 class="mt-2 font-display text-xl font-bold">Keywords found in your CV</h3>
+                  <p id="cv-profile-summary" class="mt-2 max-w-2xl text-sm leading-6 text-slate-600"></p>
+                </div>
+                <span id="cv-terms-count" class="rounded-xl bg-white px-4 py-3 text-sm font-bold text-forest"></span>
+              </div>
+              <div id="cv-roles-wrap" class="mt-5 hidden">
+                <p class="mb-2 text-xs font-bold uppercase tracking-widest text-forest">Role titles detected / suggested</p>
+                <div id="cv-roles" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div class="mt-5">
+                <p class="mb-2 text-xs font-bold uppercase tracking-widest text-forest">Key skills and tools</p>
+                <div id="cv-keywords" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div class="mt-6">
+                <p class="mb-2 text-xs font-bold uppercase tracking-widest text-forest">Try these job-search phrases</p>
+                <div id="cv-search-queries" class="flex flex-wrap gap-2"></div>
+                <p class="mt-2 text-xs text-slate-500">Select a phrase to place it in the job-board search field above. You can edit the wording and location before searching.</p>
+              </div>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a id="cv-indeed-link" href="https://ng.indeed.com/jobs?q=Professional" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-ink"><i class="fa-solid fa-magnifying-glass mr-2"></i>Search Indeed</a>
+                <a id="cv-linkedin-link" href="https://www.linkedin.com/jobs/search/?keywords=Professional&amp;location=Lagos%2C%20Nigeria" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl border border-ink/15 bg-white px-5 py-3 text-sm font-bold hover:border-forest hover:text-forest"><i class="fa-brands fa-linkedin mr-2"></i>Search LinkedIn</a>
+              </div>
+              <p class="mt-4 text-xs leading-5 text-slate-500">Suggestions are based on recognizable terms in the supplied CV, not a hiring decision. Verify every keyword and role title before applying.</p>
+            </div>
+          </section>
+
+          <!-- Portfolio-profile suitability matcher -->
+
           <div id="matcher-card" class="rounded-3xl border border-ink/10 bg-white p-6 sm:p-8 scroll-mt-28">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
@@ -212,6 +270,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
     import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
     import { analyzeJobFit, buildJobSearchUrl } from "../assets/js/cv-matcher.js";
+    import { analyzeCvText } from "../assets/js/cv-analyzer.js";
 
     const app = initializeApp({
       apiKey: "AIzaSyCh81saUCNHNn7Lz1Me4lrX85lnV3M4E0I",
@@ -277,6 +336,125 @@
       });
     });
     syncSearchLinks();
+
+    // General CV analyser: extract text locally, identify keyword clusters, then build job-board searches.
+    const cvFileInput = document.getElementById("cv-file");
+    const cvTextInput = document.getElementById("cv-text");
+    const cvFileStatus = document.getElementById("cv-file-status");
+    const cvAnalysisStatus = document.getElementById("cv-analysis-status");
+    const cvAnalysisResult = document.getElementById("cv-analysis-result");
+    const cvIndeedLink = document.getElementById("cv-indeed-link");
+    const cvLinkedinLink = document.getElementById("cv-linkedin-link");
+
+    async function extractCvFileText(file) {
+      if (!file) return "";
+      if (file.size > 8 * 1024 * 1024) throw new Error("Please choose a CV smaller than 8 MB.");
+      const extension = file.name.split(".").pop().toLowerCase();
+      if (extension === "txt") return await file.text();
+      if (extension === "pdf") {
+        const pdfjs = await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");
+        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+        const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        const pageText = [];
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+          const page = await pdf.getPage(pageNumber);
+          const content = await page.getTextContent();
+          pageText.push(content.items.map(item => item.str || "").join(" "));
+        }
+        const extracted = pageText.join("\n");
+        if (extracted.trim().length < 40) throw new Error("This PDF appears to be scanned or image-only. Paste its text into the box instead.");
+        return extracted;
+      }
+      if (extension === "docx") {
+        const mammothModule = await import("https://cdn.jsdelivr.net/npm/mammoth@1.9.0/+esm");
+        const mammoth = mammothModule.default || mammothModule;
+        const extracted = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+        return extracted.value || "";
+      }
+      throw new Error("Unsupported file type. Use PDF, DOCX or TXT.");
+    }
+
+    function updateCvBoardLinks() {
+      const keyword = jobQueryInput.value || "Professional";
+      const location = jobLocationInput.value || "Lagos, Nigeria";
+      cvIndeedLink.href = buildJobSearchUrl("indeed", keyword, location, indeedRegionSelect.value);
+      cvLinkedinLink.href = buildJobSearchUrl("linkedin", keyword, location, indeedRegionSelect.value);
+    }
+
+    // Keep the generated CV-search destinations in sync when visitors edit their keyword or location.
+    [jobQueryInput, jobLocationInput].forEach(input => input.addEventListener("input", updateCvBoardLinks));
+    indeedRegionSelect.addEventListener("change", updateCvBoardLinks);
+
+    function renderCvAnalysis(result) {
+      document.getElementById("cv-profile-summary").textContent = result.summary;
+      document.getElementById("cv-terms-count").textContent = result.skills.length + " terms identified";
+      const rolesWrap = document.getElementById("cv-roles-wrap");
+      const rolesEl = document.getElementById("cv-roles");
+      if (result.roles.length || result.suggestedRoles.length) {
+        rolesWrap.classList.remove("hidden");
+        rolesEl.innerHTML = [...result.roles, ...result.suggestedRoles.filter(role => !result.roles.includes(role))]
+          .slice(0, 8)
+          .map(role => `<span class="rounded-full bg-white px-3 py-2 text-xs font-bold text-forest ring-1 ring-forest/15">${escapeHtml(role)}</span>`)
+          .join("");
+      } else {
+        rolesWrap.classList.add("hidden");
+        rolesEl.innerHTML = "";
+      }
+
+      document.getElementById("cv-keywords").innerHTML = result.skills.slice(0, 24)
+        .map(skill => `<span class="rounded-full bg-white px-3 py-2 text-xs font-semibold text-slate-700 ring-1 ring-ink/5" title="${escapeHtml(skill.category)}">${escapeHtml(skill.term)}</span>`)
+        .join("");
+
+      document.getElementById("cv-search-queries").innerHTML = result.searchQueries
+        .map((query, index) => `<button type="button" data-cv-search-query="${escapeHtml(query)}" class="rounded-xl border border-forest/15 bg-white px-4 py-3 text-left text-xs font-bold text-forest hover:border-forest hover:bg-blue-50">${index + 1}. ${escapeHtml(query)} <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></button>`)
+        .join("");
+      cvAnalysisResult.classList.remove("hidden");
+      updateCvBoardLinks();
+    }
+
+    cvFileInput.addEventListener("change", () => {
+      const file = cvFileInput.files?.[0];
+      cvFileStatus.textContent = file
+        ? file.name + " selected. Its text will be extracted inside your browser when you analyse it."
+        : "Your CV is processed locally in this browser. It is not uploaded or saved.";
+    });
+
+    document.getElementById("analyze-cv").addEventListener("click", async () => {
+      cvAnalysisStatus.textContent = "Reading your CV locally…";
+      cvAnalysisResult.classList.add("hidden");
+      try {
+        const file = cvFileInput.files?.[0];
+        const sourceText = file ? await extractCvFileText(file) : cvTextInput.value;
+        const result = analyzeCvText(sourceText);
+        if (!result.valid) {
+          cvAnalysisStatus.textContent = result.message;
+          return;
+        }
+        renderCvAnalysis(result);
+        cvAnalysisStatus.textContent = "Analysis complete. Your CV text has not been uploaded or stored.";
+      } catch (error) {
+        console.error("CV analysis failed:", error);
+        cvAnalysisStatus.textContent = error?.message || "Unable to read this file. Paste the CV text and try again.";
+      }
+    });
+
+    document.getElementById("clear-cv").addEventListener("click", () => {
+      cvFileInput.value = "";
+      cvTextInput.value = "";
+      cvFileStatus.textContent = "Your CV is processed locally in this browser. It is not uploaded or saved.";
+      cvAnalysisStatus.textContent = "";
+      cvAnalysisResult.classList.add("hidden");
+    });
+
+    document.getElementById("cv-search-queries").addEventListener("click", event => {
+      const button = event.target.closest("[data-cv-search-query]");
+      if (!button) return;
+      jobQueryInput.value = button.dataset.cvSearchQuery || "";
+      syncSearchLinks();
+      updateCvBoardLinks();
+      jobQueryInput.focus();
+      jobQueryInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
 
     // Local CV suitability matcher
     const descriptionInput = document.getElementById("job-description");

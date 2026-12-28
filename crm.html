@@ -83,7 +83,6 @@
             <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
             <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
         </div>
-
         <div class="max-w-md w-full glass-card rounded-2xl p-8 sm:p-10 relative z-10">
             <div class="text-center mb-8">
                 <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -92,23 +91,31 @@
                 <h2 class="font-heading text-3xl font-bold text-dark mb-2">Admin <span class="text-gradient">Portal</span></h2>
                 <p class="text-gray-500 text-sm">Secure access to your CRM dashboard.</p>
             </div>
-            <div class="space-y-5">
+            <div class="space-y-4">
+                <button id="google-login-btn" type="button" class="w-full py-3 rounded-xl border border-gray-200 bg-white text-gray-800 hover:bg-gray-50 transition-all font-semibold flex items-center justify-center gap-3 shadow-sm">
+                    <i class="fa-brands fa-google text-lg text-[#4285F4]"></i>
+                    <span>Continue with Google</span>
+                </button>
+                <p class="text-center text-xs leading-5 text-gray-500">First-time Google sign-in creates your Firebase account automatically. CRM access still requires owner authorization.</p>
+                <div class="flex items-center gap-3 py-1">
+                    <span class="h-px flex-1 bg-gray-200"></span><span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">or use email</span><span class="h-px flex-1 bg-gray-200"></span>
+                </div>
                 <div>
                     <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fa-regular fa-envelope text-gray-400"></i></div>
-                        <input type="email" id="login-email" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none bg-white/50" placeholder="admin@example.com">
+                        <input type="email" id="login-email" autocomplete="username" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none bg-white/50" placeholder="admin@example.com">
                     </div>
                 </div>
                 <div>
                     <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fa-solid fa-lock text-gray-400"></i></div>
-                        <input type="password" id="login-password" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none bg-white/50" placeholder="••••••••">
+                        <input type="password" id="login-password" autocomplete="current-password" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none bg-white/50" placeholder="••••••••">
                     </div>
                 </div>
-                <button id="login-btn" class="w-full btn-primary py-3 rounded-xl font-semibold flex justify-center items-center gap-2 mt-2"><span>Sign In</span><i class="fa-solid fa-arrow-right text-sm"></i></button>
-                <div id="login-status" class="text-red-500 text-sm text-center mt-2 h-5 font-medium"></div>
+                <button id="login-btn" type="button" class="w-full btn-primary py-3 rounded-xl font-semibold flex justify-center items-center gap-2 mt-2"><span>Sign In with Email</span><i class="fa-solid fa-arrow-right text-sm"></i></button>
+                <div id="login-status" class="text-red-500 text-sm text-center mt-2 min-h-5 font-medium" role="status" aria-live="polite"></div>
             </div>
         </div>
     </div>
@@ -333,7 +340,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, setDoc, getDoc, onSnapshot, serverTimestamp, addDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -347,12 +354,15 @@
         };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
         const db = getFirestore(app);
 
         // DOM elements
         const loginContainer = document.getElementById('login-container');
         const dashboardContainer = document.getElementById('dashboard-container');
         const loginBtn = document.getElementById('login-btn');
+        const googleLoginBtn = document.getElementById('google-login-btn');
         const logoutBtn = document.getElementById('logout-btn');
         const loginEmail = document.getElementById('login-email');
         const loginPassword = document.getElementById('login-password');
@@ -1081,8 +1091,42 @@
             } catch (err) { console.error(err); alert('Unable to remove manager.'); }
         };
 
-        // Auth
-        loginBtn.addEventListener('click', async () => { loginStatus.textContent = ''; loginBtn.disabled = true; try { await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value); } catch (err) { loginStatus.textContent = 'Invalid credentials.'; loginBtn.disabled = false; } });
+        // Auth. A first Google sign-in provisions the Firebase Auth account; the Firestore allow-list remains authoritative.
+        function setLoginBusy(busy) {
+            loginBtn.disabled = busy;
+            googleLoginBtn.disabled = busy;
+            loginBtn.classList.toggle('opacity-60', busy);
+            googleLoginBtn.classList.toggle('opacity-60', busy);
+        }
+
+        loginBtn.addEventListener('click', async () => {
+            loginStatus.textContent = '';
+            setLoginBusy(true);
+            try {
+                await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+            } catch (err) {
+                console.error('Email sign-in failed:', err);
+                loginStatus.textContent = 'Unable to sign in with those credentials.';
+                setLoginBusy(false);
+            }
+        });
+
+        googleLoginBtn.addEventListener('click', async () => {
+            loginStatus.textContent = '';
+            setLoginBusy(true);
+            try {
+                const useRedirect = window.matchMedia('(max-width: 640px)').matches
+                    || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                if (useRedirect) await signInWithRedirect(auth, googleProvider);
+                else await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                console.error('Google sign-in failed:', err);
+                loginStatus.textContent = err?.code === 'auth/popup-closed-by-user'
+                    ? 'Google sign-in was cancelled. Try again.'
+                    : 'Google sign-in could not be completed. Check that Google is enabled for this Firebase project.';
+                setLoginBusy(false);
+            }
+        });
         logoutBtn.addEventListener('click', () => signOut(auth));
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
@@ -1091,7 +1135,7 @@
                 resetJobForm();
                 loginContainer.classList.remove('hidden');
                 dashboardContainer.classList.add('hidden');
-                loginBtn.disabled = false;
+                setLoginBusy(false);
                 loginStatus.textContent = '';
                 loginEmail.value = '';
                 loginPassword.value = '';
@@ -1118,7 +1162,7 @@
                 dashboardContainer.classList.add('hidden');
                 loginStatus.textContent = 'Your account is not authorized to access the CRM.';
                 loginStatus.className = 'text-red-500 text-sm text-center mt-2 h-5 font-medium';
-                loginBtn.disabled = false;
+                setLoginBusy(false);
                 return;
             }
 

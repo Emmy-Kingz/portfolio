@@ -12,27 +12,27 @@
     gtag('config', 'G-SLS8MFWCP6');
   </script>
 
-  <title>Emmanuel Amobi | Electrical & Electronics Engineer</title>
-  <meta name="title" content="Emmanuel Amobi | Electrical & Electronics Engineer">
-  <meta name="description" content="Electrical and Electronics Engineer in Lagos, Nigeria, specialising in solar PV, transformer maintenance, IT support, project operations and technical training.">
-  <meta name="keywords" content="Emmanuel Amobi, electrical engineer Lagos, solar PV engineer Nigeria, transformer maintenance, IT support, electrical engineering, freelance consultant">
+  <title>Emmanuel Amobi | Engineer, Digital Strategist &amp; Multimedia Professional</title>
+  <meta name="title" content="Emmanuel Amobi | Engineer, Digital Strategist & Multimedia Professional">
+  <meta name="description" content="Emmanuel Amobi is an Electrical & Electronics Engineer, digital strategist and multimedia professional working across solar energy, IT, brand strategy, content production and web projects.">
+  <meta name="keywords" content="Emmanuel Amobi, Electrical Engineer, Digital Strategist, Multimedia Manager, Solar PV, IT Consultant, Brand Strategy, Content Creation, Web Development, Video Editing, Lagos Nigeria">
   <meta name="author" content="Emmanuel Amobi">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://emmy-kingz.github.io/portfolio/">
-  <meta name="theme-color" content="#174d3a">
+  <meta name="theme-color" content="#0056b3">
   <meta name="format-detection" content="telephone=yes">
   <link rel="alternate" hreflang="en-NG" href="https://emmy-kingz.github.io/portfolio/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emmy-kingz.github.io/portfolio/">
-  <meta property="og:title" content="Emmanuel Amobi | Electrical & Electronics Engineer">
-  <meta property="og:description" content="Solar PV, transformer maintenance, IT support, technical training and engineering operations.">
+  <meta property="og:title" content="Emmanuel Amobi | Engineering, Digital Strategy & Multimedia">
+  <meta property="og:description" content="Engineering precision and creative execution across energy, digital systems, media and training.">
   <meta property="og:image" content="https://emmy-kingz.github.io/portfolio/assets/images/myphoto.jpeg">
   <meta property="og:site_name" content="Emmanuel Amobi">
   <meta property="og:locale" content="en_NG">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emmanuel Amobi | Electrical & Electronics Engineer">
+  <meta name="twitter:title" content="Emmanuel Amobi | Engineering, Digital Strategy & Multimedia">
   <meta name="twitter:description" content="Engineering-led services and selected freelance capabilities.">
   <meta name="twitter:image" content="https://emmy-kingz.github.io/portfolio/assets/images/myphoto.jpeg">
 
@@ -91,22 +91,22 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ink: "#10211b",
-            forest: "#174d3a",
-            lime: "#d8f36b",
-            mist: "#f3f6f2",
-            sand: "#ece8dc"
+            ink: "#0f172a",
+            forest: "#0056b3",
+            lime: "#dbeafe",
+            mist: "#f4f8fd",
+            sand: "#e8f1fc"
           },
           fontFamily: {
-            sans: ["DM Sans", "sans-serif"],
-            display: ["Manrope", "sans-serif"]
+            sans: ["Inter", "sans-serif"],
+            display: ["Space Grotesk", "sans-serif"]
           }
         }
       }
@@ -115,14 +115,16 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
-    :root { --ink:#10211b; --forest:#174d3a; --lime:#d8f36b; }
-    body { background:#fdfdfb; }
+    :root { --ink:#0f172a; --forest:#0056b3; --lime:#dbeafe; --secondary:#004494; }
+    body { background:#fbfdff; }
     .grid-noise {
-      background-image: linear-gradient(rgba(23,77,58,.055) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(23,77,58,.055) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(0,86,179,.10), transparent 28rem),
+        linear-gradient(rgba(0,86,179,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,86,179,.045) 1px, transparent 1px);
+      background-size: auto, 32px 32px, 32px 32px;
     }
-    .nav-scrolled { background: rgba(253,253,251,.94); box-shadow: 0 8px 30px rgba(16,33,27,.07); }
+    .nav-scrolled { background: rgba(255,255,255,.94); box-shadow: 0 8px 30px rgba(15,23,42,.08); border-color:rgba(0,86,179,.10); }
     .reveal { opacity:0; transform:translateY(20px); transition:.65s ease; }
     .reveal.visible { opacity:1; transform:none; }
     .timeline-card::before {
@@ -132,6 +134,30 @@
     .service-tab.active { background:var(--forest); color:white; }
     .modal.hidden { opacity:0; pointer-events:none; }
     .modal { transition:opacity .2s ease; }
+    .experience-slider { width:100%; overflow:hidden; }
+    .experience-track { display:flex; width:200%; transform:translateX(0); transition:transform .65s cubic-bezier(.2,.75,.25,1); }
+    .experience-slider[data-slide="1"] .experience-track { transform:translateX(-50%); }
+    .experience-panel { box-sizing:border-box; flex:0 0 50%; min-width:0; padding:.25rem; }
+    .experience-tab { transition:background .2s ease,color .2s ease,box-shadow .2s ease; }
+    .experience-tab[aria-selected="true"] { background:var(--forest); color:white; box-shadow:0 8px 20px rgba(0,86,179,.18); }
+    .experience-entry { border:1px solid rgba(15,23,42,.08); border-radius:1.1rem; background:#fff; padding:1.1rem; }
+    .experience-entry + .experience-entry { margin-top:.85rem; }
+    .project-card { border:1px solid rgba(15,23,42,.09); border-radius:1.6rem; background:#fff; overflow:hidden; transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease; }
+    .project-card:hover { transform:translateY(-4px); border-color:rgba(0,86,179,.25); box-shadow:0 24px 44px -30px rgba(15,23,42,.45); }
+    .project-modal { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:1rem; }
+    .project-modal.hidden { display:none; }
+    .project-modal-backdrop { position:absolute; inset:0; background:rgba(7,18,36,.78); backdrop-filter:blur(8px); }
+    .project-modal-panel { position:relative; z-index:1; width:min(1120px,100%); height:min(88vh,820px); display:flex; flex-direction:column; overflow:hidden; border-radius:1.5rem; background:white; box-shadow:0 30px 100px rgba(0,0,0,.35); }
+    .project-modal-panel iframe { flex:1; width:100%; min-height:0; border:0; background:#f4f8fd; }
+    @media (max-width:767px) {
+      .experience-panel { padding:0; }
+      .project-modal { padding:.5rem; }
+      .project-modal-panel { height:94vh; border-radius:1rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .experience-track,.experience-tab,.project-card { transition:none; }
+      .project-card:hover { transform:none; }
+    }
   </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-lime selection:text-ink">
@@ -145,6 +171,7 @@
         <a href="#home" class="nav-link text-sm font-semibold hover:text-forest">Home</a>
         <a href="#about" class="nav-link text-sm font-semibold hover:text-forest">About</a>
         <a href="#experience" class="nav-link text-sm font-semibold hover:text-forest">Experience</a>
+        <a href="#projects" class="nav-link text-sm font-semibold hover:text-forest">Projects</a>
         <a href="#services" class="nav-link text-sm font-semibold hover:text-forest">Services</a>
         <a href="#partners" class="nav-link text-sm font-semibold hover:text-forest">Partners</a>
         <a href="jobs/" class="nav-link text-sm font-semibold hover:text-forest">Jobs</a>
@@ -158,6 +185,7 @@
       <a href="#home" class="block border-b border-slate-100 py-4 font-bold">Home</a>
       <a href="#about" class="block border-b border-slate-100 py-4 font-bold">About</a>
       <a href="#experience" class="block border-b border-slate-100 py-4 font-bold">Experience</a>
+      <a href="#projects" class="block border-b border-slate-100 py-4 font-bold">Projects</a>
       <a href="#services" class="block border-b border-slate-100 py-4 font-bold">Services</a>
       <a href="#partners" class="block border-b border-slate-100 py-4 font-bold">Partners</a>
       <a href="jobs/" class="block border-b border-slate-100 py-4 font-bold">Jobs</a>
@@ -172,14 +200,14 @@
         <div class="relative z-10 pb-16 lg:pb-24">
           <div class="mb-7 flex items-center gap-3">
             <span class="h-2.5 w-2.5 rounded-full bg-forest"></span>
-            <span class="text-xs font-bold uppercase tracking-[0.24em] text-forest">Available for engineering opportunities</span>
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-forest">Available for engineering, digital and multimedia opportunities</span>
           </div>
           <h1 class="max-w-4xl font-display text-5xl font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl lg:text-[78px]">
-            Engineering systems.<br>
-            <span class="text-forest">Solving problems.</span>
+            Engineering precision.<br>
+            <span class="text-forest">Creative execution.</span>
           </h1>
           <p class="mt-8 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
-            I’m Emmanuel Amobi, an Electrical & Electronics Engineer working across solar PV, transformer maintenance, technical operations and IT support.
+            I’m Emmanuel Amobi — an Electrical & Electronics Engineer, digital strategist and multimedia professional. I build practical systems, shape brand stories and turn complex ideas into useful experiences.
           </p>
           <div class="mt-9 flex flex-wrap gap-3">
             <a href="#services" class="rounded-full bg-ink px-7 py-4 font-bold text-white shadow-lg shadow-ink/10 hover:-translate-y-0.5 hover:bg-forest">
@@ -191,8 +219,8 @@
           </div>
           <div class="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-ink/10 pt-7">
             <div><strong class="block font-display text-2xl">B.Eng.</strong><span class="text-sm text-slate-500">Electrical & Electronics</span></div>
-            <div><strong class="block font-display text-2xl">45%</strong><span class="text-sm text-slate-500">Training improvement</span></div>
-            <div><strong class="block font-display text-2xl">95%</strong><span class="text-sm text-slate-500">Field completion rate</span></div>
+            <div><strong class="block font-display text-2xl">100%</strong><span class="text-sm text-slate-500">WHO data compliance</span></div>
+            <div><strong class="block font-display text-2xl">200+</strong><span class="text-sm text-slate-500">AFRES executives</span></div>
           </div>
         </div>
         <div class="relative mx-auto w-full max-w-md pb-12 lg:pb-20">
@@ -216,10 +244,10 @@
         </div>
         <div class="reveal">
           <p class="text-xl leading-9 text-slate-700">
-            I’m an Electrical & Electronics Engineer with hands-on experience in solar PV identification and installation, transformer testing and maintenance, LPG operations, IT support and technical training.
+            I work at the intersection of engineering, digital operations and creative media. My experience spans solar and electrical systems, multimedia leadership, web platforms, brand communication, IT support and technical instruction.
           </p>
           <p class="mt-6 leading-8 text-slate-600">
-            My work combines engineering fundamentals with disciplined operations: safe execution, accurate troubleshooting, inventory control, procurement, logistics and clear stakeholder communication. I’m also available for structured freelance work where my technical and digital experience adds value.
+            I bring an engineer’s mindset to digital work: define the problem, understand the system, execute carefully and measure the outcome. From field operations and WHO data supervision to SalesRuby campaign content and the MBTECH platform, I combine practical delivery with clear communication.
           </p>
           <div class="mt-10 grid gap-4 sm:grid-cols-3">
             <div class="rounded-2xl border border-ink/10 p-5"><i class="fa-solid fa-solar-panel text-forest"></i><p class="mt-4 font-bold">Solar & electrical</p></div>
@@ -232,71 +260,161 @@
 
     <section id="experience" class="bg-mist py-24 lg:py-32">
       <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="reveal mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="reveal mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.22em] text-forest">Career record</p>
-            <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Experience</h2>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-forest">Professional journey</p>
+            <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Engineering depth. Creative execution.</h2>
           </div>
-          <p class="max-w-md text-slate-600">Field, operations and instructional experience across energy, technical education and customer operations.</p>
+          <p class="max-w-md text-slate-600">Explore the two connected sides of my career. Switch between engineering and freelance experience while keeping the skills and projects in view.</p>
         </div>
 
-        <div class="grid gap-14 lg:grid-cols-[1.35fr_.65fr]">
-          <div class="reveal relative ml-6 border-l border-ink/20 pl-10">
-            <article class="timeline-card relative pb-12">
-              <p class="text-xs font-bold uppercase tracking-widest text-forest">Sep 2026 – Present</p>
-              <h3 class="mt-2 font-display text-2xl font-bold">Solar Engineer (Intern)</h3>
-              <p class="mt-1 text-sm font-semibold text-slate-500">Havilah Solar Systems · Lagos</p>
-              <p class="mt-4 leading-7 text-slate-600">Hands-on solar PV learning across identification, troubleshooting, installation and maintenance for residential, commercial and industrial systems. Contributing to a 24 kVA inverter, 45 kWh battery and 22.5 kW panel project while supporting larger deployments.</p>
-            </article>
-            <article class="timeline-card relative pb-12">
-              <p class="text-xs font-bold uppercase tracking-widest text-forest">Aug 2025 – Dec 2025</p>
-              <h3 class="mt-2 font-display text-2xl font-bold">L.P.G Sales Engineer</h3>
-              <p class="mt-1 text-sm font-semibold text-slate-500">Amobi Royal Gas · Lagos</p>
-              <p class="mt-4 leading-7 text-slate-600">Managed sales follow-up and LPG operational safety, including cylinder inspection and leak checks. Coordinated inventory, procurement and logistics to reduce stockouts and keep deliveries on schedule.</p>
-            </article>
-            <article class="timeline-card relative pb-12">
-              <p class="text-xs font-bold uppercase tracking-widest text-forest">Aug 2024 – Aug 2025</p>
-              <h3 class="mt-2 font-display text-2xl font-bold">Technical Class Instructor</h3>
-              <p class="mt-1 text-sm font-semibold text-slate-500">National Youth Service Corps · Kaduna</p>
-              <p class="mt-4 leading-7 text-slate-600">Taught Basic Electricity, Computer Studies and Electrical Installation/Maintenance. Practical sessions and assessments improved student proficiency scores by 45%.</p>
-            </article>
-            <article class="timeline-card relative">
-              <p class="text-xs font-bold uppercase tracking-widest text-forest">Aug 2021 – Jan 2022</p>
-              <h3 class="mt-2 font-display text-2xl font-bold">Engineering Staff (Internship/SIWES)</h3>
-              <p class="mt-1 text-sm font-semibold text-slate-500">Ikeja Electric PLC · Lagos</p>
-              <p class="mt-4 leading-7 text-slate-600">Supported distribution transformer testing, fault diagnosis and maintenance. Contributed to efficient procedures, a 95% field-operation completion rate and cross-functional technical problem-solving.</p>
-            </article>
+        <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+          <div class="inline-flex flex-wrap gap-2 rounded-full border border-ink/10 bg-white p-1.5" role="tablist" aria-label="Experience categories">
+            <button id="experience-tab-engineering" type="button" role="tab" aria-controls="experience-panel-engineering" aria-selected="true" data-experience-slide="0" class="experience-tab rounded-full px-5 py-3 text-sm font-bold text-slate-600">Engineering</button>
+            <button id="experience-tab-freelance" type="button" role="tab" aria-controls="experience-panel-freelance" aria-selected="false" data-experience-slide="1" class="experience-tab rounded-full px-5 py-3 text-sm font-bold text-slate-600">Freelance &amp; Digital</button>
           </div>
+          <p id="experience-slide-status" class="text-xs font-bold uppercase tracking-widest text-slate-500">01 / 02 · Engineering experience</p>
+        </div>
 
-          <aside class="reveal space-y-5">
-            <div class="rounded-3xl bg-ink p-7 text-white">
-              <p class="text-xs font-bold uppercase tracking-widest text-lime">Education</p>
-              <h3 class="mt-5 font-display text-xl font-bold">B.Eng., Electrical & Electronics Engineering</h3>
-              <p class="mt-3 text-sm text-white/70">Chukwuemeka Odumegwu Ojukwu University</p>
-              <p class="mt-1 text-sm text-white/70">Dec 2017 – Oct 2022</p>
-            </div>
-            <div class="rounded-3xl border border-ink/10 bg-white p-7">
-              <p class="text-xs font-bold uppercase tracking-widest text-forest">Core capabilities</p>
-              <div class="mt-5 flex flex-wrap gap-2 text-sm">
-                <span class="rounded-full bg-mist px-3 py-2">Solar PV</span>
-                <span class="rounded-full bg-mist px-3 py-2">Troubleshooting</span>
-                <span class="rounded-full bg-mist px-3 py-2">Transformer testing</span>
-                <span class="rounded-full bg-mist px-3 py-2">IT support</span>
-                <span class="rounded-full bg-mist px-3 py-2">Procurement</span>
-                <span class="rounded-full bg-mist px-3 py-2">Project operations</span>
-                <span class="rounded-full bg-mist px-3 py-2">Technical training</span>
+        <div id="experience-slider" class="experience-slider" data-slide="0">
+          <div class="experience-track">
+            <section id="experience-panel-engineering" class="experience-panel" role="tabpanel" aria-labelledby="experience-tab-engineering">
+              <div class="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
+                <div class="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+                  <p class="text-xs font-bold uppercase tracking-widest text-forest">Engineering &amp; technical operations</p>
+                  <h3 class="mt-3 font-display text-2xl font-bold">Field experience and systems delivery</h3>
+                  <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Practical experience across solar PV systems, electrical maintenance, LPG operations, field troubleshooting and technical instruction.</p>
+                  <div class="mt-7 grid gap-4 md:grid-cols-2">
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Sep 2026 – Present</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Solar Engineer (Intern)</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">Havilah Solar Systems · Lagos</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Developing hands-on experience in solar PV identification, troubleshooting, installation and maintenance for residential, commercial and industrial systems. Recent project contribution: 24 kVA inverter, 45 kWh battery and 22.5 kW panels.</p>
+                    </article>
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Aug 2025 – Dec 2025</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">L.P.G Sales Engineer</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">Amobi Royal Gas · Lagos</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Supported sales, customer follow-up and LPG safety compliance across handling, storage, cylinder inspection and leak checks. Coordinated stock monitoring, procurement, deliveries and logistics.</p>
+                    </article>
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Aug 2024 – Aug 2025</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Technical Class Instructor</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">National Youth Service Corps · Kaduna</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Delivered Basic Electricity, Computer Studies and Electrical Installation/Maintenance Works at Government Technical College, Soba LGA. Practical sessions and assessments contributed to a 45% improvement in student proficiency.</p>
+                    </article>
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Aug 2021 – Jan 2022</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Engineering Staff (Internship/SIWES)</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">Ikeja Electric PLC · Lagos</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Applied Electrical &amp; Electronics Engineering concepts to distribution transformer equipment testing, fault diagnosis and maintenance. Supported efficient field procedures and a 95% field-operation completion rate.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <aside class="space-y-5">
+                  <div class="rounded-3xl bg-ink p-7 text-white">
+                    <p class="text-xs font-bold uppercase tracking-widest text-lime">Education</p>
+                    <h3 class="mt-4 font-display text-xl font-bold">B.Eng., Electrical &amp; Electronics Engineering</h3>
+                    <p class="mt-2 text-sm text-white/70">Chukwuemeka Odumegwu Ojukwu University</p>
+                    <p class="mt-1 text-sm text-white/70">Dec 2017 – Oct 2022</p>
+                  </div>
+                  <div class="rounded-3xl border border-ink/10 bg-white p-7">
+                    <p class="text-xs font-bold uppercase tracking-widest text-forest">Engineering core capabilities</p>
+                    <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+                      <span class="rounded-full bg-mist px-3 py-2">Solar PV installation &amp; maintenance</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Electrical installation</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Transformer testing</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Fault diagnosis</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Safety compliance</span>
+                      <span class="rounded-full bg-mist px-3 py-2">IT support &amp; troubleshooting</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Inventory &amp; procurement</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Logistics &amp; operations</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Project &amp; site management</span>
+                      <span class="rounded-full bg-mist px-3 py-2">Technical training</span>
+                    </div>
+                  </div>
+                  <div class="rounded-3xl border border-blue-100 bg-blue-50 p-7">
+                    <p class="text-xs font-bold uppercase tracking-widest text-forest">Professional foundation</p>
+                    <ul class="mt-4 space-y-3 text-sm font-semibold text-slate-700">
+                      <li><i class="fa-solid fa-check mr-2 text-forest"></i>B.Eng. Electrical &amp; Electronics Engineering</li>
+                      <li><i class="fa-solid fa-check mr-2 text-forest"></i>National Youth Service</li>
+                      <li><i class="fa-solid fa-check mr-2 text-forest"></i>Nigerian Society of Engineers</li>
+                      <li><i class="fa-solid fa-check mr-2 text-forest"></i>Digital Marketing, Tech Support &amp; Project Management</li>
+                    </ul>
+                  </div>
+                </aside>
               </div>
-            </div>
-            <div class="rounded-3xl border border-ink/10 bg-lime p-7">
-              <p class="text-xs font-bold uppercase tracking-widest">Certification</p>
-              <ul class="mt-4 space-y-3 text-sm font-semibold">
-                <li><i class="fa-solid fa-check mr-2"></i>B.Eng. degree</li>
-                <li><i class="fa-solid fa-check mr-2"></i>NYSC certificate</li>
-                <li><i class="fa-solid fa-check mr-2"></i>Digital marketing & tech support</li>
-                <li><i class="fa-solid fa-check mr-2"></i>Nigerian Society of Engineers</li>
-              </ul>
-            </div>
-          </aside>
+            </section>
+
+            <section id="experience-panel-freelance" class="experience-panel" role="tabpanel" aria-labelledby="experience-tab-freelance" aria-hidden="true">
+              <div class="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
+                <div class="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+                  <p class="text-xs font-bold uppercase tracking-widest text-forest">Freelance &amp; additional experience</p>
+                  <h3 class="mt-3 font-display text-2xl font-bold">Brand, media and digital operations</h3>
+                  <p class="mt-3 text-sm leading-6 text-slate-600">A second track spanning multimedia leadership, social content, hybrid IT support, e-commerce operations and customer communication.</p>
+                  <div class="mt-7 space-y-3">
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Mar 2026 – Aug 2026</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Brand / Multimedia Manager</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">Bestfit Building Tech (BlueSky Roofing)</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Managed brand and campaign execution alongside branch operations and lead tracking. Helped develop digital systems for lead generation and e-commerce inventory, supporting online storefront and sales operations.</p>
+                    </article>
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Dec 2025 – Mar 2026</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Social Media Content Intern</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">SalesRuby Ltd</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Supported the Africa Revenue Summit (AFRES) visual narrative and social strategy, producing promotional videos and teasers, coordinating pre-event campaign content and providing live multimedia coverage for a two-day summit attended by 200+ executives.</p>
+                    </article>
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Sep 2022 – Aug 2024</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Social Media / IT Assistant (Freelance &amp; Hybrid)</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">MESOBEST TECHNOLOGY NG</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Managed and optimized social media platforms, provided hardware, software and network support, and supported e-commerce initiatives. Reported outcomes included 40% growth in brand visibility, 20% lower downtime and 25% growth in online engagement.</p>
+                    </article>
+                    <article class="experience-entry">
+                      <p class="text-xs font-bold uppercase tracking-widest text-forest">Jan 2023 – Jul 2024</p>
+                      <h4 class="mt-2 font-display text-lg font-bold">Customer Support / Social Media Manager (Part-time)</h4>
+                      <p class="mt-1 text-sm font-semibold text-slate-500">TobyBrown Services</p>
+                      <p class="mt-3 text-sm leading-6 text-slate-600">Part-time role combining customer support and social media management, with a focus on responsive communication and consistent online presence.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <aside class="space-y-5">
+                  <div class="rounded-3xl bg-ink p-7 text-white">
+                    <p class="text-xs font-bold uppercase tracking-widest text-lime">Freelance core capabilities</p>
+                    <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+                      <span class="rounded-full bg-white/10 px-3 py-2">Content creation</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Social media management</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Digital marketing</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Brand &amp; multimedia coordination</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">E-commerce &amp; web management</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">IT support &amp; troubleshooting</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Customer service</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Communication &amp; collaboration</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Leadership &amp; team coordination</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Project &amp; resource management</span>
+                      <span class="rounded-full bg-white/10 px-3 py-2">Technical tutoring</span>
+                    </div>
+                  </div>
+                  <div class="rounded-3xl border border-ink/10 bg-white p-7">
+                    <p class="text-xs font-bold uppercase tracking-widest text-forest">Selected projects</p>
+                    <ul class="mt-4 space-y-4 text-sm">
+                      <li><strong class="block">MBTECH NG platform</strong><span class="text-slate-500">Academy, e-commerce store and talent ecosystem · <a class="text-forest underline" href="https://github.com/Emmy-Kingz/mbtech.ng" target="_blank" rel="noopener noreferrer">GitHub repository</a></span></li>
+                      <li><strong class="block">Africa Revenue Summit (AFRES)</strong><span class="text-slate-500">Multimedia strategy, campaign assets and live coverage</span></li>
+                      <li><strong class="block">SLC 2026 interactive brochure</strong><span class="text-slate-500">Industry-specific content switching and print-ready PDF flow · <a class="text-forest underline" href="https://github.com/Emmy-Kingz/slcbrochure2026" target="_blank" rel="noopener noreferrer">GitHub repository</a></span></li>
+                      <li><strong class="block">Niche portfolio microsites</strong><span class="text-slate-500">Engineering, design, video production and coaching portfolios</span></li>
+                      <li><strong class="block">Bestfit / BlueSky digital operations</strong><span class="text-slate-500">Lead tracking, e-commerce inventory and brand campaigns</span></li>
+                    </ul>
+                  </div>
+                  <a href="https://www.linkedin.com/in/emmanuel-amobi/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50 p-5 text-sm font-bold text-forest hover:bg-blue-100">
+                    View LinkedIn experience <i class="fa-brands fa-linkedin text-xl"></i>
+                  </a>
+                </aside>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </section>
@@ -403,6 +521,87 @@
               <i class="fa-solid fa-chalkboard-user text-forest"></i><h4 class="mt-4 font-bold">Coaching & Tutoring</h4><p class="mt-2 text-sm text-slate-500">Technical, academic and career mentoring</p><span class="mt-4 inline-block text-sm font-bold text-forest">Explore <i class="fa-solid fa-arrow-right ml-1 transition group-hover:translate-x-1"></i></span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="bg-white py-24 lg:py-32">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-forest">Selected work</p>
+            <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Projects, platforms &amp; campaigns.</h2>
+          </div>
+          <p class="max-w-md leading-7 text-slate-600">A selection of digital products, creative campaigns and specialist portfolios that connect my engineering and freelance work.</p>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <article class="project-card reveal">
+            <div class="relative aspect-[16/8] overflow-hidden bg-slate-900">
+              <img src="assets/images/mbtech-preview.png" alt="MBTECH NG website preview" class="h-full w-full object-cover object-top" loading="lazy">
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-2 text-xs font-bold text-forest">Live digital platform</span>
+            </div>
+            <div class="p-6 sm:p-7">
+              <p class="text-xs font-bold uppercase tracking-widest text-forest">Web development · Jan–Mar 2026</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">MBTECH NG</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">A connected platform for technical education, e-commerce and talent opportunities, built around a responsive React interface and Firebase services.</p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button type="button" data-open-project-preview class="rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-forest"><i class="fa-solid fa-window-maximize mr-2"></i>Preview Lite version</button>
+                <a href="https://mbtech.com.ng/?lite=1" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-ink/15 px-5 py-3 text-sm font-bold hover:border-forest hover:text-forest">Open in new tab</a>
+                <a href="https://github.com/Emmy-Kingz/mbtech.ng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-1 py-3 text-sm font-bold text-forest hover:underline">Source repository <i class="fa-brands fa-github ml-2"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 p-8 text-white">
+              <div class="max-w-md text-center">
+                <i class="fa-solid fa-chart-line text-4xl text-blue-100"></i>
+                <p class="mt-4 text-xs font-bold uppercase tracking-[0.24em] text-blue-100">SalesRuby · 2026</p>
+                <h3 class="mt-3 font-display text-3xl font-bold">Sales Leadership Conference</h3>
+                <p class="mt-2 text-sm text-white/75">Interactive industry brochure experience</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7">
+              <p class="text-xs font-bold uppercase tracking-widest text-forest">Interactive web design</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">SLC 2026 brochure generator</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">A responsive brochure builder with industry-specific content switching, audience-focused messaging and print-optimised A4 PDF output.</p>
+              <a href="https://github.com/Emmy-Kingz/slcbrochure2026" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center text-sm font-bold text-forest hover:underline">View project repository <i class="fa-brands fa-github ml-2"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-slate-950 via-slate-800 to-blue-700 p-8 text-white">
+              <div class="max-w-md text-center">
+                <i class="fa-solid fa-video text-4xl text-blue-200"></i>
+                <p class="mt-4 text-xs font-bold uppercase tracking-[0.24em] text-blue-200">Multimedia leadership</p>
+                <h3 class="mt-3 font-display text-3xl font-bold">Africa Revenue Summit</h3>
+                <p class="mt-2 text-sm text-white/75">SalesRuby · 200+ executives</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7">
+              <p class="text-xs font-bold uppercase tracking-widest text-forest">Campaign &amp; event production</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">AFRES multimedia coverage</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">Visual storytelling, promotional videos, social campaign assets, photography and live multimedia coverage for a two-day leadership summit.</p>
+              <a href="https://www.linkedin.com/in/emmanuel-amobi/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center text-sm font-bold text-forest hover:underline">View professional profile <i class="fa-brands fa-linkedin ml-2"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-indigo-950 via-blue-900 to-cyan-700 p-8 text-white">
+              <div class="max-w-md text-center">
+                <i class="fa-solid fa-layer-group text-4xl text-cyan-100"></i>
+                <p class="mt-4 text-xs font-bold uppercase tracking-[0.24em] text-cyan-100">Specialist portfolios</p>
+                <h3 class="mt-3 font-display text-3xl font-bold">Niche microsite suite</h3>
+                <p class="mt-2 text-sm text-white/75">One portfolio, multiple specialist experiences</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7">
+              <p class="text-xs font-bold uppercase tracking-widest text-forest">Web design · Brand experience</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Engineering, design, video &amp; coaching</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">A set of focused microsites with distinct visual identities, specialist toolsets and a shared inquiry workflow.</p>
+              <a href="niche/consult/" class="mt-5 inline-flex items-center text-sm font-bold text-forest hover:underline">Explore niche portfolios <i class="fa-solid fa-arrow-right ml-2"></i></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -552,6 +751,24 @@
     </div>
   </div>
 
+  <div id="project-preview-modal" class="project-modal hidden" aria-hidden="true">
+    <div class="project-modal-backdrop" data-close-project-preview></div>
+    <section class="project-modal-panel" role="dialog" aria-modal="true" aria-labelledby="project-preview-title">
+      <header class="flex items-center justify-between gap-4 border-b border-slate-200 px-4 py-3 sm:px-6">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-forest">Interactive project preview</p>
+          <h2 id="project-preview-title" class="mt-1 font-display text-lg font-bold">MBTECH NG · Lite experience</h2>
+        </div>
+        <button id="close-project-preview" type="button" class="rounded-full border border-slate-200 px-4 py-2 text-sm font-bold hover:bg-slate-50" aria-label="Close project preview">Close <i class="fa-solid fa-xmark ml-1"></i></button>
+      </header>
+      <iframe id="mbtech-lite-frame" src="about:blank" data-src="https://mbtech.com.ng/?lite=1" title="MBTECH NG Lite website preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+      <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-500 sm:px-6">
+        <span>Preview uses the MBTECH Lite experience to keep the overlay responsive.</span>
+        <a href="https://mbtech.com.ng/?lite=1" target="_blank" rel="noopener noreferrer" class="font-bold text-forest hover:underline">Open MBTECH in a new tab <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
+      </footer>
+    </section>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs, onSnapshot, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
@@ -566,6 +783,71 @@
     };
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    // Accessible horizontal experience switcher.
+    const experienceSlider = document.getElementById("experience-slider");
+    const experienceTabs = [...document.querySelectorAll("[data-experience-slide]")];
+    const experienceStatus = document.getElementById("experience-slide-status");
+    if (experienceSlider && experienceTabs.length) {
+      const experiencePanels = [...experienceSlider.querySelectorAll(".experience-panel")];
+      const slideLabels = ["Engineering experience", "Freelance and digital experience"];
+      const setExperienceSlide = index => {
+        const activeIndex = Number(index) === 1 ? 1 : 0;
+        experienceSlider.dataset.slide = String(activeIndex);
+        experienceTabs.forEach((tab, tabIndex) => {
+          const active = tabIndex === activeIndex;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        experiencePanels.forEach((panel, panelIndex) => {
+          const active = panelIndex === activeIndex;
+          panel.setAttribute("aria-hidden", String(!active));
+          panel.inert = !active;
+        });
+        if (experienceStatus) experienceStatus.textContent = (activeIndex + 1).toString().padStart(2, "0") + " / 02 · " + slideLabels[activeIndex];
+      };
+      experienceTabs.forEach(tab => tab.addEventListener("click", () => setExperienceSlide(tab.dataset.experienceSlide)));
+      experienceTabs.forEach((tab, tabIndex) => tab.addEventListener("keydown", event => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const nextIndex = event.key === "ArrowRight" ? (tabIndex + 1) % experienceTabs.length : (tabIndex + experienceTabs.length - 1) % experienceTabs.length;
+          experienceTabs[nextIndex].focus();
+          setExperienceSlide(nextIndex);
+        }
+      }));
+      setExperienceSlide(0);
+    }
+
+    // Load the MBTECH Lite site only after a visitor asks to preview it.
+    const projectPreviewModal = document.getElementById("project-preview-modal");
+    const mbtechFrame = document.getElementById("mbtech-lite-frame");
+    const closeProjectPreviewButton = document.getElementById("close-project-preview");
+    let lastProjectPreviewTrigger = null;
+    let priorBodyOverflow = "";
+    const closeProjectPreview = () => {
+      if (!projectPreviewModal) return;
+      projectPreviewModal.classList.add("hidden");
+      projectPreviewModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = priorBodyOverflow;
+      if (mbtechFrame) mbtechFrame.src = "about:blank";
+      lastProjectPreviewTrigger?.focus();
+    };
+    document.querySelectorAll("[data-open-project-preview]").forEach(button => {
+      button.addEventListener("click", () => {
+        lastProjectPreviewTrigger = button;
+        priorBodyOverflow = document.body.style.overflow;
+        projectPreviewModal.classList.remove("hidden");
+        projectPreviewModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (mbtechFrame && mbtechFrame.src === "about:blank") mbtechFrame.src = mbtechFrame.dataset.src;
+        closeProjectPreviewButton?.focus();
+      });
+    });
+    closeProjectPreviewButton?.addEventListener("click", closeProjectPreview);
+    projectPreviewModal?.querySelectorAll("[data-close-project-preview]").forEach(element => element.addEventListener("click", closeProjectPreview));
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape" && projectPreviewModal && !projectPreviewModal.classList.contains("hidden")) closeProjectPreview();
+    });
 
     const nav = document.getElementById("main-nav");
     const menuButton = document.getElementById("menu-button");
