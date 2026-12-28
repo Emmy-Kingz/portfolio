@@ -20,6 +20,10 @@ Bookings and contact requests are stored in Firestore collections `service_inqui
 
 ## CRM access
 
+- Sign in with either email/password or Google. A first Google sign-in creates a Firebase Authentication account automatically.
+- Google authentication does not grant CRM permissions by itself. The owner email remains the super admin; all other users need an active `crm_users/{email}` authorization record.
+- Enable Google in Firebase Console → Authentication → Sign-in method, and add the portfolio host (for example, `emmy-kingz.github.io`) plus any custom domain to Authorized domains.
+
 `emmanuel.amobi03@gmail.com` is the super admin. The owner can authorize existing Firebase Auth users as managers from the Team Access tab. Managers can synchronize, search, update and export records. Only the super admin can delete records or change team authorization.
 
 ## Security deployment requirements
@@ -34,6 +38,8 @@ Bookings and contact requests are stored in Firestore collections `service_inqui
 The homepage freelance section links to the consulting, graphic design, video editing and tutoring microsites. Specialized niche imagery is organized under `assets/niche/`. Partners are public homepage cards stored in the `partners` Firestore collection and managed from the CRM Partners tab. Managers can add or hide partners; only the super admin can delete partners.
 
 ## Jobs page and CRM listings
+
+The public Jobs page also includes a general CV keyword analyser. Visitors can upload a text-based PDF, DOCX or TXT file, or paste CV text. Parsing and keyword extraction happen in the browser; the CV is not sent to Firestore or another application server. The analyser suggests skill clusters, possible role directions and editable search phrases for LinkedIn and Indeed. Scanned/image-only PDFs need pasted text because no OCR is performed.
 
 The dedicated `/jobs` page (`jobs/index.html`) provides:
 
