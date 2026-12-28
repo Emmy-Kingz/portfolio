@@ -1,48 +1,83 @@
-# portfolio
-Engineering-led portfolio for Emmanuel Mmesoma Amobi.
+# Emmanuel Amobi portfolio
 
-The site is a single-page static web app with hash sections for Home, About, Experience, Services and Contact. Booking and contact submissions are stored in Firebase Firestore. The authenticated CRM is available at `crm.html`.
+Engineering-led portfolio for Emmanuel Mmesoma Amobi, Electrical and Electronics Engineer, digital strategist and multimedia professional based in Lagos, Nigeria.
+
+Production site: https://emmy-kingz.github.io/portfolio/
+
+## Public profile and discoverability
+
+- Homepage: `index.html` — overview, selected experience, services and projects.
+- Full professional biography: `about/index.html` — crawlable biography, CV-verified chronology, capabilities, education and project list.
+- Public Jobs workspace: `jobs/index.html` — job-search links, a general CV keyword analyser, and a local role-fit utility.
+- `robots.txt` permits common search and AI crawlers to fetch the website.
+- `sitemap.xml` lists the homepage, About page and Jobs page.
+- `llms.txt` provides a concise machine-readable guide to the public professional facts and canonical sources.
+- The homepage and About page include Person/ProfilePage/ItemList structured data, canonical URLs and social preview metadata.
+
+Crawling permission and structured data improve machine discoverability, but they do not guarantee indexing, citations, or inclusion in AI answers. Submit the sitemap in Google Search Console after deployment and monitor its indexing report.
+
+## Candidate Jobs workspace
+
+Candidates use `/jobs/` and `/jobs/profile.html`. The candidate portal is separate from the CRM and is marked `noindex,nofollow`.
+
+Candidate flow:
+1. Candidates create an account or sign in with Firebase Email/Password or Google.
+2. They can fill their profile: name, contact details, location, target roles, skills, professional links and career summary.
+3. An explicit consent checkbox is required before the profile can be saved and activity sync enabled.
+4. The original CV file and raw CV text stay in the candidate's browser. The general CV analyser may sync only the selected keyword summary, role suggestions and search phrases to the candidate's Firebase profile.
+5. With consent enabled, opening Indeed/LinkedIn job searches from the Jobs page adds a job-search activity record. Candidates can manually add application updates in their profile page.
+6. The profile page shows a private activity timeline for CV analyses and application history.
+
+This is an activity tracker and consultation lead workflow; it does not submit job applications to employers, scrape job-board content, or upload CV files.
+
+## CRM — administrator only
+
+The CRM is `/crm.html` and is marked `noindex,nofollow,noarchive`. The client-side auth gate only admits `emmanuel.amobi03@gmail.com`. Manager access has been removed. The Firestore rules in this repository also make the owner the only administrator for bookings, leads, partners, curated jobs, candidate records and consultation notes.
+
+The CRM includes a **Job Seekers** tab with:
+- Searchable candidate list with contact information, target roles, skills and activity counts.
+- Candidate detail view with submitted profile fields, CV keyword summaries, LinkedIn/portfolio links and chronological activity timeline.
+- Private consultation notes, relationship stage and follow-up date.
+- Candidate data export is not enabled by default; records are read directly from Firestore within the owner-only CRM.
+
+## Firebase configuration and required deployment
+
+The website uses Firebase project `emmy-kingz`. The client config contains only the public Firebase web-app configuration; do not add service-account keys or privileged secrets to the repository.
+
+**Important: publishing the GitHub Pages website does not publish Firestore rules or Authentication provider settings.** Before candidate syncing can work:
+
+1. In Firebase Console → Authentication → Sign-in method, enable **Email/Password** and **Google**.
+2. In Firebase Console → Authentication → Settings → Authorized domains, ensure `emmy-kingz.github.io` and any custom domain are listed.
+3. Publish the updated `firestore.rules` from this repository in Firebase Console → Firestore Database → Rules, or deploy it locally with `firebase deploy --only firestore:rules` after selecting the correct Firebase project.
+4. Test with a candidate account: the candidate should read/write only their own profile and activity. The owner account should see all candidate records and notes in CRM. A non-owner must be denied CRM access.
+
+Do not announce candidate syncing as live until the new Firestore rules have been published to the Firebase project. The GitHub Pages workflow cannot publish Firebase security rules without a separate Firebase deployment credential, which is intentionally not stored in this repository.
+
+### Security notes
+
+- Firestore candidate profile and activity records require Firebase Authentication.
+- Candidate activity creation requires an existing profile with consent set to true.
+- A candidate may read only their own profile and activity. Candidate notes are owner-only.
+- Admin access to candidate records and CRM collections is enforced in Firestore rules, not only by hiding UI elements.
+- Public contact and booking forms retain anonymous create access with validation rules. Enable Firebase App Check for the public site and consider moving unauthenticated writes through a validated Cloud Function before enforcing App Check.
+- Candidate data is personal information. Keep consultation notes relevant, minimise what is stored, and honour deletion requests.
+
+## Booking and contact workflows
+
+Bookings and contact requests are stored in Firestore collections `service_inquiries` and `lead_messages`. Public submissions are tracked with source, currency, engagement, estimate and checkout method. The WhatsApp checkout opens a pre-filled conversation with `08109006065`; no card payment is collected on this page.
 
 ## Directory structure
 
-- `assets/images/` - logos and portraits
-- `assets/docs/` - downloadable CV and documents
-- `assets/js/` - shared frontend modules (`microsite-booking.js`, `cv-matcher.js`)
-- `assets/media/` - gallery, project and slide assets
-- `jobs/` - dedicated engineering Jobs page with live Indeed/LinkedIn search links and local CV matcher
-- `niche/` - focused freelance portfolio pages
-- `crm.html` - Firebase-backed booking, partner and job listing management
-- `firebase.json`, `firestore.rules`, `firestore.indexes.json` - Firebase configuration
+- `about/` — structured public professional profile.
+- `assets/images/` — logos and portraits.
+- `assets/docs/` — public CV and documents.
+- `assets/js/` — browser-side CV analysis and matching modules.
+- `assets/media/` — gallery, project and slide assets.
+- `jobs/` — public Jobs workspace and private candidate profile page.
+- `niche/` — focused freelance portfolio pages.
+- `crm.html` — owner-only CRM interface.
+- `firestore.rules`, `firebase.json`, `firestore.indexes.json` — Firebase configuration.
 
-## Booking and payments
+## Automated checks
 
-Bookings and contact requests are stored in Firestore collections `service_inquiries` and `lead_messages`. Public submissions are tracked with source, currency, engagement, estimate and checkout method. The WhatsApp checkout opens a pre-filled conversation with `08109006065`; no card payment is collected until a payment gateway is configured. Payment status can be updated in the CRM.
-
-## CRM access
-
-- Sign in with either email/password or Google. A first Google sign-in creates a Firebase Authentication account automatically.
-- Google authentication does not grant CRM permissions by itself. The owner email remains the super admin; all other users need an active `crm_users/{email}` authorization record.
-- Enable Google in Firebase Console → Authentication → Sign-in method, and add the portfolio host (for example, `emmy-kingz.github.io`) plus any custom domain to Authorized domains.
-
-`emmanuel.amobi03@gmail.com` is the super admin. The owner can authorize existing Firebase Auth users as managers from the Team Access tab. Managers can synchronize, search, update and export records. Only the super admin can delete records or change team authorization.
-
-## Security deployment requirements
-
-- Enable Firebase App Check for the portfolio origin before enforcing App Check in Firestore rules.
-- Use reCAPTCHA Enterprise or reCAPTCHA v3 as the App Check provider.
-- Move public form writes through a validated Cloud Function or add App Check enforcement to unauthenticated Firestore writes.
-- Keep audit-log writes server-validated and do not expose manager credentials or service-account keys in browser code.
-
-## Partner and portfolio sections
-
-The homepage freelance section links to the consulting, graphic design, video editing and tutoring microsites. Specialized niche imagery is organized under `assets/niche/`. Partners are public homepage cards stored in the `partners` Firestore collection and managed from the CRM Partners tab. Managers can add or hide partners; only the super admin can delete partners.
-
-## Jobs page and CRM listings
-
-The public Jobs page also includes a general CV keyword analyser. Visitors can upload a text-based PDF, DOCX or TXT file, or paste CV text. Parsing and keyword extraction happen in the browser; the CV is not sent to Firestore or another application server. The analyser suggests skill clusters, possible role directions and editable search phrases for LinkedIn and Indeed. Scanned/image-only PDFs need pasted text because no OCR is performed.
-
-The dedicated `/jobs` page (`jobs/index.html`) provides:
-
-- Direct, live search links for Indeed (`ng`, global `.com`, UK `.co.uk`, Canada `.ca`) and LinkedIn with role presets (no scraping).
-- A local browser-side CV suitability matcher (`assets/js/cv-matcher.js`) grounded in `assets/docs/EMMANUEL AMOBI - 2026 New CV.pdf`, scoring matched CV themes and flagging requirements not explicitly listed on the CV (such as AutoCAD, PLC/SCADA, COREN, PMP, NEBOSH, postgraduate degrees, or 5+ years experience).
-- CRM-managed curated job listings loaded from the Firestore `jobs` collection (`active == true`). Managers can add, edit, search, and hide/show jobs from the CRM Jobs tab; only the super admin can delete listings. Deploy updated `firestore.rules` after changing rules.
+GitHub Actions runs Node 22 tests for the CV keyword analyser and page integration/module syntax. The Pages workflow runs those checks before building and publishing the static site.
