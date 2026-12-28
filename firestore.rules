@@ -6,25 +6,49 @@ service cloud.firestore {
         && request.auth.token.email == 'emmanuel.amobi03@gmail.com';
     }
 
-    function isManager() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/crm_users/$(request.auth.token.email))
-        && get(/databases/$(database)/documents/crm_users/$(request.auth.token.email)).data.active == true
-        && get(/databases/$(database)/documents/crm_users/$(request.auth.token.email)).data.role == 'manager';
+    // CRM administration is deliberately restricted to the portfolio owner.
+    function canManage() {
+      return isOwner();
     }
 
-    function canManage() {
-      return isOwner() || isManager();
+    function validCandidateProfile(uid) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'email', 'name', 'phone', 'location', 'headline',
+          'targetRoles', 'skills', 'linkedinUrl', 'portfolioUrl', 'summary',
+          'consent', 'consentAt', 'createdAt', 'updatedAt',
+          'cvSkills', 'cvRoles', 'cvCategories', 'cvSearchQueries', 'cvUpdatedAt'
+        ])
+        && request.resource.data.keys().hasAll(['uid', 'email', 'name', 'consent', 'consentAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.consent is bool
+        && request.resource.data.consentAt is timestamp
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time
+        && (!('phone' in request.resource.data) || (request.resource.data.phone is string && request.resource.data.phone.size() <= 40))
+        && (!('location' in request.resource.data) || (request.resource.data.location is string && request.resource.data.location.size() <= 120))
+        && (!('headline' in request.resource.data) || (request.resource.data.headline is string && request.resource.data.headline.size() <= 160))
+        && (!('targetRoles' in request.resource.data) || (request.resource.data.targetRoles is list && request.resource.data.targetRoles.size() <= 10))
+        && (!('skills' in request.resource.data) || (request.resource.data.skills is list && request.resource.data.skills.size() <= 40))
+        && (!('linkedinUrl' in request.resource.data) || (request.resource.data.linkedinUrl is string && request.resource.data.linkedinUrl.size() <= 500 && (request.resource.data.linkedinUrl == '' || request.resource.data.linkedinUrl.matches('^https?://.*'))))
+        && (!('portfolioUrl' in request.resource.data) || (request.resource.data.portfolioUrl is string && request.resource.data.portfolioUrl.size() <= 500 && (request.resource.data.portfolioUrl == '' || request.resource.data.portfolioUrl.matches('^https?://.*'))))
+        && (!('summary' in request.resource.data) || (request.resource.data.summary is string && request.resource.data.summary.size() <= 1200))
+        && (!('cvSkills' in request.resource.data) || (request.resource.data.cvSkills is list && request.resource.data.cvSkills.size() <= 40))
+        && (!('cvRoles' in request.resource.data) || (request.resource.data.cvRoles is list && request.resource.data.cvRoles.size() <= 10))
+        && (!('cvCategories' in request.resource.data) || (request.resource.data.cvCategories is list && request.resource.data.cvCategories.size() <= 10))
+        && (!('cvSearchQueries' in request.resource.data) || (request.resource.data.cvSearchQueries is list && request.resource.data.cvSearchQueries.size() <= 5))
+        && (!('cvUpdatedAt' in request.resource.data) || request.resource.data.cvUpdatedAt is timestamp);
     }
 
     match /crm_users/{email} {
-      allow read: if isOwner() || (request.auth != null && request.auth.token.email == email);
-      allow create, update, delete: if isOwner();
+      allow read, create, update, delete: if isOwner();
     }
 
     match /service_inquiries/{document=**} {
-      allow create: if request.auth == null
-        && request.resource.data.keys().hasAll(['name', 'email', 'service', 'message'])
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'service', 'message'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1
         && request.resource.data.email is string
@@ -36,13 +60,11 @@ service cloud.firestore {
         && (!('source' in request.resource.data) || request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite'])
         && (!('status' in request.resource.data) || request.resource.data.status == 'new')
         && (!('paymentStatus' in request.resource.data) || request.resource.data.paymentStatus == 'awaiting_quote');
-      allow read, update: if canManage();
-      allow delete: if isOwner();
+      allow read, update, delete: if canManage();
     }
 
     match /lead_messages/{document=**} {
-      allow create: if request.auth == null
-        && request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1
         && request.resource.data.email is string
@@ -53,8 +75,7 @@ service cloud.firestore {
         && request.resource.data.timestamp == request.time
         && (!('source' in request.resource.data) || request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite'])
         && (!('status' in request.resource.data) || request.resource.data.status == 'new');
-      allow read, update: if canManage();
-      allow delete: if isOwner();
+      allow read, update, delete: if canManage();
     }
 
     match /audit_logs/{document=**} {
@@ -66,7 +87,8 @@ service cloud.firestore {
           'updated_booking', 'deleted_record', 'updated_lead_status',
           'authorized_manager', 'removed_manager', 'added_partner',
           'updated_partner_visibility', 'deleted_partner',
-          'added_job', 'updated_job', 'updated_job_visibility', 'deleted_job'
+          'added_job', 'updated_job', 'updated_job_visibility', 'deleted_job',
+          'updated_candidate_consultation'
         ];
       allow read: if isOwner();
       allow update, delete: if false;
@@ -74,16 +96,7 @@ service cloud.firestore {
 
     match /partners/{document=**} {
       allow read: if true;
-      allow create: if canManage()
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 1
-        && request.resource.data.name.size() <= 120
-        && (!('description' in request.resource.data) || request.resource.data.description is string)
-        && (!('url' in request.resource.data) || request.resource.data.url is string)
-        && (!('imageUrl' in request.resource.data) || request.resource.data.imageUrl is string)
-        && (!('active' in request.resource.data) || request.resource.data.active is bool)
-        && (!('featured' in request.resource.data) || request.resource.data.featured is bool);
-      allow update: if canManage()
+      allow create, update: if canManage()
         && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() > 1 && request.resource.data.name.size() <= 120))
         && (!('description' in request.resource.data) || request.resource.data.description is string)
         && (!('url' in request.resource.data) || request.resource.data.url is string)
@@ -94,7 +107,7 @@ service cloud.firestore {
     }
 
     match /jobs/{jobId} {
-      allow read: if resource.data.active == true || canManage();
+      allow read: if resource.data.active == true || isOwner();
       allow create: if canManage()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 1
@@ -119,6 +132,73 @@ service cloud.firestore {
         && (!('active' in request.resource.data) || request.resource.data.active is bool)
         && (!('skills' in request.resource.data) || (request.resource.data.skills is list && request.resource.data.skills.size() <= 25))
         && (!('postedAt' in request.resource.data) || request.resource.data.postedAt is string || request.resource.data.postedAt is timestamp);
+      allow delete: if isOwner();
+    }
+
+    // Candidate account holders can see only their own profile and activity.
+    // CRM notes are private to the portfolio owner.
+    match /candidate_profiles/{uid} {
+      allow read: if isOwner() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && validCandidateProfile(uid)
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.consentAt == request.time;
+      allow update: if isOwner() || (
+        request.auth != null
+        && request.auth.uid == uid
+        && validCandidateProfile(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'phone', 'location', 'headline', 'targetRoles', 'skills',
+          'linkedinUrl', 'portfolioUrl', 'summary', 'consent', 'consentAt',
+          'updatedAt', 'cvSkills', 'cvRoles', 'cvCategories', 'cvSearchQueries', 'cvUpdatedAt'
+        ])
+      );
+      allow delete: if isOwner();
+    }
+
+    match /candidate_activity/{activityId} {
+      allow read: if isOwner() || (request.auth != null && request.auth.uid == resource.data.ownerUid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'type', 'title', 'summary', 'company', 'role', 'board',
+          'status', 'searchTerm', 'location', 'jobUrl', 'score',
+          'keywords', 'roles', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll(['ownerUid', 'type', 'title', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/candidate_profiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/candidate_profiles/$(request.auth.uid)).data.consent == true
+        && request.resource.data.type in ['cv_analysis', 'job_search', 'job_match', 'application_update']
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.createdAt == request.time
+        && (!('summary' in request.resource.data) || (request.resource.data.summary is string && request.resource.data.summary.size() <= 1200))
+        && (!('company' in request.resource.data) || (request.resource.data.company is string && request.resource.data.company.size() <= 160))
+        && (!('role' in request.resource.data) || (request.resource.data.role is string && request.resource.data.role.size() <= 160))
+        && (!('board' in request.resource.data) || (request.resource.data.board is string && request.resource.data.board.size() <= 60))
+        && (!('status' in request.resource.data) || (request.resource.data.status is string && request.resource.data.status.size() <= 40))
+        && (!('searchTerm' in request.resource.data) || (request.resource.data.searchTerm is string && request.resource.data.searchTerm.size() <= 200))
+        && (!('location' in request.resource.data) || (request.resource.data.location is string && request.resource.data.location.size() <= 120))
+        && (!('jobUrl' in request.resource.data) || (request.resource.data.jobUrl is string && request.resource.data.jobUrl.size() <= 2000 && (request.resource.data.jobUrl == '' || request.resource.data.jobUrl.matches('^https?://.*'))))
+        && (!('score' in request.resource.data) || (request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100))
+        && (!('keywords' in request.resource.data) || (request.resource.data.keywords is list && request.resource.data.keywords.size() <= 30))
+        && (!('roles' in request.resource.data) || (request.resource.data.roles is list && request.resource.data.roles.size() <= 10));
+      allow update, delete: if isOwner();
+    }
+
+    match /candidate_notes/{uid} {
+      allow read: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'status', 'followUpDate', 'consultationNotes', 'updatedAt', 'updatedBy'])
+        && request.resource.data.status in ['new', 'contacted', 'consultation_scheduled', 'consultation_completed', 'closed']
+        && (!('followUpDate' in request.resource.data) || (request.resource.data.followUpDate is string && request.resource.data.followUpDate.size() <= 20))
+        && (!('consultationNotes' in request.resource.data) || (request.resource.data.consultationNotes is string && request.resource.data.consultationNotes.size() <= 5000))
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.token.email;
       allow delete: if isOwner();
     }
   }

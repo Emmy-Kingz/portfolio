@@ -150,6 +150,7 @@
             <div class="flex flex-wrap gap-2 mb-6">
                 <button id="inquiries-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 bg-primary/10 text-primary">Service Inquiries</button>
                 <button id="leads-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">General Leads</button>
+                <button id="candidates-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">Job Seekers</button>
                 <button id="partners-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">Partners</button>
                 <button id="jobs-tab" class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">Jobs</button>
                 <button id="team-tab" class="hidden px-6 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-800 transition-all duration-200">Team Access</button>
@@ -215,6 +216,35 @@
             </div>
 
             <!-- Partner Management -->
+            <div id="candidates-content" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-primary">Candidate relationship management</p>
+                        <h3 class="mt-2 text-xl font-bold text-dark">Job seeker profiles & activity</h3>
+                        <p class="mt-2 max-w-2xl text-sm text-gray-500">Review candidate details, saved CV keyword summaries, job searches and application updates. Add private consultation notes and follow-up dates.</p>
+                    </div>
+                    <input id="candidates-search" type="search" placeholder="Search name, email, role or skill..." class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-primary sm:w-80">
+                </div>
+                <div id="candidates-loading" class="hidden py-6 text-center text-sm text-gray-500">Syncing candidate profiles…</div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50"><tr>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Candidate</th>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Target roles</th>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Skills</th>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Activity</th>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Follow-up stage</th>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Last updated</th>
+                            <th class="px-5 py-4 text-left text-xs font-semibold uppercase text-gray-500">Action</th>
+                        </tr></thead>
+                        <tbody id="candidates-table-body" class="divide-y divide-gray-100">
+                            <tr><td colspan="7" class="px-6 py-8 text-center text-sm text-gray-500">Open this tab to sync candidate profiles.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-4 text-xs leading-6 text-gray-400">Candidate information and activity are private CRM records. Only the portfolio owner can access this workspace.</p>
+            </div>
+
             <div id="partners-content" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                 <div class="mb-6 grid gap-4 md:grid-cols-2">
                     <div><label for="partner-name" class="block text-sm font-medium text-gray-700 mb-1">Partner name *</label><input type="text" id="partner-name" class="w-full rounded-lg border border-gray-200 px-4 py-2.5 focus:border-primary focus:outline-none"></div>
@@ -296,6 +326,68 @@
         </main>
     </div>
 
+    <!-- MODAL: Candidate details, private activity and consultation follow-up -->
+    <div id="candidate-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/70 p-4">
+        <div class="mx-auto my-6 w-full max-w-5xl rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+            <div class="flex items-start justify-between gap-4 border-b border-gray-100 pb-5">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-primary">Private candidate record</p>
+                    <h3 id="candidate-modal-name" class="mt-2 text-2xl font-bold text-dark">Candidate profile</h3>
+                    <p id="candidate-modal-email" class="mt-1 text-sm text-gray-500"></p>
+                </div>
+                <button id="candidate-modal-close" type="button" class="rounded-full border border-gray-200 px-4 py-2 text-sm font-bold text-gray-600 hover:bg-gray-50">Close</button>
+            </div>
+            <div class="mt-6 grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
+                <div class="space-y-5">
+                    <section class="rounded-xl bg-slate-50 p-5">
+                        <h4 class="font-bold text-dark">Candidate details</h4>
+                        <dl class="mt-4 space-y-3 text-sm">
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">Phone</dt><dd id="candidate-modal-phone" class="mt-1 break-words text-gray-700"></dd></div>
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">Location</dt><dd id="candidate-modal-location" class="mt-1 text-gray-700"></dd></div>
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">Headline</dt><dd id="candidate-modal-headline" class="mt-1 text-gray-700"></dd></div>
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">Target roles</dt><dd id="candidate-modal-roles" class="mt-1 text-gray-700"></dd></div>
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">Skills</dt><dd id="candidate-modal-skills" class="mt-1 text-gray-700"></dd></div>
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">Career summary</dt><dd id="candidate-modal-summary" class="mt-1 whitespace-pre-wrap text-gray-700"></dd></div>
+                            <div><dt class="text-xs font-semibold uppercase text-gray-400">CV analysis keywords</dt><dd id="candidate-modal-cv" class="mt-1 text-gray-700"></dd></div>
+                        </dl>
+                        <div class="mt-5 flex flex-wrap gap-3 text-sm font-bold">
+                            <a id="candidate-modal-mail" class="text-primary hover:underline">Email candidate</a>
+                            <a id="candidate-modal-linkedin" class="hidden text-primary hover:underline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a id="candidate-modal-portfolio" class="hidden text-primary hover:underline" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                        </div>
+                    </section>
+                    <section class="rounded-xl border border-gray-100 p-5">
+                        <h4 class="font-bold text-dark">Consultation & follow-up</h4>
+                        <label class="mt-4 block text-sm font-semibold text-gray-700">Relationship stage
+                            <select id="candidate-management-status" class="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2.5 font-normal">
+                                <option value="new">New lead</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="consultation_scheduled">Consultation scheduled</option>
+                                <option value="consultation_completed">Consultation completed</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </label>
+                        <label class="mt-4 block text-sm font-semibold text-gray-700">Follow-up date
+                            <input id="candidate-follow-up" type="date" class="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2.5 font-normal">
+                        </label>
+                        <label class="mt-4 block text-sm font-semibold text-gray-700">Private consultation notes
+                            <textarea id="candidate-consultation-notes" rows="6" maxlength="5000" placeholder="Record candidate goals, skills gaps, recommended roles, CV improvements and agreed next steps." class="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2.5 font-normal"></textarea>
+                        </label>
+                        <button id="candidate-save-management" type="button" class="mt-4 w-full rounded-lg bg-primary px-5 py-3 font-bold text-white hover:bg-secondary">Save consultation record</button>
+                        <p id="candidate-management-status-message" class="mt-3 min-h-5 text-xs text-gray-500" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+                <section class="rounded-xl border border-gray-100 p-5">
+                    <h4 class="font-bold text-dark">Candidate activity timeline</h4>
+                    <p class="mt-1 text-xs leading-5 text-gray-500">Searches, CV keyword summaries and application updates submitted through the Jobs workspace.</p>
+                    <div id="candidate-modal-activity" class="mt-5 max-h-[75vh] space-y-3 overflow-y-auto">
+                        <p class="rounded-lg bg-slate-50 p-4 text-sm text-gray-500">No saved activity yet.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL: Edit Service Inquiry -->
     <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-6">
@@ -371,11 +463,13 @@
         const leadsTab = document.getElementById('leads-tab');
         const partnersTab = document.getElementById('partners-tab');
         const jobsTab = document.getElementById('jobs-tab');
+        const candidatesTab = document.getElementById('candidates-tab');
         const teamTab = document.getElementById('team-tab');
         const inquiriesContent = document.getElementById('inquiries-content');
         const leadsContent = document.getElementById('leads-content');
         const partnersContent = document.getElementById('partners-content');
         const jobsContent = document.getElementById('jobs-content');
+        const candidatesContent = document.getElementById('candidates-content');
         const teamContent = document.getElementById('team-content');
         let currentRole = null;
 
@@ -390,6 +484,8 @@
         function getServiceBadge(s) { return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">${escapeHtml(s || 'N/A')}</span>`; }
 
         let serviceData = [], leadsData = [];
+        let candidatesData = [], candidateActivityData = [], candidateNotesData = [];
+        let selectedCandidateUid = null;
 
         // Search and render for Service Inquiries
         const inquiriesSearch = document.getElementById('inquiries-search');
@@ -641,6 +737,8 @@
             const editJobButton = event.target.closest('[data-action="edit-job"]');
             const removeJobButton = event.target.closest('[data-action="remove-job"]');
             const teamButton = event.target.closest('[data-action="remove-team-member"]');
+            const candidateButton = event.target.closest('[data-action="view-candidate"]');
+            if (candidateButton) openCandidateRecord(candidateButton.dataset.uid);
             if (partnerButton) window.removePartner(partnerButton.dataset.id);
             if (editJobButton) window.editJob(editJobButton.dataset.id);
             if (removeJobButton) window.removeJob(removeJobButton.dataset.id);
@@ -671,10 +769,182 @@
             }
         };
 
+
+        // Candidate profiles and their private activity stream. This tab is visible only to the owner.
+        const candidatesSearch = document.getElementById('candidates-search');
+        function candidateTime(value) {
+            if (!value) return 0;
+            if (typeof value.toMillis === 'function') return value.toMillis();
+            if (typeof value.seconds === 'number') return value.seconds * 1000;
+            const parsed = Date.parse(value);
+            return Number.isNaN(parsed) ? 0 : parsed;
+        }
+        function renderCandidatesTable() {
+            const tbody = document.getElementById('candidates-table-body');
+            const term = (candidatesSearch?.value || '').toLowerCase().trim();
+            const rows = candidatesData.filter(candidate => {
+                const terms = [
+                    candidate.name, candidate.email, candidate.phone, candidate.location,
+                    candidate.headline, ...(candidate.targetRoles || []), ...(candidate.skills || []),
+                    ...(candidate.cvSkills || []), ...(candidate.cvRoles || [])
+                ].join(' ').toLowerCase();
+                return !term || terms.includes(term);
+            });
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-sm text-gray-500">No candidate profiles match this search.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map(candidate => {
+                const activity = candidateActivityData.filter(item => item.ownerUid === candidate.uid);
+                const note = candidateNotesData.find(item => item.uid === candidate.uid) || {};
+                const roles = (candidate.targetRoles || []).slice(0, 3).join(', ') || 'Not specified';
+                const skills = (candidate.skills || candidate.cvSkills || []).slice(0, 4).join(', ') || 'Not specified';
+                return `
+                    <tr class="align-top hover:bg-slate-50">
+                        <td class="px-5 py-4">
+                            <p class="font-semibold text-gray-900">${escapeHtml(candidate.name || 'Candidate')}</p>
+                            <a class="mt-1 block text-xs text-primary hover:underline" href="mailto:${escapeHtml(candidate.email || '')}">${escapeHtml(candidate.email || '')}</a>
+                            <p class="mt-1 text-xs text-gray-400">${escapeHtml(candidate.phone || candidate.location || '')}</p>
+                        </td>
+                        <td class="px-5 py-4 text-xs leading-5 text-gray-600">${escapeHtml(roles)}</td>
+                        <td class="px-5 py-4 text-xs leading-5 text-gray-600">${escapeHtml(skills)}</td>
+                        <td class="px-5 py-4 text-sm text-gray-600">${activity.length} item(s)</td>
+                        <td class="px-5 py-4 text-xs font-semibold text-gray-600">${escapeHtml((note.status || 'new').replaceAll('_', ' '))}</td>
+                        <td class="px-5 py-4 text-xs text-gray-400">${formatDate(candidate.updatedAt)}</td>
+                        <td class="px-5 py-4"><button type="button" class="rounded-lg bg-primary/10 px-3 py-2 text-xs font-bold text-primary hover:bg-primary hover:text-white" data-action="view-candidate" data-uid="${escapeHtml(candidate.uid)}">Open record</button></td>
+                    </tr>`;
+            }).join('');
+        }
+        async function loadCandidates() {
+            if (currentRole !== 'owner') return;
+            const tbody = document.getElementById('candidates-table-body');
+            document.getElementById('candidates-loading').classList.remove('hidden');
+            try {
+                const [profilesSnap, activitySnap, notesSnap] = await Promise.all([
+                    getDocs(collection(db, 'candidate_profiles')),
+                    getDocs(collection(db, 'candidate_activity')),
+                    getDocs(collection(db, 'candidate_notes'))
+                ]);
+                candidatesData = profilesSnap.docs.map(item => ({ uid: item.id, ...item.data() }))
+                    .sort((a, b) => candidateTime(b.updatedAt) - candidateTime(a.updatedAt));
+                candidateActivityData = activitySnap.docs.map(item => ({ id: item.id, ...item.data() }))
+                    .sort((a, b) => candidateTime(b.createdAt) - candidateTime(a.createdAt));
+                candidateNotesData = notesSnap.docs.map(item => ({ uid: item.id, ...item.data() }));
+                renderCandidatesTable();
+            } catch (error) {
+                console.error('Candidate CRM sync failed:', error);
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-sm text-red-500">Candidate records could not be loaded. Check the deployed Firestore rules.</td></tr>';
+            } finally {
+                document.getElementById('candidates-loading').classList.add('hidden');
+            }
+        }
+        function openCandidateRecord(uid) {
+            const candidate = candidatesData.find(item => item.uid === uid);
+            if (!candidate) return;
+            selectedCandidateUid = uid;
+            const note = candidateNotesData.find(item => item.uid === uid) || {};
+            const setText = (id, value) => { document.getElementById(id).textContent = value || 'Not provided'; };
+            setText('candidate-modal-name', candidate.name || 'Candidate');
+            setText('candidate-modal-email', candidate.email || '');
+            setText('candidate-modal-phone', candidate.phone);
+            setText('candidate-modal-location', candidate.location);
+            setText('candidate-modal-headline', candidate.headline);
+            setText('candidate-modal-roles', (candidate.targetRoles || []).join(', '));
+            setText('candidate-modal-skills', (candidate.skills || []).join(', '));
+            setText('candidate-modal-summary', candidate.summary);
+            setText('candidate-modal-cv', (candidate.cvSkills || []).join(', ') || 'No CV analysis saved');
+            const mail = document.getElementById('candidate-modal-mail');
+            mail.href = 'mailto:' + encodeURIComponent(candidate.email || '');
+            mail.textContent = 'Email candidate';
+            const setExternal = (id, value) => {
+                const anchor = document.getElementById(id);
+                if (value && /^https?:\/\//i.test(value)) {
+                    anchor.href = value;
+                    anchor.classList.remove('hidden');
+                } else {
+                    anchor.removeAttribute('href');
+                    anchor.classList.add('hidden');
+                }
+            };
+            setExternal('candidate-modal-linkedin', candidate.linkedinUrl);
+            setExternal('candidate-modal-portfolio', candidate.portfolioUrl);
+
+            document.getElementById('candidate-management-status').value = note.status || 'new';
+            document.getElementById('candidate-follow-up').value = note.followUpDate || '';
+            document.getElementById('candidate-consultation-notes').value = note.consultationNotes || '';
+            document.getElementById('candidate-management-status-message').textContent = '';
+            const records = candidateActivityData.filter(item => item.ownerUid === uid);
+            document.getElementById('candidate-modal-activity').innerHTML = records.length ? records.map(item => {
+                const date = formatDate(item.createdAt);
+                const details = [item.company, item.board, item.status?.replaceAll('_', ' '), item.location].filter(Boolean).join(' · ');
+                const keywords = (item.keywords || []).slice(0, 12).join(', ');
+                return `<article class="rounded-xl border border-gray-100 p-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2"><h5 class="font-semibold text-gray-900">${escapeHtml(item.title || item.type || 'Activity')}</h5><time class="text-[10px] text-gray-400">${escapeHtml(date)}</time></div>
+                    <p class="mt-2 text-[10px] font-bold uppercase tracking-wider text-primary">${escapeHtml((item.type || 'activity').replaceAll('_', ' '))}</p>
+                    <p class="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-600">${escapeHtml(item.summary || '')}</p>
+                    ${details ? `<p class="mt-2 text-xs text-gray-500">${escapeHtml(details)}</p>` : ''}
+                    ${item.searchTerm ? `<p class="mt-2 text-xs text-gray-500">Search: ${escapeHtml(item.searchTerm)}</p>` : ''}
+                    ${keywords ? `<p class="mt-2 text-xs text-gray-500">Keywords: ${escapeHtml(keywords)}</p>` : ''}
+                </article>`;
+            }).join('') : '<p class="rounded-xl bg-slate-50 p-4 text-sm text-gray-500">No activity has been synced yet.</p>';
+            document.getElementById('candidate-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCandidateRecord() {
+            document.getElementById('candidate-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            selectedCandidateUid = null;
+        }
+        candidatesSearch?.addEventListener('input', renderCandidatesTable);
+        document.getElementById('candidate-modal-close').addEventListener('click', closeCandidateRecord);
+        document.getElementById('candidate-modal').addEventListener('click', event => {
+            if (event.target.id === 'candidate-modal') closeCandidateRecord();
+        });
+        document.getElementById('candidate-save-management').addEventListener('click', async () => {
+            if (!selectedCandidateUid || currentRole !== 'owner') return;
+            const button = document.getElementById('candidate-save-management');
+            const statusMessage = document.getElementById('candidate-management-status-message');
+            button.disabled = true;
+            statusMessage.textContent = 'Saving consultation notes…';
+            const status = document.getElementById('candidate-management-status').value;
+            const followUpDate = document.getElementById('candidate-follow-up').value;
+            const consultationNotes = document.getElementById('candidate-consultation-notes').value.trim();
+            try {
+                const note = {
+                    uid: selectedCandidateUid,
+                    status,
+                    followUpDate,
+                    consultationNotes,
+                    updatedAt: serverTimestamp(),
+                    updatedBy: auth.currentUser?.email || ''
+                };
+                await setDoc(doc(db, 'candidate_notes', selectedCandidateUid), note, { merge: true });
+                await addDoc(collection(db, 'audit_logs'), {
+                    action: 'updated_candidate_consultation',
+                    recordId: selectedCandidateUid,
+                    status,
+                    actor: auth.currentUser?.email || '',
+                    timestamp: serverTimestamp()
+                });
+                candidateNotesData = [
+                    ...candidateNotesData.filter(item => item.uid !== selectedCandidateUid),
+                    { ...note, updatedAt: new Date() }
+                ];
+                statusMessage.textContent = 'Consultation record saved.';
+                renderCandidatesTable();
+            } catch (error) {
+                console.error('Candidate consultation save failed:', error);
+                statusMessage.textContent = 'Unable to save notes. Check the Firestore rules and try again.';
+            } finally {
+                button.disabled = false;
+            }
+        });
+
         // Tabs
         const tabPairs = [
             [inquiriesTab, inquiriesContent],
             [leadsTab, leadsContent],
+            [candidatesTab, candidatesContent],
             [partnersTab, partnersContent],
             [jobsTab, jobsContent],
             [teamTab, teamContent]
@@ -691,6 +961,7 @@
         };
         inquiriesTab.addEventListener('click', () => activateTab(inquiriesTab, inquiriesContent));
         leadsTab.addEventListener('click', () => activateTab(leadsTab, leadsContent));
+        candidatesTab.addEventListener('click', () => { activateTab(candidatesTab, candidatesContent); loadCandidates(); });
         partnersTab.addEventListener('click', () => { activateTab(partnersTab, partnersContent); loadPartners(); });
         jobsTab.addEventListener('click', () => { activateTab(jobsTab, jobsContent); loadJobs(); });
         teamTab.addEventListener('click', () => activateTab(teamTab, teamContent));
@@ -1143,18 +1414,8 @@
             }
 
             const email = (user.email || '').toLowerCase();
-            if (email === 'emmanuel.amobi03@gmail.com') {
-                currentRole = 'owner';
-            } else {
-                try {
-                    const accessSnap = await getDoc(doc(db, 'crm_users', email));
-                    const access = accessSnap.data();
-                    currentRole = accessSnap.exists() && access.active === true && access.role === 'manager' ? 'manager' : null;
-                } catch (err) {
-                    console.error(err);
-                    currentRole = null;
-                }
-            }
+            // Only the portfolio owner's account is permitted into the CRM.
+            currentRole = email === 'emmanuel.amobi03@gmail.com' ? 'owner' : null;
 
             if (!currentRole) {
                 await signOut(auth);
@@ -1168,11 +1429,10 @@
 
             loginContainer.classList.add('hidden');
             dashboardContainer.classList.remove('hidden');
-            teamTab.classList.toggle('hidden', currentRole !== 'owner');
-            document.querySelector('#dashboard-container h2').innerHTML = `Welcome back, <span class="text-gradient">${currentRole === 'owner' ? 'Super Admin' : 'Manager'}</span>`;
+            teamTab.classList.add('hidden');
+            document.querySelector('#dashboard-container h2').innerHTML = 'Welcome back, <span class="text-gradient">Administrator</span>';
             fetchServiceInquiries();
             fetchLeadMessages();
-            if (currentRole === 'owner') loadTeam();
         });
     </script>
 </body>

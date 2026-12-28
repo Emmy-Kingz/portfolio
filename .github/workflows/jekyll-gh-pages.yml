@@ -34,6 +34,8 @@ jobs:
           node-version: 22
       - name: Test CV keyword analyser
         run: node --experimental-default-type=module scripts/test-cv-analyzer.mjs
+      - name: Check page integration and inline module syntax
+        run: node scripts/test-portfolio-integration.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll

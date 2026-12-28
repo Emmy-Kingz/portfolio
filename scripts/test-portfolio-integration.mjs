@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const files = [
+const moduleFiles = [
   ["index.html", "homepage"],
   ["crm.html", "CRM"],
-  ["jobs/index.html", "Jobs page"]
+  ["jobs/index.html", "Jobs page"],
+  ["jobs/profile.html", "Candidate profile"]
 ];
 
-for (const [path, label] of files) {
+for (const [path, label] of moduleFiles) {
   const html = readFileSync(path, "utf8");
   const match = html.match(/<script type="module">([\s\S]*?)<\/script>/i);
   assert.ok(match, label + " should contain its module script");
@@ -24,6 +25,11 @@ assert.ok(home.includes('id="experience-slider"'));
 assert.ok(home.includes('data-experience-slide="1"'));
 assert.ok(home.includes('id="projects"'));
 assert.ok(home.includes('data-src="https://mbtech.com.ng/?lite=1"'));
+assert.ok(home.includes('href="about/"'));
+assert.ok(home.includes('href="jobs/profile.html"'));
+assert.ok(!home.includes('href="crm.html"'));
+assert.ok(home.includes('max-image-preview:large'));
+
 assert.ok(home.includes("Mar 2026 – Aug 2026"));
 assert.ok(home.includes("Bestfit Building Tech (BlueSky Roofing)"));
 assert.ok(home.includes("Dec 2025 – Mar 2026"));
@@ -33,15 +39,71 @@ assert.ok(home.includes("TobyBrown Services"));
 assert.ok(!home.includes("Independent Cluster Supervisor"));
 assert.ok(!home.includes("Mathematics Teacher"));
 
+const about = readFileSync("about/index.html", "utf8");
+assert.ok(about.includes('rel="canonical"'));
+assert.ok(about.includes('"@type":"ProfilePage"'));
+assert.ok(about.includes('"@type":"Person"'));
+assert.ok(about.includes('"@type":"ItemList"'));
+assert.ok(about.includes("Havilah Solar Systems"));
+assert.ok(about.includes("SLC 2026 brochure generator"));
+for (const match of about.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+  assert.doesNotThrow(() => JSON.parse(match[1]), "About page structured data should be valid JSON");
+}
+
 const crm = readFileSync("crm.html", "utf8");
+assert.ok(crm.includes('name="robots" content="noindex,nofollow,noarchive"'));
 assert.ok(crm.includes('id="google-login-btn"'));
 assert.ok(crm.includes("GoogleAuthProvider"));
 assert.ok(crm.includes("signInWithPopup"));
-assert.ok(crm.includes("signInWithRedirect"));
+assert.ok(crm.includes('id="candidates-tab"'));
+assert.ok(crm.includes('id="candidates-content"'));
+assert.ok(crm.includes("candidate_profiles"));
+assert.ok(crm.includes("candidate_activity"));
+assert.ok(crm.includes("candidate_notes"));
+assert.ok(crm.includes("consultationNotes"));
+assert.ok(crm.includes("currentRole = email === 'emmanuel.amobi03@gmail.com' ? 'owner' : null"));
 
 const jobs = readFileSync("jobs/index.html", "utf8");
 assert.ok(jobs.includes('id="cv-file"'));
 assert.ok(jobs.includes('id="cv-text"'));
 assert.ok(jobs.includes("analyzeCvText"));
+assert.ok(jobs.includes("getAuth(app)"));
+assert.ok(jobs.includes("candidate_activity"));
+assert.ok(jobs.includes("candidate_profiles"));
+assert.ok(jobs.includes("trackJobSearch"));
+assert.ok(jobs.includes("cvSkills"));
+assert.ok(jobs.includes("Your CV file and raw text are never uploaded"));
 
-console.log("Portfolio integration checks passed: inline modules, Google login, CV analyser, experience slider and MBTECH preview.");
+const candidate = readFileSync("jobs/profile.html", "utf8");
+assert.ok(candidate.includes('name="robots" content="noindex,nofollow,noarchive"'));
+assert.ok(candidate.includes("createUserWithEmailAndPassword"));
+assert.ok(candidate.includes("signInWithEmailAndPassword"));
+assert.ok(candidate.includes("GoogleAuthProvider"));
+assert.ok(candidate.includes('id="candidate-consent"'));
+assert.ok(candidate.includes("candidate_profiles"));
+assert.ok(candidate.includes("candidate_activity"));
+assert.ok(candidate.includes("application_update"));
+
+const rules = readFileSync("firestore.rules", "utf8");
+assert.ok(rules.includes("function canManage() {\n      return isOwner();"));
+assert.ok(rules.includes("match /candidate_profiles/{uid}"));
+assert.ok(rules.includes("match /candidate_activity/{activityId}"));
+assert.ok(rules.includes("match /candidate_notes/{uid}"));
+assert.ok(rules.includes("allow read: if isOwner();"));
+
+const robots = readFileSync("robots.txt", "utf8");
+assert.ok(robots.includes("User-agent: GPTBot"));
+assert.ok(robots.includes("User-agent: OAI-SearchBot"));
+assert.ok(robots.includes("User-agent: Googlebot"));
+assert.ok(robots.includes("Sitemap: https://emmy-kingz.github.io/portfolio/sitemap.xml"));
+const sitemap = readFileSync("sitemap.xml", "utf8");
+assert.ok(sitemap.includes("https://emmy-kingz.github.io/portfolio/about/"));
+assert.ok(sitemap.includes("https://emmy-kingz.github.io/portfolio/jobs/"));
+assert.ok(!sitemap.includes("jobs/profile.html"));
+const llms = readFileSync("llms.txt", "utf8");
+assert.ok(llms.includes("Emmanuel Mmesoma Amobi"));
+assert.ok(llms.includes("Havilah Solar Systems"));
+assert.ok(llms.includes("Africa Revenue Summit"));
+
+assert.ok(existsSync("jobs/profile.html"));
+console.log("Portfolio integration checks passed: SEO profile, crawler files, candidate portal, private CRM, Firestore access controls and inline modules.");

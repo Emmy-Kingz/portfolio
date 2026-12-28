@@ -1,4 +1,30 @@
+# GitHub Pages project site: https://emmy-kingz.github.io/portfolio/
+# Pages are intentionally crawlable. Private screens use page-level noindex directives.
 User-agent: *
-Allow: /
+Allow: /portfolio/
+
+User-agent: Googlebot
+Allow: /portfolio/
+
+User-agent: Bingbot
+Allow: /portfolio/
+
+User-agent: GPTBot
+Allow: /portfolio/
+
+User-agent: OAI-SearchBot
+Allow: /portfolio/
+
+User-agent: ChatGPT-User
+Allow: /portfolio/
+
+User-agent: ClaudeBot
+Allow: /portfolio/
+
+User-agent: PerplexityBot
+Allow: /portfolio/
+
+User-agent: Google-Extended
+Allow: /portfolio/
 
 Sitemap: https://emmy-kingz.github.io/portfolio/sitemap.xml
