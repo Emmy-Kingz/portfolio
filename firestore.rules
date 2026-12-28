@@ -48,33 +48,59 @@ service cloud.firestore {
     }
 
     match /service_inquiries/{document=**} {
-      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'service', 'message'])
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'email', 'service', 'serviceKey', 'message', 'phone', 'preferredDate',
+          'location', 'engagement', 'currency', 'estimatedAmount', 'estimatedCurrency',
+          'estimatedTotal', 'hours', 'checkoutMethod', 'paymentStatus', 'source',
+          'timestamp', 'type', 'status'
+        ])
+        && request.resource.data.keys().hasAll(['name', 'email', 'service', 'message', 'source', 'timestamp', 'type', 'status'])
         && request.resource.data.name is string
-        && request.resource.data.name.size() > 1
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
         && request.resource.data.email is string
-        && request.resource.data.email.size() > 3
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^[^@<>]+@[^@<>]+\\.[^@<>]+$')
+        && request.resource.data.service is string
+        && request.resource.data.service.size() > 0
+        && request.resource.data.service.size() <= 180
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 5000
-        && request.resource.data.email.matches('^[^@]+@[^@]+\\.[^@]+$')
+        && !request.resource.data.name.matches('.*[<>].*')
+        && !request.resource.data.service.matches('.*[<>].*')
+        && !request.resource.data.message.matches('.*[<>].*')
+        && request.resource.data.source in ['public_portfolio', 'consult_microsite', 'tutoring_microsite']
+        && request.resource.data.type in ['booking', 'coaching_booking', 'consulting_booking']
+        && request.resource.data.status == 'new'
         && request.resource.data.timestamp == request.time
-        && (!('source' in request.resource.data) || request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite'])
-        && (!('status' in request.resource.data) || request.resource.data.status == 'new')
         && (!('paymentStatus' in request.resource.data) || request.resource.data.paymentStatus == 'awaiting_quote');
       allow read, update, delete: if canManage();
     }
 
     match /lead_messages/{document=**} {
-      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'email', 'subject', 'message', 'source', 'status', 'checkoutMethod',
+          'timestamp', 'type'
+        ])
+        && request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message', 'source', 'timestamp', 'type', 'status'])
         && request.resource.data.name is string
-        && request.resource.data.name.size() > 1
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
         && request.resource.data.email is string
-        && request.resource.data.email.size() > 3
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^[^@<>]+@[^@<>]+\\.[^@<>]+$')
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() > 0
+        && request.resource.data.subject.size() <= 180
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 5000
-        && request.resource.data.email.matches('^[^@]+@[^@]+\\.[^@]+$')
-        && request.resource.data.timestamp == request.time
-        && (!('source' in request.resource.data) || request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite'])
-        && (!('status' in request.resource.data) || request.resource.data.status == 'new');
+        && !request.resource.data.name.matches('.*[<>].*')
+        && !request.resource.data.subject.matches('.*[<>].*')
+        && !request.resource.data.message.matches('.*[<>].*')
+        && request.resource.data.source in ['public_portfolio', 'consult_microsite', 'graphic_design_microsite', 'video_microsite', 'tutoring_microsite']
+        && request.resource.data.type in ['contact', 'consulting_contact', 'coaching_contact', 'video_contact', 'design_contact']
+        && request.resource.data.status == 'new'
+        && request.resource.data.timestamp == request.time;
       allow read, update, delete: if canManage();
     }
 
