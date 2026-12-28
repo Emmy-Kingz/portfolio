@@ -9,7 +9,7 @@ Production site: https://emmy-kingz.github.io/portfolio/
 - Homepage: `index.html` â€” overview, selected experience, services and projects.
 - Full professional biography: `about/index.html` â€” crawlable biography, CV-verified chronology, capabilities, education and project list.
 - Public Jobs workspace: `jobs/index.html` â€” job-search links, a general CV keyword analyser, and a local role-fit utility.
-- `robots.txt` is included in the project output as a crawler reference; `sitemap.xml` lists the homepage, About page and Jobs page.
+- `robots.txt` is included in the project output as a crawler reference; `sitemap.xml` lists the homepage, About page, Jobs page and four public service landing pages.
 - `llms.txt` provides a concise machine-readable guide to the public professional facts and canonical sources.
 - The homepage and About page include Person/ProfilePage/ItemList structured data, canonical URLs and social preview metadata.
 
@@ -33,7 +33,7 @@ This is an activity tracker and consultation lead workflow; it does not submit j
 
 ## CRM â€” administrator only
 
-The CRM is `/crm.html` and is marked `noindex,nofollow,noarchive`. The client-side auth gate only admits `emmanuel.amobi03@gmail.com`. Manager access has been removed. The Firestore rules in this repository also make the owner the only administrator for bookings, leads, partners, curated jobs, candidate records and consultation notes.
+The CRM is `/crm.html` and is marked `noindex,nofollow,noarchive`. The CRM admits only the verified Firebase account for `emmanuel.amobi03@gmail.com`. Unverified email/password sessions are rejected; use the verified Google account or verify the owner email first. Manager access has been removed. The Firestore rules in this repository also make the owner the only administrator for bookings, leads, partners, curated jobs, candidate records and consultation notes.
 
 The CRM includes a **Job Seekers** tab with:
 - Searchable candidate list with contact information, target roles, skills and activity counts.
@@ -57,6 +57,7 @@ Do not announce candidate syncing as live until the new Firestore rules have bee
 ### Security notes
 
 - Firestore candidate profile and activity records require Firebase Authentication.
+- CRM owner privileges require both the exact owner email and Firebase's verified-email token claim; the frontend check is only a usability layer and Firestore rules enforce the restriction.
 - Candidate activity creation requires an existing profile with consent set to true.
 - A candidate may read only their own profile and activity. Candidate notes are owner-only.
 - Admin access to candidate records and CRM collections is enforced in Firestore rules, not only by hiding UI elements.
