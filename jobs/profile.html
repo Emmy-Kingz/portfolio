@@ -166,7 +166,7 @@
     </section>
   </main>
 
-  <footer class="mt-10 border-t border-blue-100 bg-white px-5 py-7 text-center text-xs text-slate-500">© <span id="year"></span> Emmanuel Amobi · <a href="./" class="font-bold text-brand">Return to Jobs page</a></footer>
+  <footer class="mt-10 border-t border-blue-100 bg-white px-5 py-7 text-center text-xs text-slate-500">Â© <span id="year"></span> Emmanuel Amobi Â· <a href="./" class="font-bold text-brand">Return to Jobs page</a></footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
@@ -174,7 +174,7 @@
     import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
     const app = initializeApp({
-      apiKey: "AIzaSyCh81saUCNHNnN7Lz1Me4lrX85lnV3M4E0I",
+      apiKey: "AIzaSyCh81saUCNHNn7Lz1Me4lrX85lnV3M4E0I",
       authDomain: "emmy-kingz.firebaseapp.com",
       projectId: "emmy-kingz",
       storageBucket: "emmy-kingz.firebasestorage.app",
@@ -211,7 +211,7 @@
     $("year").textContent = new Date().getFullYear();
 
     $("sign-in").addEventListener("click", async () => {
-      $("auth-status").textContent = "Signing in…";
+      $("auth-status").textContent = "Signing inâ€¦";
       try {
         await signInWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
         $("auth-status").textContent = "";
@@ -221,7 +221,7 @@
     });
 
     $("sign-up").addEventListener("click", async () => {
-      $("auth-status").textContent = "Creating your account…";
+      $("auth-status").textContent = "Creating your accountâ€¦";
       try {
         const credential = await createUserWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
         const fallbackName = credential.user.email?.split("@")[0] || "Candidate";
@@ -233,7 +233,7 @@
     });
 
     $("google-sign-in").addEventListener("click", async () => {
-      $("auth-status").textContent = "Connecting to Google…";
+      $("auth-status").textContent = "Connecting to Googleâ€¦";
       try {
         await signInWithPopup(auth, googleProvider);
         $("auth-status").textContent = "";
@@ -264,13 +264,13 @@
         return;
       }
       $("activity-list").innerHTML = records.slice(0, 60).map(item => {
-        const meta = [item.company, item.board, item.status?.replaceAll("_", " ")].filter(Boolean).join(" · ");
+        const meta = [item.company, item.board, item.status?.replaceAll("_", " ")].filter(Boolean).join(" Â· ");
         return '<article class="rounded-2xl border border-slate-100 p-4"><div class="flex items-start justify-between gap-3"><h3 class="font-bold text-slate-900">' + escapeHtml(item.title) + '</h3><span class="shrink-0 text-[10px] text-slate-400">' + escapeHtml(formatDate(item.createdAt)) + '</span></div><p class="mt-2 text-xs font-semibold uppercase tracking-wide text-brand">' + escapeHtml(item.type?.replaceAll("_", " ") || "activity") + '</p><p class="mt-2 text-sm leading-6 text-slate-600">' + escapeHtml(item.summary || "") + '</p>' + (meta ? '<p class="mt-2 text-xs text-slate-500">' + escapeHtml(meta) + '</p>' : '') + '</article>';
       }).join("");
     }
 
     async function loadActivity(user) {
-      $("activity-status").textContent = "Loading your saved history…";
+      $("activity-status").textContent = "Loading your saved historyâ€¦";
       try {
         const snapshot = await getDocs(query(collection(db, "candidate_activity"), where("ownerUid", "==", user.uid)));
         activityRecords = snapshot.docs.map(item => ({ id: item.id, ...item.data() }))
@@ -303,7 +303,7 @@
         $("profile-status").textContent = "LinkedIn and portfolio links must begin with https:// or http://.";
         return;
       }
-      $("profile-status").textContent = "Saving securely…";
+      $("profile-status").textContent = "Saving securelyâ€¦";
       $("save-profile").disabled = true;
       try {
         const profileRef = doc(db, "candidate_profiles", signedInUser.uid);
@@ -344,7 +344,7 @@
       }
       if (!confirm("Stop syncing new job-search activity to your profile? Your previously saved history will remain until you request deletion.")) return;
       $("withdraw-sync").disabled = true;
-      $("withdraw-sync-status").textContent = "Updating your privacy setting…";
+      $("withdraw-sync-status").textContent = "Updating your privacy settingâ€¦";
       try {
         await setDoc(doc(db, "candidate_profiles", signedInUser.uid), {
           consent: false,
@@ -371,7 +371,7 @@
       }
       const role = $("application-role").value.trim();
       if (!role) return;
-      $("application-status-message").textContent = "Adding to your activity…";
+      $("application-status-message").textContent = "Adding to your activityâ€¦";
       $("add-application").disabled = true;
       try {
         const company = $("application-company").value.trim();
