@@ -410,9 +410,11 @@
         const profileSnapshot = await getDoc(doc(db, "candidate_profiles", user.uid));
         savedProfile = profileSnapshot.exists() ? profileSnapshot.data() : null;
         fillProfile(savedProfile, user);
-        if (savedProfile?.consent === true) {
+        if (savedProfile) {
           await loadActivity(user);
-          $("application-status-message").textContent = "Your account is ready to track job applications.";
+          $("application-status-message").textContent = savedProfile.consent === true
+            ? "Your account is ready to track job applications."
+            : "Activity syncing is off. Re-enable consent to add new applications or sync new activity.";
         } else {
           $("activity-status").textContent = "Complete and save your profile to start syncing activity.";
           renderActivity([]);
