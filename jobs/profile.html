@@ -150,7 +150,9 @@
               <li>Your records are private to your account and the portfolio administrator.</li>
               <li>Your candidate account does not provide access to the administrator CRM.</li>
             </ul>
-            <p class="mt-4 text-xs leading-6 text-slate-500">To request deletion of your stored profile and activity, email <a class="font-bold text-brand" href="mailto:emmanuel.amobi03@gmail.com?subject=Candidate%20data%20deletion">Emmanuel</a> from your account email.</p>
+            <button id="withdraw-sync" type="button" class="mt-4 rounded-lg border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-50">Stop syncing future activity</button>
+            <p id="withdraw-sync-status" class="mt-2 text-xs text-slate-500" role="status" aria-live="polite"></p>
+            <p class="mt-4 text-xs leading-6 text-slate-500">Stopping sync prevents new CV/search/application activity from being added. To request deletion of your stored profile and previous activity, email <a class="font-bold text-brand" href="mailto:emmanuel.amobi03@gmail.com?subject=Candidate%20data%20deletion">Emmanuel</a> from your account email.</p>
           </section>
         </aside>
       </div>
@@ -324,6 +326,33 @@
         $("profile-status").textContent = "Your profile could not be saved. Check your connection and try again.";
       } finally {
         $("save-profile").disabled = false;
+      }
+    });
+
+
+    $("withdraw-sync").addEventListener("click", async () => {
+      if (!signedInUser || !savedProfile) {
+        $("withdraw-sync-status").textContent = "Sign in and save your profile first.";
+        return;
+      }
+      if (!confirm("Stop syncing new job-search activity to your profile? Your previously saved history will remain until you request deletion.")) return;
+      $("withdraw-sync").disabled = true;
+      $("withdraw-sync-status").textContent = "Updating your privacy setting…";
+      try {
+        await setDoc(doc(db, "candidate_profiles", signedInUser.uid), {
+          consent: false,
+          consentAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        savedProfile.consent = false;
+        $("candidate-consent").checked = false;
+        $("withdraw-sync-status").textContent = "Activity sync is off. Your existing history remains visible to you and the administrator.";
+        $("profile-status").textContent = "You can turn sync on again by reviewing the consent checkbox and saving your profile.";
+      } catch (error) {
+        console.error("Could not withdraw candidate sync consent:", error);
+        $("withdraw-sync-status").textContent = "Unable to update this setting. Please try again.";
+      } finally {
+        $("withdraw-sync").disabled = false;
       }
     });
 
