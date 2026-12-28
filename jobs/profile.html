@@ -348,7 +348,7 @@
           portfolioUrl,
           summary: $("candidate-summary").value.trim(),
           consent: true,
-          consentAt: serverTimestamp(),
+          consentAt: savedProfile?.consent === true ? savedProfile.consentAt : serverTimestamp(),
           createdAt: savedProfile?.createdAt || serverTimestamp(),
           updatedAt: serverTimestamp()
         };

@@ -3,7 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
       return request.auth != null
-        && request.auth.token.email == 'emmanuel.amobi03@gmail.com';
+        && request.auth.token.email == 'emmanuel.amobi03@gmail.com'
+        && request.auth.token.email_verified == true;
     }
 
     // CRM administration is deliberately restricted to the portfolio owner.
@@ -180,6 +181,13 @@ service cloud.firestore {
           'linkedinUrl', 'portfolioUrl', 'summary', 'consent', 'consentAt',
           'updatedAt', 'cvSkills', 'cvRoles', 'cvCategories', 'cvSearchQueries', 'cvUpdatedAt'
         ])
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['consent', 'consentAt'])
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasAny(['consent'])
+            && request.resource.data.consentAt == request.time
+          )
+        )
       );
       allow delete: if isOwner();
     }

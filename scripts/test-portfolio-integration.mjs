@@ -61,7 +61,9 @@ assert.ok(crm.includes("candidate_profiles"));
 assert.ok(crm.includes("candidate_activity"));
 assert.ok(crm.includes("candidate_notes"));
 assert.ok(crm.includes("consultationNotes"));
-assert.ok(crm.includes("currentRole = email === 'emmanuel.amobi03@gmail.com' ? 'owner' : null"));
+assert.ok(crm.includes("const isOwnerEmail = email === 'emmanuel.amobi03@gmail.com';"));
+assert.ok(crm.includes("currentRole = isOwnerEmail && user.emailVerified === true ? 'owner' : null;"));
+assert.ok(crm.includes("Verify the owner email address before accessing the CRM"));
 
 const jobs = readFileSync("jobs/index.html", "utf8");
 assert.ok(jobs.includes('id="cv-file"'));
@@ -83,12 +85,16 @@ assert.ok(candidate.includes('id="candidate-consent"'));
 assert.ok(candidate.includes("candidate_profiles"));
 assert.ok(candidate.includes("candidate_activity"));
 assert.ok(candidate.includes("application_update"));
+assert.ok(candidate.includes("savedProfile?.consent === true ? savedProfile.consentAt : serverTimestamp()"));
 
 const rules = readFileSync("firestore.rules", "utf8").replace(/\r\n/g, "\n");
 assert.ok(rules.includes("function canManage() {\n      return isOwner();"));
 assert.ok(rules.includes("match /candidate_profiles/{uid}"));
 assert.ok(rules.includes("match /candidate_activity/{activityId}"));
 assert.ok(rules.includes("match /candidate_notes/{uid}"));
+assert.ok(rules.includes("request.auth.token.email_verified == true"));
+assert.ok(rules.includes("affectedKeys().hasAny(['consent'])"));
+assert.ok(rules.includes("request.resource.data.consentAt == request.time"));
 assert.ok(rules.includes("allow read: if isOwner();"));
 
 const robots = readFileSync("robots.txt", "utf8");
@@ -113,6 +119,18 @@ const isPortfolioUrl = (url, pathname) =>
 assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/about/")));
 assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/jobs/")));
 assert.ok(!sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/jobs/profile.html")));
+const nichePages = [
+  ["niche/consult/index.html", "/portfolio/niche/consult/"],
+  ["niche/graph-edit/index.html", "/portfolio/niche/graph-edit/"],
+  ["niche/tutor/index.html", "/portfolio/niche/tutor/"],
+  ["niche/video-edit/index.html", "/portfolio/niche/video-edit/"]
+];
+for (const [path, pathname] of nichePages) {
+  const niche = readFileSync(path, "utf8");
+  assert.ok(niche.includes('name="robots" content="index,follow,max-image-preview:large"'), path + " should be crawlable");
+  assert.ok(niche.includes('rel="canonical"'), path + " should declare a canonical URL");
+  assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, pathname)), path + " should appear in the sitemap");
+}
 const llms = readFileSync("llms.txt", "utf8");
 assert.ok(llms.includes("Emmanuel Mmesoma Amobi"));
 assert.ok(llms.includes("Havilah Solar Systems"));
