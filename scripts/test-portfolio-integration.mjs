@@ -84,7 +84,7 @@ assert.ok(candidate.includes("candidate_profiles"));
 assert.ok(candidate.includes("candidate_activity"));
 assert.ok(candidate.includes("application_update"));
 
-const rules = readFileSync("firestore.rules", "utf8");
+const rules = readFileSync("firestore.rules", "utf8").replace(/\r\n/g, "\n");
 assert.ok(rules.includes("function canManage() {\n      return isOwner();"));
 assert.ok(rules.includes("match /candidate_profiles/{uid}"));
 assert.ok(rules.includes("match /candidate_activity/{activityId}"));
