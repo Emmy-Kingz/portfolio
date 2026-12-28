@@ -30,11 +30,11 @@ assert.ok(home.includes('href="jobs/profile.html"'));
 assert.ok(!home.includes('href="crm.html"'));
 assert.ok(home.includes('max-image-preview:large'));
 
-assert.ok(home.includes("Mar 2026 â€“ Aug 2026"));
+assert.ok(home.includes("Mar 2026 – Aug 2026"));
 assert.ok(home.includes("Bestfit Building Tech (BlueSky Roofing)"));
-assert.ok(home.includes("Dec 2025 â€“ Mar 2026"));
-assert.ok(home.includes("Sep 2022 â€“ Aug 2024"));
-assert.ok(home.includes("Jan 2023 â€“ Jul 2024"));
+assert.ok(home.includes("Dec 2025 – Mar 2026"));
+assert.ok(home.includes("Sep 2022 – Aug 2024"));
+assert.ok(home.includes("Jan 2023 – Jul 2024"));
 assert.ok(home.includes("TobyBrown Services"));
 assert.ok(!home.includes("Independent Cluster Supervisor"));
 assert.ok(!home.includes("Mathematics Teacher"));
