@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Job Search Profile | Emmanuel Amobi Jobs</title>
+  <meta name="description" content="Sign in to manage your private candidate profile, review synced job-search activity and track applications.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#0056b3">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{ink:"#0f172a",brand:"#0056b3",mist:"#f4f8fd"},fontFamily:{sans:["Inter","sans-serif"],display:["Space Grotesk","sans-serif"]}}}};</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="min-h-screen bg-mist font-sans text-ink antialiased">
+  <header class="border-b border-blue-100 bg-white">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5" aria-label="Main navigation">
+      <a href="./" class="font-display text-lg font-bold text-slate-950">Jobs workspace</a>
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <a href="./" class="text-slate-600 hover:text-brand">Find jobs</a>
+        <a href="../about/" class="text-slate-600 hover:text-brand">About Emmanuel</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-10 md:py-14">
+    <section id="auth-panel" class="mx-auto max-w-xl rounded-3xl border border-blue-100 bg-white p-7 shadow-sm sm:p-9">
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-brand">Candidate workspace</p>
+      <h1 class="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Your job search, in one place.</h1>
+      <p class="mt-3 text-sm leading-7 text-slate-600">Create a private profile to save your skills, review job-search activity and keep a record of applications. Your account is separate from the administrator CRM.</p>
+      <div class="mt-7 space-y-4">
+        <label class="block text-sm font-bold">Email address
+          <input id="auth-email" type="email" autocomplete="email" required class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+        </label>
+        <label class="block text-sm font-bold">Password
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="8" required class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand" placeholder="At least 8 characters">
+        </label>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <button id="sign-in" type="button" class="rounded-xl bg-brand px-5 py-3 font-bold text-white hover:bg-blue-800">Sign in</button>
+          <button id="sign-up" type="button" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700 hover:border-brand hover:text-brand">Create account</button>
+        </div>
+        <button id="google-sign-in" type="button" class="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700 hover:bg-slate-50"><i class="fa-brands fa-google text-lg"></i> Continue with Google</button>
+        <p id="auth-status" class="min-h-6 text-sm text-slate-500" role="status" aria-live="polite"></p>
+      </div>
+      <p class="mt-5 border-t border-slate-100 pt-5 text-xs leading-6 text-slate-500">Only you can read your candidate profile and activity. The administrator can access your submitted profile and activity to follow up on consultation requests. This is not a job application service for LinkedIn or Indeed.</p>
+    </section>
+
+    <section id="candidate-dashboard" class="hidden">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div><p class="text-xs font-extrabold uppercase tracking-[.22em] text-brand">Private candidate profile</p><h1 class="mt-2 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Welcome, <span id="candidate-greeting">candidate</span></h1><p id="candidate-email" class="mt-2 text-sm text-slate-500"></p></div>
+        <button id="sign-out" type="button" class="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-brand">Sign out</button>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[1fr_.9fr]">
+        <div class="space-y-6">
+          <section class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+            <div class="mb-6"><p class="text-xs font-extrabold uppercase tracking-widest text-brand">Your details</p><h2 class="mt-2 font-display text-2xl font-bold">Candidate profile</h2><p class="mt-2 text-sm leading-6 text-slate-500">Add the information you want Emmanuel to use when preparing job-search or career consultation guidance.</p></div>
+            <form id="candidate-profile-form" class="space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm font-bold">Full name *
+                  <input id="candidate-name" required maxlength="100" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+                <label class="block text-sm font-bold">Phone / WhatsApp
+                  <input id="candidate-phone" type="tel" maxlength="40" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm font-bold">Location
+                  <input id="candidate-location" maxlength="120" placeholder="City, country or remote" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+                <label class="block text-sm font-bold">Professional headline
+                  <input id="candidate-headline" maxlength="160" placeholder="e.g. Graduate Electrical Engineer" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+              </div>
+              <label class="block text-sm font-bold">Target job titles <span class="font-normal text-slate-400">(comma separated)</span>
+                <input id="candidate-target-roles" maxlength="800" placeholder="Solar PV Engineer, Electrical Engineer" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+              </label>
+              <label class="block text-sm font-bold">Key skills <span class="font-normal text-slate-400">(comma separated)</span>
+                <input id="candidate-skills" maxlength="1600" placeholder="Solar PV, troubleshooting, AutoCAD, Excel" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+              </label>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm font-bold">LinkedIn profile
+                  <input id="candidate-linkedin" type="url" maxlength="500" placeholder="https://linkedin.com/in/..." class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+                <label class="block text-sm font-bold">Portfolio / website
+                  <input id="candidate-portfolio" type="url" maxlength="500" placeholder="https://..." class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+              </div>
+              <label class="block text-sm font-bold">Career summary
+                <textarea id="candidate-summary" rows="4" maxlength="1200" placeholder="Describe your experience, achievements and the type of support you need." class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand"></textarea>
+              </label>
+              <label class="flex items-start gap-3 rounded-2xl bg-mist p-4 text-xs leading-6 text-slate-600">
+                <input id="candidate-consent" type="checkbox" required class="mt-1">
+                <span>I agree to save the profile details, CV keyword summaries and activity history I choose to sync to Firebase so Emmanuel can review them and follow up about job-search or career consultation. I understand my CV file and raw CV text are not uploaded or stored.</span>
+              </label>
+              <button id="save-profile" type="submit" class="w-full rounded-xl bg-brand px-5 py-3.5 font-bold text-white hover:bg-blue-800">Save my profile</button>
+              <p id="profile-status" class="min-h-6 text-sm text-slate-500" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-brand">Application tracker</p>
+            <h2 class="mt-2 font-display text-2xl font-bold">Log an application or update</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-500">Record roles you are considering or have applied for. This is a personal activity tracker; it does not submit applications to employers.</p>
+            <form id="application-form" class="mt-5 space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm font-bold">Job title *
+                  <input id="application-role" required maxlength="160" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+                <label class="block text-sm font-bold">Company
+                  <input id="application-company" maxlength="160" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand">
+                </label>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm font-bold">Job board / source
+                  <select id="application-board" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none focus:border-brand">
+                    <option>LinkedIn</option><option>Indeed</option><option>Company website</option><option>Referral</option><option>Other</option>
+                  </select>
+                </label>
+                <label class="block text-sm font-bold">Current status
+                  <select id="application-status" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none focus:border-brand">
+                    <option value="interested">Interested</option><option value="applied">Applied</option><option value="screening">Screening</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="not_selected">Not selected</option>
+                  </select>
+                </label>
+              </div>
+              <label class="block text-sm font-bold">Notes / next step
+                <textarea id="application-notes" rows="3" maxlength="1000" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-brand" placeholder="Interview date, recruiter contact or follow-up task"></textarea>
+              </label>
+              <button id="add-application" type="submit" class="rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-brand">Add to activity history</button>
+              <p id="application-status-message" class="min-h-6 text-sm text-slate-500" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+
+        <aside class="space-y-6">
+          <section class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+            <div class="flex items-center justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-widest text-brand">Your activity</p><h2 class="mt-2 font-display text-2xl font-bold">Recent history</h2></div><span id="activity-count" class="rounded-xl bg-mist px-3 py-2 text-sm font-bold text-brand">0 items</span></div>
+            <p id="activity-status" class="mt-2 text-sm text-slate-500" role="status" aria-live="polite"></p>
+            <div id="activity-list" class="mt-5 space-y-3"><p class="rounded-xl bg-mist p-4 text-sm text-slate-500">Your saved searches, CV summaries and application updates will appear here.</p></div>
+          </section>
+          <section class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-brand">Privacy</p>
+            <h2 class="mt-2 font-display text-xl font-bold">You stay in control</h2>
+            <ul class="mt-4 list-inside list-disc space-y-2 text-sm leading-6 text-slate-600">
+              <li>Your original CV file and raw CV text remain in your browser.</li>
+              <li>Only details and activity summaries you choose to save are synced to Firebase.</li>
+              <li>Your records are private to your account and the portfolio administrator.</li>
+              <li>Your candidate account does not provide access to the administrator CRM.</li>
+            </ul>
+            <p class="mt-4 text-xs leading-6 text-slate-500">To request deletion of your stored profile and activity, email <a class="font-bold text-brand" href="mailto:emmanuel.amobi03@gmail.com?subject=Candidate%20data%20deletion">Emmanuel</a> from your account email.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-10 border-t border-blue-100 bg-white px-5 py-7 text-center text-xs text-slate-500">© <span id="year"></span> Emmanuel Amobi · <a href="./" class="font-bold text-brand">Return to Jobs page</a></footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyCh81saUCNHNnN7Lz1Me4lrX85lnV3M4E0I",
+      authDomain: "emmy-kingz.firebaseapp.com",
+      projectId: "emmy-kingz",
+      storageBucket: "emmy-kingz.firebasestorage.app",
+      messagingSenderId: "399184196130",
+      appId: "1:399184196130:web:d19955ac59ecdfbedf12fb"
+    });
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    const $ = id => document.getElementById(id);
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[char]));
+    const splitList = value => String(value || "").split(",").map(item => item.trim()).filter(Boolean).slice(0, 40);
+    const toMillis = value => value?.toMillis?.() ?? (value?.seconds ? value.seconds * 1000 : (Date.parse(value || "") || 0));
+    const formatDate = value => {
+      const millis = toMillis(value);
+      return millis ? new Date(millis).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "Date not available";
+    };
+    const friendlyError = error => ({
+      "auth/email-already-in-use": "An account already exists for this email. Please sign in instead.",
+      "auth/invalid-credential": "The email or password is incorrect.",
+      "auth/weak-password": "Choose a password with at least 8 characters.",
+      "auth/invalid-email": "Enter a valid email address.",
+      "auth/popup-closed-by-user": "Google sign-in was cancelled. Try again."
+    }[error?.code] || "That action could not be completed. Please check your details and try again.");
+
+    let signedInUser = null;
+    let savedProfile = null;
+    let activityRecords = [];
+
+    $("year").textContent = new Date().getFullYear();
+
+    $("sign-in").addEventListener("click", async () => {
+      $("auth-status").textContent = "Signing in…";
+      try {
+        await signInWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
+        $("auth-status").textContent = "";
+      } catch (error) {
+        $("auth-status").textContent = friendlyError(error);
+      }
+    });
+
+    $("sign-up").addEventListener("click", async () => {
+      $("auth-status").textContent = "Creating your account…";
+      try {
+        const credential = await createUserWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
+        const fallbackName = credential.user.email?.split("@")[0] || "Candidate";
+        await updateProfile(credential.user, { displayName: fallbackName });
+        $("auth-status").textContent = "Account created. Complete your profile below to start syncing activity.";
+      } catch (error) {
+        $("auth-status").textContent = friendlyError(error);
+      }
+    });
+
+    $("google-sign-in").addEventListener("click", async () => {
+      $("auth-status").textContent = "Connecting to Google…";
+      try {
+        await signInWithPopup(auth, googleProvider);
+        $("auth-status").textContent = "";
+      } catch (error) {
+        $("auth-status").textContent = friendlyError(error);
+      }
+    });
+
+    $("sign-out").addEventListener("click", () => signOut(auth));
+
+    function fillProfile(profile, user) {
+      $("candidate-name").value = profile?.name || user.displayName || "";
+      $("candidate-phone").value = profile?.phone || "";
+      $("candidate-location").value = profile?.location || "";
+      $("candidate-headline").value = profile?.headline || "";
+      $("candidate-target-roles").value = (profile?.targetRoles || []).join(", ");
+      $("candidate-skills").value = (profile?.skills || []).join(", ");
+      $("candidate-linkedin").value = profile?.linkedinUrl || "";
+      $("candidate-portfolio").value = profile?.portfolioUrl || "";
+      $("candidate-summary").value = profile?.summary || "";
+      $("candidate-consent").checked = profile?.consent === true;
+    }
+
+    function renderActivity(records) {
+      $("activity-count").textContent = records.length + (records.length === 1 ? " item" : " items");
+      if (!records.length) {
+        $("activity-list").innerHTML = '<p class="rounded-xl bg-mist p-4 text-sm text-slate-500">No activity has been saved yet. Search for roles, analyse your CV or track an application to start a history.</p>';
+        return;
+      }
+      $("activity-list").innerHTML = records.slice(0, 60).map(item => {
+        const meta = [item.company, item.board, item.status?.replaceAll("_", " ")].filter(Boolean).join(" · ");
+        return '<article class="rounded-2xl border border-slate-100 p-4"><div class="flex items-start justify-between gap-3"><h3 class="font-bold text-slate-900">' + escapeHtml(item.title) + '</h3><span class="shrink-0 text-[10px] text-slate-400">' + escapeHtml(formatDate(item.createdAt)) + '</span></div><p class="mt-2 text-xs font-semibold uppercase tracking-wide text-brand">' + escapeHtml(item.type?.replaceAll("_", " ") || "activity") + '</p><p class="mt-2 text-sm leading-6 text-slate-600">' + escapeHtml(item.summary || "") + '</p>' + (meta ? '<p class="mt-2 text-xs text-slate-500">' + escapeHtml(meta) + '</p>' : '') + '</article>';
+      }).join("");
+    }
+
+    async function loadActivity(user) {
+      $("activity-status").textContent = "Loading your saved history…";
+      try {
+        const snapshot = await getDocs(query(collection(db, "candidate_activity"), where("ownerUid", "==", user.uid)));
+        activityRecords = snapshot.docs.map(item => ({ id: item.id, ...item.data() }))
+          .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+        renderActivity(activityRecords);
+        $("activity-status").textContent = "";
+      } catch (error) {
+        console.error("Candidate activity load failed:", error);
+        $("activity-status").textContent = "Activity could not be loaded. Please try again.";
+      }
+    }
+
+    $("candidate-profile-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!signedInUser) return;
+      if (!$("candidate-consent").checked) {
+        $("profile-status").textContent = "Please confirm consent before syncing your profile.";
+        return;
+      }
+      const name = $("candidate-name").value.trim();
+      if (name.length < 2) {
+        $("profile-status").textContent = "Enter your full name.";
+        return;
+      }
+      const roles = splitList($("candidate-target-roles").value).slice(0, 10);
+      const skills = splitList($("candidate-skills").value);
+      const linkedinUrl = $("candidate-linkedin").value.trim();
+      const portfolioUrl = $("candidate-portfolio").value.trim();
+      if ([linkedinUrl, portfolioUrl].some(url => url && !/^https?:\/\//i.test(url))) {
+        $("profile-status").textContent = "LinkedIn and portfolio links must begin with https:// or http://.";
+        return;
+      }
+      $("profile-status").textContent = "Saving securely…";
+      $("save-profile").disabled = true;
+      try {
+        const profileRef = doc(db, "candidate_profiles", signedInUser.uid);
+        const payload = {
+          uid: signedInUser.uid,
+          email: signedInUser.email,
+          name,
+          phone: $("candidate-phone").value.trim(),
+          location: $("candidate-location").value.trim(),
+          headline: $("candidate-headline").value.trim(),
+          targetRoles: roles,
+          skills,
+          linkedinUrl,
+          portfolioUrl,
+          summary: $("candidate-summary").value.trim(),
+          consent: true,
+          consentAt: serverTimestamp(),
+          createdAt: savedProfile?.createdAt || serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(profileRef, payload, { merge: true });
+        savedProfile = { ...savedProfile, ...payload, consent: true };
+        $("profile-status").textContent = "Your profile is saved. Job-search activity can now sync to your account.";
+        await loadActivity(signedInUser);
+      } catch (error) {
+        console.error("Profile save failed:", error);
+        $("profile-status").textContent = "Your profile could not be saved. Check your connection and try again.";
+      } finally {
+        $("save-profile").disabled = false;
+      }
+    });
+
+    $("application-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!signedInUser || savedProfile?.consent !== true) {
+        $("application-status-message").textContent = "Save your profile and consent first, then add application updates.";
+        return;
+      }
+      const role = $("application-role").value.trim();
+      if (!role) return;
+      $("application-status-message").textContent = "Adding to your activity…";
+      $("add-application").disabled = true;
+      try {
+        const company = $("application-company").value.trim();
+        const board = $("application-board").value;
+        const status = $("application-status").value;
+        const notes = $("application-notes").value.trim();
+        await addDoc(collection(db, "candidate_activity"), {
+          ownerUid: signedInUser.uid,
+          type: "application_update",
+          title: "Application tracker: " + role,
+          role,
+          company,
+          board,
+          status,
+          summary: notes || ("Status recorded as " + status.replaceAll("_", " ") + "."),
+          createdAt: serverTimestamp()
+        });
+        $("application-form").reset();
+        $("application-status-message").textContent = "Application activity saved.";
+        await loadActivity(signedInUser);
+      } catch (error) {
+        console.error("Application activity save failed:", error);
+        $("application-status-message").textContent = "Could not save this update. Please try again.";
+      } finally {
+        $("add-application").disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, async user => {
+      signedInUser = user;
+      if (!user) {
+        savedProfile = null;
+        activityRecords = [];
+        $("auth-panel").classList.remove("hidden");
+        $("candidate-dashboard").classList.add("hidden");
+        return;
+      }
+      $("auth-panel").classList.add("hidden");
+      $("candidate-dashboard").classList.remove("hidden");
+      $("candidate-greeting").textContent = user.displayName || "candidate";
+      $("candidate-email").textContent = user.email || "";
+      try {
+        const profileSnapshot = await getDoc(doc(db, "candidate_profiles", user.uid));
+        savedProfile = profileSnapshot.exists() ? profileSnapshot.data() : null;
+        fillProfile(savedProfile, user);
+        if (savedProfile?.consent === true) {
+          await loadActivity(user);
+          $("application-status-message").textContent = "Your account is ready to track job applications.";
+        } else {
+          $("activity-status").textContent = "Complete and save your profile to start syncing activity.";
+          renderActivity([]);
+        }
+      } catch (error) {
+        console.error("Candidate profile load failed:", error);
+        $("profile-status").textContent = "Your profile could not be loaded. Please refresh the page.";
+      }
+    });
+  </script>
+</body>
+</html>
