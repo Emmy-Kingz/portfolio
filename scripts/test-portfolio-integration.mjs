@@ -60,14 +60,14 @@ assert.ok(crm.includes('id="candidates-content"'));
 assert.ok(crm.includes("candidate_profiles"));
 assert.ok(crm.includes("candidate_activity"));
 assert.ok(crm.includes("candidate_notes"));
-assert.ok(crm.includes("candidate_consultation_notes"));
+assert.ok(crm.includes("consultationNotes"));
 assert.ok(crm.includes("currentRole = email === 'emmanuel.amobi03@gmail.com' ? 'owner' : null"));
 
 const jobs = readFileSync("jobs/index.html", "utf8");
 assert.ok(jobs.includes('id="cv-file"'));
 assert.ok(jobs.includes('id="cv-text"'));
 assert.ok(jobs.includes("analyzeCvText"));
-assert.ok(jobs.includes("getAuth(auth"));
+assert.ok(jobs.includes("getAuth(app)"));
 assert.ok(jobs.includes("candidate_activity"));
 assert.ok(jobs.includes("candidate_profiles"));
 assert.ok(jobs.includes("trackJobSearch"));
