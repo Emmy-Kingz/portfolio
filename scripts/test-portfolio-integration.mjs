@@ -30,11 +30,11 @@ assert.ok(home.includes('href="jobs/profile.html"'));
 assert.ok(!home.includes('href="crm.html"'));
 assert.ok(home.includes('max-image-preview:large'));
 
-assert.ok(home.includes("Mar 2026 – Aug 2026"));
+assert.ok(home.includes("Mar 2026 â€“ Aug 2026"));
 assert.ok(home.includes("Bestfit Building Tech (BlueSky Roofing)"));
-assert.ok(home.includes("Dec 2025 – Mar 2026"));
-assert.ok(home.includes("Sep 2022 – Aug 2024"));
-assert.ok(home.includes("Jan 2023 – Jul 2024"));
+assert.ok(home.includes("Dec 2025 â€“ Mar 2026"));
+assert.ok(home.includes("Sep 2022 â€“ Aug 2024"));
+assert.ok(home.includes("Jan 2023 â€“ Jul 2024"));
 assert.ok(home.includes("TobyBrown Services"));
 assert.ok(!home.includes("Independent Cluster Supervisor"));
 assert.ok(!home.includes("Mathematics Teacher"));
@@ -97,9 +97,22 @@ assert.ok(robots.includes("User-agent: OAI-SearchBot"));
 assert.ok(robots.includes("User-agent: Googlebot"));
 assert.ok(robots.includes("Sitemap: https://emmy-kingz.github.io/portfolio/sitemap.xml"));
 const sitemap = readFileSync("sitemap.xml", "utf8");
-assert.ok(sitemap.includes("https://emmy-kingz.github.io/portfolio/about/"));
-assert.ok(sitemap.includes("https://emmy-kingz.github.io/portfolio/jobs/"));
-assert.ok(!sitemap.includes("jobs/profile.html"));
+const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
+  .map(match => {
+    try {
+      return new URL(match[1].trim());
+    } catch {
+      return null;
+    }
+  })
+  .filter(Boolean);
+const isPortfolioUrl = (url, pathname) =>
+  url.protocol === "https:" &&
+  url.hostname === "emmy-kingz.github.io" &&
+  url.pathname === pathname;
+assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/about/")));
+assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/jobs/")));
+assert.ok(!sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/jobs/profile.html")));
 const llms = readFileSync("llms.txt", "utf8");
 assert.ok(llms.includes("Emmanuel Mmesoma Amobi"));
 assert.ok(llms.includes("Havilah Solar Systems"));
