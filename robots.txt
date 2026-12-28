@@ -1,47 +1,30 @@
-# Public, indexable portfolio content is open to search and AI crawlers.
+# Crawl the public static portfolio and read page-level noindex directives.
 User-agent: *
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
+# Explicit allow rules for common search and AI discovery crawlers.
 User-agent: Googlebot
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: Bingbot
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: GPTBot
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: OAI-SearchBot
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: ChatGPT-User
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: ClaudeBot
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: PerplexityBot
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 User-agent: Google-Extended
-Allow: /portfolio/
-Disallow: /portfolio/crm.html
-Disallow: /portfolio/jobs/profile.html
+Allow: /
 
 Sitemap: https://emmy-kingz.github.io/portfolio/sitemap.xml
