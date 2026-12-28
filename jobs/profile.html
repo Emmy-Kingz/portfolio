@@ -16,12 +16,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body class="min-h-screen bg-mist font-sans text-ink antialiased">
-  <header class="border-b border-blue-100 bg-white">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5" aria-label="Main navigation">
-      <a href="./" class="font-display text-lg font-bold text-slate-950">Jobs workspace</a>
-      <div class="flex items-center gap-4 text-sm font-semibold">
-        <a href="./" class="text-slate-600 hover:text-brand">Find jobs</a>
-        <a href="../about/" class="text-slate-600 hover:text-brand">About Emmanuel</a>
+  <header class="sticky top-0 z-50 border-b border-blue-100 bg-white/95 shadow-sm backdrop-blur">
+    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8" aria-label="Main navigation">
+      <a href="../" class="flex items-center gap-3" aria-label="Emmanuel Amobi portfolio home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-display text-sm font-extrabold text-mist">EA</span>
+        <span class="font-display text-sm font-bold text-slate-950 sm:text-base">Emmanuel Amobi</span>
+      </a>
+      <div class="flex items-center gap-4 text-sm font-semibold sm:gap-6">
+        <a href="../#about" class="hidden text-slate-600 hover:text-brand sm:inline">About</a>
+        <a href="../#experience" class="hidden text-slate-600 hover:text-brand md:inline">Experience</a>
+        <a href="./" class="font-bold text-brand" aria-current="page">Jobs</a>
+        <a href="../about/" class="hidden text-slate-600 hover:text-brand sm:inline">Full profile</a>
+        <a href="../#contact" class="hidden rounded-full bg-ink px-5 py-3 font-bold text-white hover:bg-brand md:inline">Let's talk</a>
+        <a href="./" class="rounded-full border border-blue-100 px-3 py-2 text-xs font-bold text-brand sm:hidden">Jobs</a>
       </div>
     </nav>
   </header>
