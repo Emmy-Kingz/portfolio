@@ -182,6 +182,7 @@
       appId: "1:915502186621:web:501cd6bae4974dd90f3114"
     });
     const auth = getAuth(app);
+    const authReady = setPersistence(auth, browserLocalPersistence);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
@@ -217,6 +218,7 @@
     $("sign-in").addEventListener("click", async () => {
       $("auth-status").textContent = "Signing inâ€¦";
       try {
+        await authReady;
         await signInWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
         $("auth-status").textContent = "";
       } catch (error) {
@@ -227,6 +229,7 @@
     $("sign-up").addEventListener("click", async () => {
       $("auth-status").textContent = "Creating your accountâ€¦";
       try {
+        await authReady;
         const credential = await createUserWithEmailAndPassword(auth, $("auth-email").value.trim(), $("auth-password").value);
         const fallbackName = credential.user.email?.split("@")[0] || "Candidate";
         await updateProfile(credential.user, { displayName: fallbackName });
@@ -236,15 +239,36 @@
       }
     });
 
+
     $("google-sign-in").addEventListener("click", async () => {
       $("auth-status").textContent = "Connecting to Googleâ€¦";
       try {
+        await authReady;
         await signInWithPopup(auth, googleProvider);
         $("auth-status").textContent = "";
       } catch (error) {
+        const redirectable = ["auth/popup-blocked", "auth/internal-error", "auth/operation-not-supported", "auth/web-storage-unsupported"].includes(error?.code);
+        if (redirectable) {
+          $("auth-status").textContent = "Opening Google sign-in…";
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirectError) {
+            $("auth-status").textContent = friendlyError(redirectError);
+            return;
+          }
+        }
         $("auth-status").textContent = friendlyError(error);
       }
     });
+
+    authReady.then(() => getRedirectResult(auth))
+      .then(result => {
+        if (result?.user) $("auth-status").textContent = "";
+      })
+      .catch(error => {
+        $("auth-status").textContent = friendlyError(error);
+      });
 
     $("sign-out").addEventListener("click", () => signOut(auth));
 
