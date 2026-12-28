@@ -373,6 +373,7 @@
       input.addEventListener("keydown", event => {
         if (event.key === "Enter") {
           syncSearchLinks();
+          trackJobSearch("Indeed", indeedLink);
           window.open(indeedLink.href, "_blank", "noopener,noreferrer");
         }
       });
@@ -413,6 +414,8 @@
     const cvAnalysisResult = document.getElementById("cv-analysis-result");
     const cvIndeedLink = document.getElementById("cv-indeed-link");
     const cvLinkedinLink = document.getElementById("cv-linkedin-link");
+    cvIndeedLink.addEventListener("click", () => trackJobSearch("Indeed", cvIndeedLink));
+    cvLinkedinLink.addEventListener("click", () => trackJobSearch("LinkedIn", cvLinkedinLink));
 
     async function extractCvFileText(file) {
       if (!file) return "";
