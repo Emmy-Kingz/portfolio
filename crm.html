@@ -858,7 +858,7 @@
             mail.textContent = 'Email candidate';
             const setExternal = (id, value) => {
                 const anchor = document.getElementById(id);
-                if (value && /^https?:\\/\\//i.test(value)) {
+                if (value && /^https?:\/\//i.test(value)) {
                     anchor.href = value;
                     anchor.classList.remove('hidden');
                 } else {
