@@ -170,16 +170,16 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
     const app = initializeApp({
-      apiKey: "AIzaSyCh81saUCNHNn7Lz1Me4lrX85lnV3M4E0I",
+      apiKey: "AIzaSyAl5cDLWFhyooWdsaE0jhvuxiwpxnT9Wo",
       authDomain: "emmy-kingz.firebaseapp.com",
       projectId: "emmy-kingz",
       storageBucket: "emmy-kingz.firebasestorage.app",
-      messagingSenderId: "399184196130",
-      appId: "1:399184196130:web:d19955ac59ecdfbedf12fb"
+      messagingSenderId: "915502186621",
+      appId: "1:915502186621:web:501cd6bae4974dd90f3114"
     });
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -201,7 +201,11 @@
       "auth/invalid-credential": "The email or password is incorrect.",
       "auth/weak-password": "Choose a password with at least 8 characters.",
       "auth/invalid-email": "Enter a valid email address.",
-      "auth/popup-closed-by-user": "Google sign-in was cancelled. Try again."
+      "auth/popup-closed-by-user": "Google sign-in was cancelled. Try again.",
+      "auth/popup-blocked": "Your browser blocked the Google popup. Retrying with a secure redirect…",
+      "auth/unauthorized-domain": "This website is not authorized in Firebase. Add emmy-kingz.github.io to Firebase Authentication authorized domains.",
+      "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Authentication.",
+      "auth/api-key-not-valid": "The site is using an invalid Firebase API key. Refresh after the Firebase configuration is corrected."
     }[error?.code] || "That action could not be completed. Please check your details and try again.");
 
     let signedInUser = null;
