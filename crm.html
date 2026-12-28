@@ -1449,13 +1449,16 @@
 
             const email = (user.email || '').toLowerCase();
             // Only the portfolio owner's account is permitted into the CRM.
-            currentRole = email === 'emmanuel.amobi03@gmail.com' ? 'owner' : null;
+            const isOwnerEmail = email === 'emmanuel.amobi03@gmail.com';
+            currentRole = isOwnerEmail && user.emailVerified === true ? 'owner' : null;
 
             if (!currentRole) {
                 await signOut(auth);
                 loginContainer.classList.remove('hidden');
                 dashboardContainer.classList.add('hidden');
-                loginStatus.textContent = 'Your account is not authorized to access the CRM.';
+                loginStatus.textContent = isOwnerEmail
+                    ? 'Verify the owner email address before accessing the CRM, or sign in with the verified Google account.'
+                    : 'Your account is not authorized to access the CRM.';
                 loginStatus.className = 'text-red-500 text-sm text-center mt-2 h-5 font-medium';
                 setLoginBusy(false);
                 return;
