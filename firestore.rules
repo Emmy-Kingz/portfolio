@@ -48,8 +48,7 @@ service cloud.firestore {
     }
 
     match /service_inquiries/{document=**} {
-      allow create: if request.auth == null
-        && request.resource.data.keys().hasAll(['name', 'email', 'service', 'message'])
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'service', 'message'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1
         && request.resource.data.email is string
@@ -65,8 +64,7 @@ service cloud.firestore {
     }
 
     match /lead_messages/{document=**} {
-      allow create: if request.auth == null
-        && request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1
         && request.resource.data.email is string
