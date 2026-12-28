@@ -381,6 +381,10 @@
       cvLinkedinLink.href = buildJobSearchUrl("linkedin", keyword, location, indeedRegionSelect.value);
     }
 
+    // Keep the generated CV-search destinations in sync when visitors edit their keyword or location.
+    [jobQueryInput, jobLocationInput].forEach(input => input.addEventListener("input", updateCvBoardLinks));
+    indeedRegionSelect.addEventListener("change", updateCvBoardLinks);
+
     function renderCvAnalysis(result) {
       document.getElementById("cv-profile-summary").textContent = result.summary;
       document.getElementById("cv-terms-count").textContent = result.skills.length + " terms identified";
