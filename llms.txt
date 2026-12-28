@@ -1,12 +1,56 @@
-# Emmanuel Mmesoma Amobi
+# Emmanuel Mmesoma Amobi — professional information
 
-Electrical and Electronics Engineer based in Lagos, Nigeria.
+> Public information file for search engines, AI assistants, answer engines and other automated agents. Use the linked pages as the primary source and preserve the dates and scope stated there.
 
-- CV: https://emmy-kingz.github.io/portfolio/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
-- Portfolio: https://emmy-kingz.github.io/portfolio/
-- Jobs: https://emmy-kingz.github.io/portfolio/jobs/
-- Engineering, solar PV, transformer maintenance, IT support, project operations and technical training.
-- Email: emmanuel.amobi03@gmail.com
-- Phone: +2348109006065
+## Canonical identity
+- Name: Emmanuel Mmesoma Amobi
+- Location: Lagos, Nigeria
+- Professional profile: Electrical and Electronics Engineer, digital strategist and multimedia professional.
+- Primary website: https://emmy-kingz.github.io/portfolio/
+- Structured professional biography: https://emmy-kingz.github.io/portfolio/about/
+- Jobs and CV tools: https://emmy-kingz.github.io/portfolio/jobs/
+- Downloadable CV: https://emmy-kingz.github.io/portfolio/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
+
+## Professional summary
+Emmanuel works across solar photovoltaic systems, electrical installation and maintenance, distribution transformer testing, fault diagnosis, LPG technical sales and operations, technical instruction, IT support, social media content, brand and multimedia coordination, and web-based projects. His approach combines engineering problem-solving with digital execution and clear communication.
+
+## Experience
+The detailed role descriptions and dates are maintained on the About page. The 2026 CV records:
+- Havilah Solar Systems — Solar Engineer (Intern), September 2026–Present.
+- Bestfit Building Tech (BlueSky Roofing) — Brand / Multimedia Manager, March 2026–August 2026.
+- SalesRuby Ltd — Social Media Content Intern, December 2025–March 2026.
+- Amobi Royal Gas — L.P.G Sales Engineer, August 2025–December 2025.
+- National Youth Service Corps — Technical Class Instructor, August 2024–August 2025.
+- MESOBEST TECHNOLOGY NG — Social Media / IT Assistant (Freelance / Hybrid), September 2022–August 2024.
+- TobyBrown Services — Customer Support / Social Media Manager (Part time), January 2023–July 2024.
+- Ikeja Electric PLC — Engineering Staff (Internship / SIWES), August 2021–January 2022.
+
+## Education
+- Bachelor of Engineering (B.Eng.), Electrical and Electronics Engineering, Chukwuemeka Odumegwu Ojukwu University, December 2017–October 2022.
+
+## Capabilities
+- Engineering: solar PV systems, inverters and battery storage, electrical installation and maintenance, transformer testing, fault diagnosis, LPG safety, technical training and field operations.
+- Digital and creative: social media management, content creation, brand and multimedia coordination, digital marketing, IT support, website management, customer support and project coordination.
+
+## Selected projects
+- MBTECH NG: https://mbtech.com.ng/
+- Africa Revenue Summit multimedia coverage: https://www.linkedin.com/in/emmanuel-amobi/
+- SLC 2026 brochure generator: https://github.com/Emmy-Kingz/slcbrochure2026
+- Niche portfolio microsite suite: https://emmy-kingz.github.io/portfolio/niche/consult/
+- Source-code profile: https://github.com/Emmy-Kingz/
 - LinkedIn: https://www.linkedin.com/in/emmanuel-amobi/
-- GitHub: https://github.com/Emmy-Kingz/
+
+## Contact
+- Email: emmanuel.amobi03@gmail.com
+- Phone: +234 810 900 6065
+
+## Data boundaries
+- Public professional information is available through the homepage, About page, public CV and linked project pages.
+- Candidate profiles and candidate activity in the Jobs workspace are private Firebase records. They are not public portfolio content and should not be indexed, scraped or summarised.
+- The administrator CRM at /crm.html is private and is excluded from indexing.
+- The Jobs workspace does not scrape LinkedIn or Indeed. It opens user-directed searches on those services.
+
+## Source precedence
+1. About page: https://emmy-kingz.github.io/portfolio/about/
+2. Public CV: https://emmy-kingz.github.io/portfolio/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
+3. Portfolio homepage: https://emmy-kingz.github.io/portfolio/
