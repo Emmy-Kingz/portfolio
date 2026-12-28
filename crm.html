@@ -1414,7 +1414,8 @@
                 await authReady;
                 await signInWithPopup(auth, googleProvider);
             } catch (err) {
-                if (err?.code === 'auth/popup-blocked') {
+                const redirectable = ['auth/popup-blocked', 'auth/internal-error', 'auth/operation-not-supported', 'auth/web-storage-unsupported'].includes(err?.code);
+                if (redirectable) {
                     try {
                         await signInWithRedirect(auth, googleProvider);
                         return;
