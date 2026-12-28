@@ -432,7 +432,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, setDoc, getDoc, onSnapshot, serverTimestamp, addDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -446,6 +446,7 @@
         };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const authReady = setPersistence(auth, browserLocalPersistence);
         const googleProvider = new GoogleAuthProvider();
         googleProvider.setCustomParameters({ prompt: 'select_account' });
         const db = getFirestore(app);
@@ -459,6 +460,27 @@
         const loginEmail = document.getElementById('login-email');
         const loginPassword = document.getElementById('login-password');
         const loginStatus = document.getElementById('login-status');
+        const AUTH_ERROR_MESSAGES = {
+            'auth/invalid-credential': 'The email or password is incorrect.',
+            'auth/wrong-password': 'The email or password is incorrect.',
+            'auth/user-not-found': 'No Firebase account exists for this email.',
+            'auth/invalid-email': 'Enter a valid email address.',
+            'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
+            'auth/user-disabled': 'This Firebase account has been disabled.',
+            'auth/operation-not-allowed': 'Email/password or Google sign-in is disabled in Firebase Authentication.',
+            'auth/unauthorized-domain': 'This website is not an authorized Firebase domain.',
+            'auth/popup-blocked': 'The Google sign-in popup was blocked. Allow popups and try again.',
+            'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
+            'auth/network-request-failed': 'Network error. Check your connection and try again.',
+        };
+        const authErrorMessage = (err) => AUTH_ERROR_MESSAGES[err?.code]
+            || (err?.code ? `Firebase error (${err.code}). Check Firebase Authentication settings.` : 'Authentication failed. Try again.');
+        const showAuthError = (err) => {
+            console.error('CRM authentication failed:', err);
+            loginStatus.textContent = authErrorMessage(err);
+            loginStatus.className = 'text-red-500 text-sm text-center mt-2 min-h-5 font-medium';
+            setLoginBusy(false);
+        };
         const inquiriesTab = document.getElementById('inquiries-tab');
         const leadsTab = document.getElementById('leads-tab');
         const partnersTab = document.getElementById('partners-tab');
@@ -1374,11 +1396,14 @@
             loginStatus.textContent = '';
             setLoginBusy(true);
             try {
-                await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+                await authReady;
+                const email = loginEmail.value.trim();
+                if (!email || !loginPassword.value) {
+                    throw { code: 'auth/invalid-credential' };
+                }
+                await signInWithEmailAndPassword(auth, email, loginPassword.value);
             } catch (err) {
-                console.error('Email sign-in failed:', err);
-                loginStatus.textContent = 'Unable to sign in with those credentials.';
-                setLoginBusy(false);
+                showAuthError(err);
             }
         });
 
@@ -1386,18 +1411,26 @@
             loginStatus.textContent = '';
             setLoginBusy(true);
             try {
-                const useRedirect = window.matchMedia('(max-width: 640px)').matches
-                    || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                if (useRedirect) await signInWithRedirect(auth, googleProvider);
-                else await signInWithPopup(auth, googleProvider);
+                await authReady;
+                await signInWithPopup(auth, googleProvider);
             } catch (err) {
-                console.error('Google sign-in failed:', err);
-                loginStatus.textContent = err?.code === 'auth/popup-closed-by-user'
-                    ? 'Google sign-in was cancelled. Try again.'
-                    : 'Google sign-in could not be completed. Check that Google is enabled for this Firebase project.';
-                setLoginBusy(false);
+                if (err?.code === 'auth/popup-blocked') {
+                    try {
+                        await signInWithRedirect(auth, googleProvider);
+                        return;
+                    } catch (redirectErr) {
+                        showAuthError(redirectErr);
+                        return;
+                    }
+                }
+                showAuthError(err);
             }
         });
+
+        // Complete Google sign-in when a mobile/browser popup fallback returns to CRM.
+        authReady.then(() => getRedirectResult(auth)).then(result => {
+            if (result?.user) loginStatus.textContent = '';
+        }).catch(showAuthError);
         logoutBtn.addEventListener('click', () => signOut(auth));
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
