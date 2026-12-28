@@ -247,7 +247,7 @@
         await signInWithPopup(auth, googleProvider);
         $("auth-status").textContent = "";
       } catch (error) {
-        const redirectable = ["auth/popup-blocked", "auth/internal-error", "auth/operation-not-supported", "auth/web-storage-unsupported"].includes(error?.code);
+        const redirectable = !["auth/popup-closed-by-user", "auth/unauthorized-domain", "auth/operation-not-allowed", "auth/api-key-not-valid"].includes(error?.code);
         if (redirectable) {
           $("auth-status").textContent = "Opening Google sign-in…";
           try {
