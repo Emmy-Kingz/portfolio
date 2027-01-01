@@ -62,13 +62,13 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 254
         && request.resource.data.email.matches('^[^@<>]+@[^@<>]+\\.[^@<>]+$')
-        && request.resource.data.service is string
-        && request.resource.data.service.size() > 0
-        && request.resource.data.service.size() <= 180
+        && request.resource.data['service'] is string
+        && request.resource.data['service'].size() > 0
+        && request.resource.data['service'].size() <= 180
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 5000
         && !request.resource.data.name.matches('.*[<>].*')
-        && !request.resource.data.service.matches('.*[<>].*')
+        && !request.resource.data['service'].matches('.*[<>].*')
         && !request.resource.data.message.matches('.*[<>].*')
         && request.resource.data.source in ['public_portfolio', 'consult_microsite', 'tutoring_microsite']
         && request.resource.data.type in ['booking', 'coaching_booking', 'consulting_booking']
