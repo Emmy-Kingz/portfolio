@@ -2,46 +2,37 @@
 User-agent: *
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: Googlebot
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: Bingbot
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: GPTBot
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /crm.html
-Disallow: /jobs/profile.html
 
 Sitemap: https://portfolio.mbtech.com.ng/sitemap.xml
