@@ -263,6 +263,36 @@ export function analyzeJobFit(description, extraSkills = []) {
   };
 }
 
+
+/** Personal fit check based only on the signed-in candidate's saved profile terms. */
+export function analyzeJobFitForProfile(description, profile) {
+  const text = String(description ?? '').toLowerCase().replace(/[^a-z0-9+#.]+/g, ' ').trim();
+  const terms = [...new Set([
+    ...(Array.isArray(profile?.skills) ? profile.skills : []),
+    ...(Array.isArray(profile?.cvSkills) ? profile.cvSkills : []),
+    ...(Array.isArray(profile?.targetRoles) ? profile.targetRoles : []),
+    ...(Array.isArray(profile?.cvRoles) ? profile.cvRoles : []),
+    profile?.headline || ''
+  ].map(value => String(value || '').trim()).filter(value => value.length > 1))];
+
+  if (text.length < 20) return { valid: false, score: null, label: 'Add a description', tier: 'empty', summary: 'Paste at least a short role description (20+ characters) for a useful comparison.', matches: [], gaps: [], coreCount: 0 };
+  if (!terms.length) return { valid: false, score: null, label: 'Complete your profile', tier: 'empty', summary: 'Add target roles or skills to your candidate profile to get a personal fit estimate.', matches: [], gaps: [], coreCount: 0 };
+
+  const includesTerm = term => {
+    const normalized = term.toLowerCase().replace(/[^a-z0-9+#.]+/g, ' ').trim();
+    return normalized && (` ${text} `).includes(` ${normalized} `);
+  };
+  const matches = terms.filter(includesTerm).map((label, index) => ({ id: `profile-${index}`, label, category: 'core', weight: 1 }));
+  const score = Math.round((matches.length / terms.length) * 100);
+  const gaps = [];
+  const tier = score >= 75 ? 'strong' : score >= 50 ? 'potential' : score >= 25 ? 'partial' : 'low';
+  const label = tier === 'strong' ? 'Strong match' : tier === 'potential' ? 'Potential match' : tier === 'partial' ? 'Partial match' : 'Low match';
+  const summary = matches.length
+    ? `${matches.length} of ${terms.length} roles or skills from your profile appear in this job description. Treat this as a keyword guide, not a hiring decision.`
+    : 'No saved role or skill terms from your profile appear in this job description. Add relevant skills or roles to improve the estimate.';
+  return { valid: true, score, label, tier, summary, matches, gaps, coreCount: matches.length };
+}
+
 /**
  * Build a live Indeed or LinkedIn search URL without scraping either site.
  */
