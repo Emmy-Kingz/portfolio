@@ -101,7 +101,7 @@ const robots = readFileSync("robots.txt", "utf8");
 assert.ok(robots.includes("User-agent: GPTBot"));
 assert.ok(robots.includes("User-agent: OAI-SearchBot"));
 assert.ok(robots.includes("User-agent: Googlebot"));
-assert.ok(robots.includes("Sitemap: https://emmy-kingz.github.io/portfolio/sitemap.xml"));
+assert.ok(robots.includes("Sitemap: https://portfolio.mbtech.com.ng/sitemap.xml"));
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
   .map(match => {
@@ -114,16 +114,16 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
   .filter(Boolean);
 const isPortfolioUrl = (url, pathname) =>
   url.protocol === "https:" &&
-  url.hostname === "emmy-kingz.github.io" &&
+  url.hostname === "portfolio.mbtech.com.ng" &&
   url.pathname === pathname;
-assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/about/")));
-assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/jobs/")));
-assert.ok(!sitemapUrls.some(url => isPortfolioUrl(url, "/portfolio/jobs/profile.html")));
+assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/about/")));
+assert.ok(sitemapUrls.some(url => isPortfolioUrl(url, "/jobs/")));
+assert.ok(!sitemapUrls.some(url => isPortfolioUrl(url, "/jobs/profile.html")));
 const nichePages = [
-  ["niche/consult/index.html", "/portfolio/niche/consult/"],
-  ["niche/graph-edit/index.html", "/portfolio/niche/graph-edit/"],
-  ["niche/tutor/index.html", "/portfolio/niche/tutor/"],
-  ["niche/video-edit/index.html", "/portfolio/niche/video-edit/"]
+  ["niche/consult/index.html", "/niche/consult/"],
+  ["niche/graph-edit/index.html", "/niche/graph-edit/"],
+  ["niche/tutor/index.html", "/niche/tutor/"],
+  ["niche/video-edit/index.html", "/niche/video-edit/"]
 ];
 for (const [path, pathname] of nichePages) {
   const niche = readFileSync(path, "utf8");

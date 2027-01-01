@@ -15,7 +15,7 @@ Production site: https://portfolio.mbtech.com.ng/
 
 **GitHub Pages URL note:** this repository is published as a project site under `https://portfolio.mbtech.com.ng/`. Google reads the authoritative robots file only from the host root (`https://emmy-kingz.github.io/robots.txt`), not from a project subdirectory. This repository cannot control that host-root file on its own. Pages remain crawlable by default, and the page-level `noindex` directives protect the CRM and candidate portal from search listings. To control host-wide crawler rules, publish the root robots file from a separate `emmy-kingz.github.io` Pages repository or use a custom domain with this site at the domain root.
 
-Crawling permission and structured data improve machine discoverability, but they do not guarantee indexing, citations, or inclusion in AI answers. Submit `https://portfolio.mbtech.com.ng/sitemap.xml` in Google Search Console after DNS and deployment and monitor its indexing report.
+Crawling permission and structured data improve machine discoverability, but they do not guarantee indexing, citations, or inclusion in AI answers. Submit `https://portfolio.mbtech.com.ng/sitemap.xml` in Google Search Console after deployment and monitor its indexing report.
 
 ## Candidate Jobs workspace
 
