@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engineering Jobs | Emmanuel Amobi</title>
-  <meta name="description" content="Explore electrical engineering, solar PV, transformer, technical support and project operations jobs, with CV-based suitability matching from Emmanuel Amobi's experience.">
+  <title>Engineering Jobs Workspace | Emmanuel Amobi</title>
+  <meta name="description" content="Search live engineering and technical roles, browse curated listings and compare each job with your own private candidate profile.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="author" content="Emmanuel Mmesoma Amobi">
   <meta name="theme-color" content="#0056b3">
@@ -12,7 +12,7 @@
   <link rel="alternate" type="text/plain" href="../llms.txt" title="AI-readable portfolio information">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emmy-kingz.github.io/portfolio/jobs/">
-  <meta property="og:title" content="Engineering Jobs | Emmanuel Amobi">
+  <meta property="og:title" content="Engineering Jobs Workspace | Emmanuel Amobi">
   <meta property="og:description" content="Use job search tools, analyse your CV locally, and create a private profile to sync selected CV keywords and job-search activity.">
   <meta property="og:image" content="https://emmy-kingz.github.io/portfolio/assets/images/myphoto.jpeg">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
@@ -57,18 +57,19 @@
         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-display text-sm font-extrabold text-lime">EA</span>
         <span class="hidden text-sm font-bold sm:block">Emmanuel Amobi</span>
       </a>
-      <div class="hidden items-center gap-6 md:flex">
-        <a href="../#about" class="text-sm font-semibold hover:text-forest">About</a>
-        <a href="../#experience" class="text-sm font-semibold hover:text-forest">Experience</a>
-        <a href="../#services" class="text-sm font-semibold hover:text-forest">Services</a>
-        <a href="../#partners" class="text-sm font-semibold hover:text-forest">Partners</a>
-        <a href="./" class="text-sm font-bold text-forest" aria-current="page">Jobs</a>
-        <a href="profile.html" class="text-sm font-semibold hover:text-forest">My profile</a>
-        <a href="../#contact" class="rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-forest">Let's talk</a>
-      </div>
-      <div class="flex items-center gap-2 md:hidden">
-        <a href="profile.html" class="rounded-full bg-forest px-4 py-2 text-sm font-bold text-white">My profile</a>
-        <a href="../" class="rounded-full border border-ink/10 px-4 py-2 text-sm font-bold">Home</a>
+      <div class="flex items-center gap-5">
+        <a href="./" class="hidden text-sm font-bold text-forest sm:inline" aria-current="page">Jobs</a>
+        <details id="account-menu" class="relative">
+          <summary aria-label="Open account menu" class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-ink/10 bg-mist text-ink hover:border-forest hover:text-forest focus:outline-none focus:ring-2 focus:ring-forest">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </summary>
+          <div class="absolute right-0 top-14 z-50 w-56 rounded-2xl border border-ink/10 bg-white p-2 shadow-xl">
+            <p id="account-menu-label" class="px-3 py-2 text-xs font-semibold text-slate-500">Candidate account</p>
+            <a href="profile.html" class="block rounded-xl px-3 py-2 text-sm font-semibold hover:bg-mist">Candidate profile</a>
+            <a href="../" class="block rounded-xl px-3 py-2 text-sm font-semibold hover:bg-mist">Public portfolio</a>
+            <a id="crm-menu-link" href="../crm.html" class="hidden rounded-xl px-3 py-2 text-sm font-semibold text-forest hover:bg-mist">Owner CRM</a>
+          </div>
+        </details>
       </div>
     </div>
   </nav>
@@ -79,7 +80,7 @@
         <div class="max-w-3xl">
           <p class="text-xs font-bold uppercase tracking-[0.22em] text-forest">Job match workspace</p>
           <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Find the role. Compare the fit.</h1>
-          <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Launch live searches on Indeed or LinkedIn, browse curated CRM-managed roles, and run a transparent local CV suitability check against Emmanuel's engineering and operations background.</p>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Launch live searches on Indeed or LinkedIn, browse curated CRM-managed roles, and compare roles with your own signed-in candidate profile.</p>
         </div>
       </div>
     </section>
@@ -89,9 +90,9 @@
         <div>
           <p class="text-sm font-bold text-ink">Keep your job search organised</p>
           <p class="mt-1 text-sm text-slate-600">Create a private candidate profile to save selected CV keyword summaries, job searches and application updates.</p>
-          <p id="candidate-sync-status" class="mt-2 text-xs text-slate-500" role="status" aria-live="polite">Sign in to My Profile and choose to sync your job-search activity.</p>
+          <p id="candidate-sync-status" class="mt-2 text-xs text-slate-500" role="status" aria-live="polite">Sign in to your candidate profile and choose to sync your job-search activity.</p>
         </div>
-        <a href="profile.html" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-ink">My candidate profile <i class="fa-solid fa-arrow-right ml-2"></i></a>
+        <a href="profile.html" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-ink">Candidate profile <i class="fa-solid fa-arrow-right ml-2"></i></a>
       </div>
     </section>
 
@@ -99,32 +100,18 @@
       <div class="grid gap-8 lg:grid-cols-[.72fr_1.28fr]">
         <aside class="space-y-5">
           <div class="rounded-3xl bg-ink p-6 text-white">
-            <p class="text-xs font-bold uppercase tracking-widest text-lime">Search profile</p>
-            <h2 class="mt-4 font-display text-2xl font-bold">Primary roles</h2>
-            <ul class="mt-5 space-y-3 text-sm text-white/75">
-              <li><i class="fa-solid fa-check mr-2 text-lime"></i>Electrical / solar PV engineer</li>
-              <li><i class="fa-solid fa-check mr-2 text-lime"></i>Transformer maintenance</li>
-              <li><i class="fa-solid fa-check mr-2 text-lime"></i>IT &amp; technical support</li>
-              <li><i class="fa-solid fa-check mr-2 text-lime"></i>Project / operations engineer</li>
-              <li><i class="fa-solid fa-check mr-2 text-lime"></i>Technical instructor</li>
-            </ul>
-            <a href="../assets/docs/EMMANUEL AMOBI - 2026 New CV.pdf" download class="mt-6 inline-flex items-center rounded-xl bg-lime px-5 py-3 text-sm font-bold text-ink hover:opacity-90">
-              <i class="fa-solid fa-download mr-2"></i>Download CV
+            <p class="text-xs font-bold uppercase tracking-widest text-lime">Your candidate profile</p>
+            <h2 id="candidate-profile-name" class="mt-4 font-display text-2xl font-bold">Sign in to view your profile</h2>
+            <p id="candidate-profile-headline" class="mt-2 text-sm text-white/75">Your saved roles and skills appear here after you sign in.</p>
+            <ul id="candidate-profile-terms" class="mt-5 space-y-3 text-sm text-white/75"></ul>
+            <a href="profile.html" class="mt-6 inline-flex items-center rounded-xl bg-lime px-5 py-3 text-sm font-bold text-ink hover:opacity-90">
+              <i class="fa-solid fa-user-pen mr-2"></i>Open candidate profile
             </a>
           </div>
           <div class="rounded-3xl border border-ink/10 bg-white p-6">
-            <p class="text-xs font-bold uppercase tracking-widest text-forest">Match profile</p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-              <span class="rounded-full bg-mist px-3 py-2">Solar PV</span>
-              <span class="rounded-full bg-mist px-3 py-2">Inverters &amp; batteries</span>
-              <span class="rounded-full bg-mist px-3 py-2">Transformer testing</span>
-              <span class="rounded-full bg-mist px-3 py-2">IT support</span>
-              <span class="rounded-full bg-mist px-3 py-2">LPG safety</span>
-              <span class="rounded-full bg-mist px-3 py-2">Procurement</span>
-              <span class="rounded-full bg-mist px-3 py-2">Inventory &amp; logistics</span>
-              <span class="rounded-full bg-mist px-3 py-2">Technical training</span>
-            </div>
-            <p class="mt-4 text-xs leading-5 text-slate-500">All suitability analysis runs locally in your browser — pasted descriptions are never uploaded or sent to third-party APIs.</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-forest">Private matching</p>
+            <p id="profile-match-summary" class="mt-4 text-sm leading-6 text-slate-600">Your role and skill terms stay linked to the signed-in candidate profile.</p>
+            <p class="mt-4 text-xs leading-5 text-slate-500">Suitability analysis runs locally in your browser. Pasted descriptions are never uploaded or sent to third-party APIs.</p>
           </div>
         </aside>
 
@@ -230,7 +217,7 @@
           <div id="matcher-card" class="rounded-3xl border border-ink/10 bg-white p-6 sm:p-8 scroll-mt-28">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-forest">Local CV suitability</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-forest">Personal job fit</p>
                 <h2 class="mt-2 font-display text-2xl font-bold">Paste a job description</h2>
               </div>
               <button id="clear-matcher" type="button" class="rounded-lg border border-ink/10 px-3 py-1.5 text-xs font-bold text-slate-600 hover:border-forest hover:text-forest">Clear</button>
@@ -258,7 +245,7 @@
                 <p class="mb-2 text-xs font-bold uppercase tracking-wider text-amber-700">Requirements to double-check</p>
                 <div id="gap-skills" class="flex flex-wrap gap-2"></div>
               </div>
-              <p class="mt-4 text-xs text-slate-500">This estimate is transparent keyword and experience guidance based on Emmanuel's CV, not an automated hiring decision or guarantee.</p>
+              <p class="mt-4 text-xs text-slate-500">This estimate compares the job description with the signed-in candidate profile. It is a keyword guide, not a hiring decision or guarantee.</p>
             </div>
           </div>
 
@@ -287,7 +274,7 @@
   <footer class="border-t border-ink/10 bg-white py-8">
     <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 text-sm text-slate-500 sm:flex-row sm:justify-between lg:px-8">
       <p>© <span id="jobs-year"></span> Emmanuel Mmesoma Amobi</p>
-      <div class="flex flex-wrap gap-4"><a href="../" class="font-bold text-forest hover:underline">Back to portfolio</a><a href="profile.html" class="font-bold text-forest hover:underline">My profile</a><a href="../llms.txt" class="font-bold text-forest hover:underline">AI-readable info</a></div>
+      <div class="flex flex-wrap gap-4"><a href="../" class="font-bold text-forest hover:underline">Back to portfolio</a><a href="profile.html" class="font-bold text-forest hover:underline">Candidate profile</a><a href="../llms.txt" class="font-bold text-forest hover:underline">AI-readable info</a></div>
     </div>
   </footer>
 
@@ -295,7 +282,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
     import { getFirestore, collection, getDocs, query, where, addDoc, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
-    import { analyzeJobFit, buildJobSearchUrl } from "../assets/js/cv-matcher.js";
+    import { analyzeJobFitForProfile, buildJobSearchUrl } from "../assets/js/cv-matcher.js";
     import { analyzeCvText } from "../assets/js/cv-analyzer.js";
 
     const app = initializeApp({
@@ -310,24 +297,41 @@
     const auth = getAuth(app);
     let signedInCandidate = null;
     let candidateSyncAllowed = false;
+    let candidateProfile = null;
+    let renderCuratedJobs = null;
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[char]));
     const candidateSyncStatus = document.getElementById("candidate-sync-status");
 
     onAuthStateChanged(auth, async user => {
       signedInCandidate = user;
       candidateSyncAllowed = false;
       if (!user) {
-        candidateSyncStatus.textContent = "Sign in to My Profile and choose to sync your job-search activity.";
+        candidateSyncStatus.textContent = "Sign in to your candidate profile and choose to sync your job-search activity.";
         return;
       }
       try {
         const profileSnapshot = await getDoc(doc(db, "candidate_profiles", user.uid));
-        candidateSyncAllowed = profileSnapshot.exists() && profileSnapshot.data().consent === true;
+        candidateProfile = profileSnapshot.exists() ? profileSnapshot.data() : null;
+        candidateSyncAllowed = candidateProfile?.consent === true;
+        if ((user.email || "").toLowerCase() === "emmanuel.amobi03@gmail.com" && user.emailVerified) {
+          document.getElementById("crm-menu-link").classList.remove("hidden");
+        }
+        document.getElementById("candidate-profile-name").textContent = candidateProfile?.name || user.displayName || "Your profile is not complete";
+        document.getElementById("candidate-profile-headline").textContent = candidateProfile?.headline || "Add your roles and skills in your candidate profile.";
+        const profileTerms = [...new Set([...(candidateProfile?.targetRoles || []), ...(candidateProfile?.skills || []), ...(candidateProfile?.cvSkills || [])])].slice(0, 6);
+        document.getElementById("candidate-profile-terms").innerHTML = profileTerms.map(term => `<li><i class="fa-solid fa-check mr-2 text-lime"></i>${escapeHtml(term)}</li>`).join("");
+        document.getElementById("profile-match-summary").textContent = profileTerms.length
+          ? `Your personal match uses ${profileTerms.length} saved role and skill terms. Only this account's profile is used.`
+          : "Add target roles or skills in your candidate profile to personalise job matching.";
+        if (renderCuratedJobs) renderCuratedJobs();
         candidateSyncStatus.textContent = candidateSyncAllowed
           ? "Your selected activity can sync to your private profile."
           : "You are signed in. Save your profile and give consent to enable activity sync.";
       } catch (error) {
         console.error("Candidate sync status could not be checked:", error);
-        candidateSyncStatus.textContent = "Your profile sync status could not be checked. Open My Profile to review your account.";
+        candidateSyncStatus.textContent = "Your profile sync status could not be checked. Open Candidate profile to review your account.";
       }
     });
 
@@ -342,10 +346,6 @@
     }
 
     document.getElementById("jobs-year").textContent = new Date().getFullYear();
-
-    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-    }[char]));
 
     const toMillis = value => {
       if (!value) return 0;
@@ -522,6 +522,10 @@
               cvUpdatedAt: serverTimestamp(),
               updatedAt: serverTimestamp()
             }, { merge: true });
+            candidateProfile = { ...(candidateProfile || {}), cvSkills, cvRoles };
+            document.getElementById("candidate-profile-terms").innerHTML = [...new Set([...(candidateProfile.targetRoles || []), ...(candidateProfile.skills || []), ...cvSkills])].slice(0, 6).map(term => `<li><i class="fa-solid fa-check mr-2 text-lime"></i>${escapeHtml(term)}</li>`).join("");
+            document.getElementById("profile-match-summary").textContent = `Your personal match uses saved roles and skills from this account.`;
+            if (renderCuratedJobs) renderCuratedJobs();
             await addCandidateActivity({
               type: "cv_analysis",
               title: "CV keyword analysis",
@@ -535,7 +539,7 @@
             cvAnalysisStatus.textContent = "Analysis complete locally, but activity sync failed. Your CV file and raw text were not uploaded. Check your profile and try again.";
           }
         } else {
-          cvAnalysisStatus.textContent = "Analysis complete locally. Sign in to My Profile and consent to save only the keyword summary and role suggestions. Your CV file and raw text are never uploaded.";
+          cvAnalysisStatus.textContent = "Analysis complete locally. Sign in to Candidate profile and consent to save only the keyword summary and role suggestions. Your CV file and raw text are never uploaded.";
         }
       } catch (error) {
         console.error("CV analysis failed:", error);
@@ -561,7 +565,7 @@
       jobQueryInput.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    // Local CV suitability matcher
+    // Personal job fit matcher
     const descriptionInput = document.getElementById("job-description");
     const matchResultEl = document.getElementById("match-result");
     const matchScoreEl = document.getElementById("match-score");
@@ -590,7 +594,7 @@
     };
 
     const runMatcher = (text, extraSkills = []) => {
-      const result = analyzeJobFit(text, extraSkills);
+      const result = analyzeJobFitForProfile(text, candidateProfile);
       matchResultEl.classList.remove("hidden");
       matchScoreEl.textContent = result.valid ? `${result.score}%` : "—";
       matchLabelEl.textContent = result.label;
@@ -638,7 +642,7 @@
     let curatedJobs = [];
     let activeType = "All";
 
-    const renderCuratedJobs = () => {
+    renderCuratedJobs = () => {
       const term = curatedSearch.value.toLowerCase().trim();
       const filtered = curatedJobs.filter(job => {
         if (activeType !== "All" && (job.type || "Full-time") !== activeType) return false;
@@ -657,7 +661,7 @@
         const url = /^https?:\/\//i.test(job.url || "") ? job.url : "";
         const postedLabel = formatPostedDate(job.postedAt || job.createdAt);
         const skills = Array.isArray(job.skills) ? job.skills.filter(Boolean) : [];
-        const fit = analyzeJobFit(`${job.title || ""} ${job.description || ""}`, skills);
+        const fit = analyzeJobFitForProfile(`${job.title || ""} ${job.description || ""} ${skills.join(" ")}`, candidateProfile);
         const fitBadge = fit.valid
           ? `<span class="rounded-full px-3 py-1 text-xs font-bold ${tierBadgeClasses[fit.tier] || tierBadgeClasses.low}">${fit.score}% fit</span>`
           : "";
@@ -715,7 +719,7 @@
         .filter(Boolean)
         .join("\n");
       descriptionInput.value = text;
-      runMatcher(text, skills);
+      runMatcher(text);
       document.getElementById("matcher-card").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
