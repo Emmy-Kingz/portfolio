@@ -43,7 +43,7 @@ The CRM includes a **Job Seekers** tab with:
 
 ## Firebase configuration and required deployment
 
-The website uses Firebase project `emmy-kingz`. The client config contains only the public Firebase web-app configuration; do not add service-account keys or privileged secrets to the repository.
+The website uses Firebase project `emmy-kingz`. The client config contains only the public Firebase web-app configuration; do not add service-account keys or privileged secrets to the repository. Every page that initializes Firebase must use the complete current web-app config from Firebase Console; do not mix app IDs, sender IDs or keys between projects.
 
 **Important: publishing the GitHub Pages website does not publish Firestore rules or Authentication provider settings.** Before candidate syncing can work:
 
