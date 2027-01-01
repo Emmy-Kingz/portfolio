@@ -8,8 +8,16 @@ service cloud.firestore {
     }
 
     // CRM administration is deliberately restricted to the portfolio owner.
+    function isManager() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/crm_users/$(request.auth.token.email))
+        && get(/databases/$(database)/documents/crm_users/$(request.auth.token.email)).data.active == true
+        && get(/databases/$(database)/documents/crm_users/$(request.auth.token.email)).data.role == 'manager';
+    }
+
     function canManage() {
-      return isOwner();
+      return isOwner() || isManager();
     }
 
     function validCandidateProfile(uid) {
@@ -45,7 +53,8 @@ service cloud.firestore {
     }
 
     match /crm_users/{email} {
-      allow read, create, update, delete: if isOwner();
+      allow read: if isOwner() || (request.auth != null && request.auth.token.email == email);
+      allow create, update, delete: if isOwner();
     }
 
     match /service_inquiries/{document=**} {
@@ -134,7 +143,7 @@ service cloud.firestore {
     }
 
     match /jobs/{jobId} {
-      allow read: if resource.data.active == true || isOwner();
+      allow read: if resource.data.active == true || canManage();
       allow create: if canManage()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 1

@@ -168,7 +168,7 @@
   <nav id="main-nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
       <a href="#home" class="flex items-center gap-3" aria-label="Emmanuel Amobi home">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-display text-sm font-extrabold text-lime">EA</span>
+        <img src="assets/images/avatar.webp" alt="" class="h-10 w-10 rounded-full border-2 border-white/80 object-cover object-top shadow-sm" width="40" height="40" decoding="async">
         <span class="hidden text-sm font-bold sm:block">Emmanuel Amobi</span>
       </a>
       <div class="hidden items-center gap-7 md:flex">
@@ -559,13 +559,9 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 p-8 text-white">
-              <div class="max-w-md text-center">
-                <i class="fa-solid fa-chart-line text-4xl text-blue-100"></i>
-                <p class="mt-4 text-xs font-bold uppercase tracking-[0.24em] text-blue-100">SalesRuby · 2026</p>
-                <h3 class="mt-3 font-display text-3xl font-bold">Sales Leadership Conference</h3>
-                <p class="mt-2 text-sm text-white/75">Interactive industry brochure experience</p>
-              </div>
+            <div class="relative flex aspect-[16/8] items-center justify-center overflow-hidden bg-[#064b32]">
+              <img src="assets/images/works/slc-2026.webp" alt="Sales Leadership Conference 2026 brochure cover, Selling Value at Scale" class="h-full max-w-full object-contain" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-2 text-xs font-bold text-forest">SalesRuby · 2026</span>
             </div>
             <div class="p-6 sm:p-7">
               <p class="text-xs font-bold uppercase tracking-widest text-forest">Interactive web design</p>
@@ -576,13 +572,9 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-slate-950 via-slate-800 to-blue-700 p-8 text-white">
-              <div class="max-w-md text-center">
-                <i class="fa-solid fa-video text-4xl text-blue-200"></i>
-                <p class="mt-4 text-xs font-bold uppercase tracking-[0.24em] text-blue-200">Multimedia leadership</p>
-                <h3 class="mt-3 font-display text-3xl font-bold">Africa Revenue Summit</h3>
-                <p class="mt-2 text-sm text-white/75">SalesRuby · 200+ executives</p>
-              </div>
+            <div class="relative aspect-[16/8] overflow-hidden bg-slate-900">
+              <img src="assets/images/works/afres-2026.webp" alt="AFRES 2026 summit team on stage" class="h-full w-full object-cover object-center" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-2 text-xs font-bold text-forest">AFRES 2026 · SalesRuby</span>
             </div>
             <div class="p-6 sm:p-7">
               <p class="text-xs font-bold uppercase tracking-widest text-forest">Campaign &amp; event production</p>
@@ -593,13 +585,23 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="flex aspect-[16/8] items-center justify-center bg-gradient-to-br from-indigo-950 via-blue-900 to-cyan-700 p-8 text-white">
-              <div class="max-w-md text-center">
-                <i class="fa-solid fa-layer-group text-4xl text-cyan-100"></i>
-                <p class="mt-4 text-xs font-bold uppercase tracking-[0.24em] text-cyan-100">Specialist portfolios</p>
-                <h3 class="mt-3 font-display text-3xl font-bold">Niche microsite suite</h3>
-                <p class="mt-2 text-sm text-white/75">One portfolio, multiple specialist experiences</p>
-              </div>
+            <div class="grid aspect-[16/8] grid-cols-2 gap-3 overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-cyan-800 p-5 sm:gap-4 sm:p-7">
+              <a href="niche/consult/" aria-label="Open engineering consulting portfolio" class="flex min-h-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-3 shadow-lg transition hover:-translate-y-0.5">
+                <img src="assets/niche/consult/logo.png" alt="Engineering consulting logo" class="h-12 w-12 rounded-full object-contain sm:h-16 sm:w-16" loading="lazy" decoding="async">
+                <span class="text-center text-xs font-bold text-slate-700 sm:text-sm">Consulting</span>
+              </a>
+              <a href="niche/graph-edit/" aria-label="Open graphic design portfolio" class="flex min-h-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-3 shadow-lg transition hover:-translate-y-0.5">
+                <img src="assets/niche/graphic-design/logo.png" alt="Graphic design logo" class="h-12 w-12 rounded-full object-contain sm:h-16 sm:w-16" loading="lazy" decoding="async">
+                <span class="text-center text-xs font-bold text-slate-700 sm:text-sm">Design</span>
+              </a>
+              <a href="niche/video-edit/" aria-label="Open video production portfolio" class="flex min-h-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-3 shadow-lg transition hover:-translate-y-0.5">
+                <img src="assets/niche/video-editing/logo.png" alt="Video production logo" class="h-12 w-12 rounded-full object-contain sm:h-16 sm:w-16" loading="lazy" decoding="async">
+                <span class="text-center text-xs font-bold text-slate-700 sm:text-sm">Video</span>
+              </a>
+              <a href="niche/tutor/" aria-label="Open tutoring portfolio" class="flex min-h-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-3 shadow-lg transition hover:-translate-y-0.5">
+                <img src="assets/niche/tutoring/logo.png" alt="Tutoring logo" class="h-12 w-12 rounded-full object-contain sm:h-16 sm:w-16" loading="lazy" decoding="async">
+                <span class="text-center text-xs font-bold text-slate-700 sm:text-sm">Tutoring</span>
+              </a>
             </div>
             <div class="p-6 sm:p-7">
               <p class="text-xs font-bold uppercase tracking-widest text-forest">Web design · Brand experience</p>
