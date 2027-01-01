@@ -33,7 +33,8 @@ The detailed role descriptions and dates are maintained on the About page. The 2
 - Digital and creative: social media management, content creation, brand and multimedia coordination, digital marketing, IT support, website management, customer support and project coordination.
 
 ## Selected projects
-- MBTECH NG: https://mbtech.com.ng/
+- MBTECH NG website and digital platform (created by Emmanuel Mmesoma Amobi): https://mbtech.com.ng/
+- MBTECH Connect opportunities: https://mbtech.com.ng/#connect
 - Africa Revenue Summit multimedia coverage: https://www.linkedin.com/in/emmanuel-amobi/
 - SLC 2026 brochure generator: https://github.com/Emmy-Kingz/slcbrochure2026
 - Niche portfolio microsite suite: https://portfolio.mbtech.com.ng/niche/consult/
@@ -46,7 +47,7 @@ The detailed role descriptions and dates are maintained on the About page. The 2
 
 ## Data boundaries
 - Public professional information is available through the homepage, About page, public CV and linked project pages.
-- Candidate profiles and candidate activity in the Jobs workspace are private Firebase records. They are not public portfolio content and should not be indexed, scraped or summarised.
+- Candidate profiles and candidate activity in the Jobs workspace are private Firebase records, isolated from MBTECH NG accounts and data. They are not public portfolio content and should not be indexed, scraped or summarised.
 - The administrator CRM at /crm.html is private and is excluded from indexing.
 - The Jobs workspace does not scrape LinkedIn or Indeed. It opens user-directed searches on those services.
 
