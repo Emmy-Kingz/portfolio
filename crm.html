@@ -436,12 +436,12 @@
         import { getFirestore, collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, setDoc, getDoc, onSnapshot, serverTimestamp, addDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyAl5cDLWFhyooWdsaE0jhvuxiwpxnT9Wo",
+            apiKey: "AIzaSyAl5cDLWFhyooWdsaEoEjhvuxiwpxnT9Wo",
             authDomain: "emmy-kingz.firebaseapp.com",
             projectId: "emmy-kingz",
             storageBucket: "emmy-kingz.firebasestorage.app",
             messagingSenderId: "915502186621",
-            appId: "1:915502186621:web:d19955ac59ecdfbedf12fb",
+            appId: "1:915502186621:web:501cd6bae4974dd90f3114",
             measurementId: "G-SLS8MFWCP6"
         };
         const app = initializeApp(firebaseConfig);
@@ -469,6 +469,8 @@
             'auth/user-disabled': 'This Firebase account has been disabled.',
             'auth/operation-not-allowed': 'Email/password or Google sign-in is disabled in Firebase Authentication.',
             'auth/unauthorized-domain': 'This website is not an authorized Firebase domain.',
+            'auth/api-key-not-valid': 'Firebase rejected this API key. The app config has been refreshed; if this continues, check the Google Cloud key restrictions for Firebase Authentication.',
+            'auth/invalid-api-key': 'Firebase rejected this API key. The app config has been refreshed; if this continues, check the Google Cloud key restrictions for Firebase Authentication.',
             'auth/popup-blocked': 'The Google sign-in popup was blocked. Allow popups and try again.',
             'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
             'auth/network-request-failed': 'Network error. Check your connection and try again.',

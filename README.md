@@ -19,7 +19,7 @@ Crawling permission and structured data improve machine discoverability, but the
 
 ## Candidate Jobs workspace
 
-Candidates use `/jobs/` and `/jobs/profile.html`. The candidate portal is separate from the CRM and is marked `noindex,nofollow`.
+Candidates use `/jobs/` and `/jobs/profile.html`. The candidate portal is separate from the owner-only CRM and is marked `noindex,nofollow`. The avatar menu groups candidate profile and public portfolio links; only the verified owner sees the CRM link.
 
 Candidate flow:
 1. Candidates create an account or sign in with Firebase Email/Password or Google.
@@ -27,13 +27,13 @@ Candidate flow:
 3. An explicit consent checkbox is required before the profile can be saved and activity sync enabled.
 4. The original CV file and raw CV text stay in the candidate's browser. The general CV analyser may sync only the selected keyword summary, role suggestions and search phrases to the candidate's Firebase profile.
 5. With consent enabled, opening Indeed/LinkedIn job searches from the Jobs page adds a job-search activity record. Candidates can manually add application updates in their profile page.
-6. The profile page shows a private activity timeline for CV analyses and application history.
+6. The profile page shows a private activity timeline for CV analyses and application history. Jobs reads only the signed-in account's profile and uses that person's roles and skills for local fit estimates, instead of using Emmanuel's CV as a shared baseline.
 
 This is an activity tracker and consultation lead workflow; it does not submit job applications to employers, scrape job-board content, or upload CV files.
 
 ## CRM â€” administrator only
 
-The CRM is `/crm.html` and is marked `noindex,nofollow,noarchive`. The CRM admits only the verified Firebase account for `emmanuel.amobi03@gmail.com`. Unverified email/password sessions are rejected; use the verified Google account or verify the owner email first. Manager access has been removed. The Firestore rules in this repository also make the owner the only administrator for bookings, leads, partners, curated jobs, candidate records and consultation notes.
+The CRM is `/crm.html` and is marked `noindex,nofollow,noarchive`. The CRM admits only the verified Firebase account for `emmanuel.amobi03@gmail.com`. Unverified email/password sessions are rejected; use the verified Google account or verify the owner email first. Manager access has been removed. Candidate sign-in does not grant CRM access. The Firestore rules in this repository also make the owner the only administrator for bookings, leads, partners, curated jobs, candidate records and consultation notes.
 
 The CRM includes a **Job Seekers** tab with:
 - Searchable candidate list with contact information, target roles, skills and activity counts.
@@ -43,12 +43,12 @@ The CRM includes a **Job Seekers** tab with:
 
 ## Firebase configuration and required deployment
 
-The website uses Firebase project `emmy-kingz`. The client config contains only the public Firebase web-app configuration; do not add service-account keys or privileged secrets to the repository.
+The website uses Firebase project `emmy-kingz`. The client config contains only the public Firebase web-app configuration; do not add service-account keys or privileged secrets to the repository. Every page that initializes Firebase must use the complete current web-app config from Firebase Console; do not mix app IDs, sender IDs or keys between projects.
 
 **Important: publishing the GitHub Pages website does not publish Firestore rules or Authentication provider settings.** Before candidate syncing can work:
 
 1. In Firebase Console â†’ Authentication â†’ Sign-in method, enable **Email/Password** and **Google**.
-2. In Firebase Console â†’ Authentication â†’ Settings â†’ Authorized domains, ensure `emmy-kingz.github.io` and any custom domain are listed.
+2. In Firebase Console â†’ Authentication â†’ Settings â†’ Authorized domains, ensure `emmy-kingz.github.io` and any custom domain are listed. A domain such as `portfolio.mbtech.com.ng` also needs DNS and GitHub Pages setup. Changing the URL alone does not fix an incorrect owner email, unverified account or disabled sign-in provider.
 3. Publish the updated `firestore.rules` from this repository in Firebase Console â†’ Firestore Database â†’ Rules, or deploy it locally with `firebase deploy --only firestore:rules` after selecting the correct Firebase project.
 4. Test with a candidate account: the candidate should read/write only their own profile and activity. The owner account should see all candidate records and notes in CRM. A non-owner must be denied CRM access.
 
