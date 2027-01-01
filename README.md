@@ -2,7 +2,7 @@
 
 Engineering-led portfolio for Emmanuel Mmesoma Amobi, Electrical and Electronics Engineer, digital strategist and multimedia professional based in Lagos, Nigeria.
 
-Production site: https://emmy-kingz.github.io/portfolio/
+Production site: https://portfolio.mbtech.com.ng/
 
 ## Public profile and discoverability
 
@@ -13,9 +13,9 @@ Production site: https://emmy-kingz.github.io/portfolio/
 - `llms.txt` provides a concise machine-readable guide to the public professional facts and canonical sources.
 - The homepage and About page include Person/ProfilePage/ItemList structured data, canonical URLs and social preview metadata.
 
-**GitHub Pages URL note:** this repository is published as a project site under `https://emmy-kingz.github.io/portfolio/`. Google reads the authoritative robots file only from the host root (`https://emmy-kingz.github.io/robots.txt`), not from a project subdirectory. This repository cannot control that host-root file on its own. Pages remain crawlable by default, and the page-level `noindex` directives protect the CRM and candidate portal from search listings. To control host-wide crawler rules, publish the root robots file from a separate `emmy-kingz.github.io` Pages repository or use a custom domain with this site at the domain root.
+**GitHub Pages URL note:** this repository is published as a project site under `https://portfolio.mbtech.com.ng/`. Google reads the authoritative robots file only from the host root (`https://emmy-kingz.github.io/robots.txt`), not from a project subdirectory. This repository cannot control that host-root file on its own. Pages remain crawlable by default, and the page-level `noindex` directives protect the CRM and candidate portal from search listings. To control host-wide crawler rules, publish the root robots file from a separate `emmy-kingz.github.io` Pages repository or use a custom domain with this site at the domain root.
 
-Crawling permission and structured data improve machine discoverability, but they do not guarantee indexing, citations, or inclusion in AI answers. Submit `https://emmy-kingz.github.io/portfolio/sitemap.xml` in Google Search Console after deployment and monitor its indexing report.
+Crawling permission and structured data improve machine discoverability, but they do not guarantee indexing, citations, or inclusion in AI answers. Submit `https://portfolio.mbtech.com.ng/sitemap.xml` in Google Search Console after deployment and monitor its indexing report.
 
 ## Candidate Jobs workspace
 

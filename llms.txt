@@ -6,10 +6,10 @@
 - Name: Emmanuel Mmesoma Amobi
 - Location: Lagos, Nigeria
 - Professional profile: Electrical and Electronics Engineer, digital strategist and multimedia professional.
-- Primary website: https://emmy-kingz.github.io/portfolio/
-- Structured professional biography: https://emmy-kingz.github.io/portfolio/about/
-- Jobs and CV tools: https://emmy-kingz.github.io/portfolio/jobs/
-- Downloadable CV: https://emmy-kingz.github.io/portfolio/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
+- Primary website: https://portfolio.mbtech.com.ng/
+- Structured professional biography: https://portfolio.mbtech.com.ng/about/
+- Jobs and CV tools: https://portfolio.mbtech.com.ng/jobs/
+- Downloadable CV: https://portfolio.mbtech.com.ng/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
 
 ## Professional summary
 Emmanuel works across solar photovoltaic systems, electrical installation and maintenance, distribution transformer testing, fault diagnosis, LPG technical sales and operations, technical instruction, IT support, social media content, brand and multimedia coordination, and web-based projects. His approach combines engineering problem-solving with digital execution and clear communication.
@@ -36,7 +36,7 @@ The detailed role descriptions and dates are maintained on the About page. The 2
 - MBTECH NG: https://mbtech.com.ng/
 - Africa Revenue Summit multimedia coverage: https://www.linkedin.com/in/emmanuel-amobi/
 - SLC 2026 brochure generator: https://github.com/Emmy-Kingz/slcbrochure2026
-- Niche portfolio microsite suite: https://emmy-kingz.github.io/portfolio/niche/consult/
+- Niche portfolio microsite suite: https://portfolio.mbtech.com.ng/niche/consult/
 - Source-code profile: https://github.com/Emmy-Kingz/
 - LinkedIn: https://www.linkedin.com/in/emmanuel-amobi/
 
@@ -51,6 +51,6 @@ The detailed role descriptions and dates are maintained on the About page. The 2
 - The Jobs workspace does not scrape LinkedIn or Indeed. It opens user-directed searches on those services.
 
 ## Source precedence
-1. About page: https://emmy-kingz.github.io/portfolio/about/
-2. Public CV: https://emmy-kingz.github.io/portfolio/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
-3. Portfolio homepage: https://emmy-kingz.github.io/portfolio/
+1. About page: https://portfolio.mbtech.com.ng/about/
+2. Public CV: https://portfolio.mbtech.com.ng/assets/docs/EMMANUEL%20AMOBI%20-%202026%20New%20CV.pdf
+3. Portfolio homepage: https://portfolio.mbtech.com.ng/
